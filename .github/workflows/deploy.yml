@@ -45,3 +45,9 @@ jobs:
             **/.git*/**
             **/.github/**
             schema.sql
+            src/**
+            test/**
+            package.json
+            package-lock.json
+            wrangler.jsonc
+            node_modules/**
