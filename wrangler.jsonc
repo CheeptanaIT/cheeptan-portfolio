@@ -1,0 +1,12 @@
+{
+  // Cloudflare Worker config — ดู README ส่วน Cloudflare
+  "name": "cheeptan-portfolio",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-07-01",
+  // โฟลเดอร์ assets/ เสิร์ฟเป็น static ที่ root (เช่น /css/style.css)
+  // Worker รับเฉพาะ path ที่ไม่มีไฟล์ตรงกัน
+  "assets": {
+    "directory": "./assets",
+    "binding": "ASSETS"
+  }
+}
