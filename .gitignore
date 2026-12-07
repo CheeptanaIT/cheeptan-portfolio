@@ -3,3 +3,6 @@ Thumbs.db
 *.log
 .claude/
 includes/local.env.php
+
+node_modules/
+.wrangler/
