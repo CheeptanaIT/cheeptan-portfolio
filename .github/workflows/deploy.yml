@@ -35,9 +35,5 @@ jobs:
       - name: Run tests
         run: npm test
 
-      # migrations ถูกบันทึกสถานะไว้ใน D1 จึงรันซ้ำได้โดยไม่เพิ่มข้อมูลซ้ำ
-      - name: Apply D1 migrations
-        run: npx wrangler d1 migrations apply cheeptan-portfolio-blog --remote
-
       - name: Deploy Worker
         run: npx wrangler deploy

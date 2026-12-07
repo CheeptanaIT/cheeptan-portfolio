@@ -53,7 +53,7 @@ export function renderBlogList(lang, { posts, dbError }) {
     </div>
 </section>
 `;
-    return page({ lang, currentPage: 'blog', path: '/blog', body });
+    return page({ lang, currentPage: 'blog', path: '/blog', body, showBlog: true });
 }
 
 /** post = null หมายถึงไม่พบบทความ (หรือยังไม่เผยแพร่) */
@@ -90,6 +90,6 @@ export function renderBlogPost(lang, { post, dbError, slug }) {
     </div>
 </section>
 `;
-    return page({ lang, currentPage: 'blog', path, body });
+    return page({ lang, currentPage: 'blog', path, body, showBlog: true });
 }
 
