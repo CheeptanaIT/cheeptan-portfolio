@@ -1,9 +1,10 @@
 /**
  * Cloudflare Worker — จุดเข้าของเว็บไซต์ (แทนไฟล์ .php เดิม)
- * ไฟล์ static ใน public/ จะถูกเสิร์ฟโดย assets binding ก่อนเสมอ
+ * ไฟล์ static ใน assets/ จะถูกเสิร์ฟโดย assets binding ก่อนเสมอ
  * Worker นี้รับเฉพาะ route ที่ไม่มีไฟล์ static ตรงกัน
  */
 import { DEFAULT_LANGUAGE, SITE_LANGUAGES, renderHome, renderPortfolio } from './render.js';
+import { handleContact } from './contact.js';
 
 const LANG_COOKIE = 'site_lang';
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
@@ -62,6 +63,11 @@ export default {
     async fetch(request, env) {
         const url = new URL(request.url);
         const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
+
+        // URL ของฟอร์มติดต่อคงเดิม (main.js เรียก contact-handler.php) จึงไม่ต้องแก้ JS
+        if (path === '/contact-handler.php') {
+            return handleContact(request, env);
+        }
 
         if (request.method !== 'GET' && request.method !== 'HEAD') {
             return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
