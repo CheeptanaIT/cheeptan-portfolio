@@ -35,5 +35,17 @@ jobs:
       - name: Run tests
         run: npm test
 
+      # Worker อ่าน GitHub Secrets ไม่ได้ จึงส่งค่าไปเป็น Worker secret ทุกครั้งที่ deploy
+      # ค่าไม่ถูกพิมพ์ออกมาใน log (ส่งผ่าน stdin ของ wrangler)
+      - name: Sync Worker secrets
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: |
+          if [ -z "$BREVO_API_KEY" ]; then
+            echo "BREVO_API_KEY is not set in GitHub Secrets; skipping secret sync"
+            exit 0
+          fi
+          jq -n --arg v "$BREVO_API_KEY" '{BREVO_API_KEY: $v}' | npx wrangler secret bulk
+
       - name: Deploy Worker
         run: npx wrangler deploy

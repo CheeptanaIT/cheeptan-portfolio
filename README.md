@@ -55,11 +55,9 @@ npm test
 
 ## Secrets
 
-Set these once per environment (they are not stored in git):
+`BREVO_API_KEY` is kept in GitHub Actions secrets. The deploy workflow copies it to the Worker as a Worker secret on every deploy, so you don't need to run `wrangler secret put` for it.
 
-```bash
-npx wrangler secret put BREVO_API_KEY      # Brevo API key (SMTP & API > API keys). Needed for the contact form
-```
+If you change the key, update the GitHub secret and push to `master` (or run the deploy workflow manually).
 
 `CONTACT_FROM_EMAIL` is a plain variable in `wrangler.jsonc`. It must be a sender address that is verified in Brevo.
 
