@@ -16,6 +16,7 @@ import {
     csrfValid,
     isAuthenticated,
 } from './auth.js';
+import { clearFailures, clientKey, lockedFor, nowSeconds, recordFailure } from './rate-limit.js';
 
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
 const TEXT_FIELDS = [
@@ -74,7 +75,25 @@ async function handleLogin(request, env) {
     if (!csrfValid(request, form)) {
         return html(renderLogin({ csrf: csrf.token, error: 'Session expired, please try again.' }), 403, csrfCookies(csrf));
     }
+    const ip = clientKey(request);
+    const now = nowSeconds();
+
+    let remaining;
+    try {
+        remaining = await lockedFor(env.DB, ip, now);
+    } catch {
+        return html(renderLogin({ csrf: csrf.token, error: 'Login is temporarily unavailable. Please try again later.' }), 503, csrfCookies(csrf));
+    }
+    if (remaining > 0) {
+        return lockedResponse(csrf, remaining);
+    }
+
     if (await checkPassword(env, form.get('password'))) {
+        try {
+            await clearFailures(env.DB, ip);
+        } catch {
+            // ล้างตัวนับไม่สำเร็จไม่ควรขัดขวางการ login ที่รหัสถูกต้อง
+        }
         try {
             const session = await createSession(env);
             return redirect('/admin', [cookieHeader(SESSION_COOKIE, session.value, session.maxAge)]);
@@ -83,7 +102,29 @@ async function handleLogin(request, env) {
             return html(renderLogin({ csrf: csrf.token, error: 'Server is not configured (SESSION_SECRET missing).' }), 500, csrfCookies(csrf));
         }
     }
+
+    let lockedAfter;
+    try {
+        lockedAfter = await recordFailure(env.DB, ip, now);
+    } catch {
+        return html(renderLogin({ csrf: csrf.token, error: 'Incorrect password.' }), 401, csrfCookies(csrf));
+    }
+    if (lockedAfter > 0) {
+        return lockedResponse(csrf, lockedAfter);
+    }
     return html(renderLogin({ csrf: csrf.token, error: 'Incorrect password.' }), 401, csrfCookies(csrf));
+}
+
+/** 429 พร้อม Retry-After (วินาที) เมื่อ IP นี้ถูกล็อกจากการล้มเหลวหลายครั้ง */
+function lockedResponse(csrf, seconds) {
+    const minutes = Math.ceil(seconds / 60);
+    const res = html(
+        renderLogin({ csrf: csrf.token, error: `Too many failed attempts. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}.` }),
+        429,
+        csrfCookies(csrf)
+    );
+    res.headers.set('Retry-After', String(seconds));
+    return res;
 }
 
 async function handleList(request, env, url) {

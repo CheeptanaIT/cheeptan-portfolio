@@ -1,40 +1,16 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/worker.js';
+import { makeD1, openMigratedDb } from './helpers.js';
 
-const MIGRATION = new URL('../migrations/0001_blog_posts.sql', import.meta.url);
 const PASSWORD = 'correct horse battery';
 const SECRET = 'test-session-secret';
-
-/** ห่อ node:sqlite ให้มี API แบบ D1 (prepare().bind().all()/first()/run()) */
-function makeD1(db) {
-    return {
-        prepare(sql) {
-            const stmt = db.prepare(sql);
-            return {
-                bind(...params) {
-                    return {
-                        all: async () => ({ results: stmt.all(...params) }),
-                        first: async () => stmt.get(...params) ?? null,
-                        run: async () => {
-                            const r = stmt.run(...params);
-                            return { success: true, meta: { last_row_id: Number(r.lastInsertRowid), changes: r.changes } };
-                        },
-                    };
-                },
-            };
-        },
-    };
-}
 
 let db;
 let env;
 
 beforeEach(() => {
-    db = new DatabaseSync(':memory:');
-    db.exec(readFileSync(MIGRATION, 'utf8'));
+    db = openMigratedDb();
     env = { DB: makeD1(db), ADMIN_PASSWORD: PASSWORD, SESSION_SECRET: SECRET };
 });
 
