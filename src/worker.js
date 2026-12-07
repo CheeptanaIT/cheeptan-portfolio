@@ -7,6 +7,7 @@ import { DEFAULT_LANGUAGE, SITE_LANGUAGES, renderHome, renderPortfolio } from '.
 import { renderBlogList, renderBlogPost } from './render-blog.js';
 import { listPublishedPosts, getPublishedPost } from './blog.js';
 import { handleContact } from './contact.js';
+import { handleAdmin } from './admin/routes.js';
 
 const LANG_COOKIE = 'site_lang';
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
@@ -138,6 +139,17 @@ export default {
         // URL ของฟอร์มติดต่อคงเดิม (main.js เรียก contact-handler.php) จึงไม่ต้องแก้ JS
         if (path === '/contact-handler.php') {
             return handleContact(request, env);
+        }
+
+        // admin panel ใช้ POST ด้วย จึงต้องตรวจก่อนเช็ค method ของหน้าสาธารณะ
+        const adminResponse = await handleAdmin(request, env, url);
+        if (adminResponse) return adminResponse;
+
+        // robots.txt ไม่อยู่ใน assets/ (ไฟล์ของ PHP site ยังอยู่ที่ root) จึงตอบจาก Worker
+        if (path === '/robots.txt' && (request.method === 'GET' || request.method === 'HEAD')) {
+            return new Response(request.method === 'HEAD' ? null : 'User-agent: *\nDisallow: /admin/\n', {
+                headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+            });
         }
 
         if (request.method !== 'GET' && request.method !== 'HEAD') {
