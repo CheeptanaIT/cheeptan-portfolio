@@ -9,6 +9,14 @@
   "vars": {
     "CONTACT_FROM_EMAIL": "cheeptana.boy@gmail.com"
   },
+  // ฐานข้อมูล blog (D1) — migrations อยู่ใน migrations/
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cheeptan-portfolio-blog",
+      "database_id": "e125bb9e-7ae1-4be4-96a4-249475a5d812"
+    }
+  ],
   "assets": {
     "directory": "./assets",
     "binding": "ASSETS"
