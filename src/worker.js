@@ -4,6 +4,8 @@
  * Worker นี้รับเฉพาะ route ที่ไม่มีไฟล์ static ตรงกัน
  */
 import { DEFAULT_LANGUAGE, SITE_LANGUAGES, renderHome, renderPortfolio } from './render.js';
+import { renderBlogList, renderBlogPost } from './render-blog.js';
+import { listPublishedPosts, getPublishedPost } from './blog.js';
 import { handleContact } from './contact.js';
 
 const LANG_COOKIE = 'site_lang';
@@ -40,7 +42,8 @@ function parseCookies(header) {
     return out;
 }
 
-function htmlResponse(body, status, setCookieLang) {
+/** ตอบ HTML; HEAD ได้ header เหมือน GET แต่ไม่มี body */
+function htmlResponse(request, html, status, setCookieLang) {
     const headers = new Headers({
         'Content-Type': 'text/html; charset=utf-8',
         'X-Content-Type-Options': 'nosniff',
@@ -51,13 +54,81 @@ function htmlResponse(body, status, setCookieLang) {
             `${LANG_COOKIE}=${setCookieLang}; Path=/; Max-Age=${ONE_YEAR_SECONDS}; SameSite=Lax; Secure`
         );
     }
-    return new Response(body, { status, headers });
+    return new Response(request.method === 'HEAD' ? null : html, { status, headers });
+}
+
+/** decodeURIComponent ที่ไม่ throw กับ % ที่ผิดรูป (คืน null แทน) */
+function safeDecode(value) {
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        return null;
+    }
+}
+
+function notFound(request) {
+    return htmlResponse(
+        request,
+        '<!DOCTYPE html><meta charset="utf-8"><title>404</title><h1>404 — Not Found</h1>',
+        404,
+        null
+    );
+}
+
+/**
+ * URL เดิมจาก PHP ให้ redirect ไปยัง URL ใหม่ (301) เพื่อไม่ให้ลิงก์เก่าพัง
+ * คง query ?lang= ไว้ด้วย
+ */
+function legacyRedirect(url) {
+    const lang = url.searchParams.get('lang');
+    const suffix = lang && SITE_LANGUAGES.includes(lang) ? `?lang=${lang}` : '';
+    const slug = url.searchParams.get('slug');
+
+    switch (url.pathname) {
+        case '/index.php':
+            return `/${suffix}`;
+        case '/portfolio.php':
+            return `/portfolio${suffix}`;
+        case '/blog.php':
+            return `/blog${suffix}`;
+        case '/blog-post.php':
+            return slug && /^[a-z0-9-]+$/.test(slug)
+                ? `/blog/${slug}${suffix}`
+                : `/blog${suffix}`;
+        default:
+            return null;
+    }
 }
 
 const PAGES = {
     '/': renderHome,
     '/portfolio': renderPortfolio,
 };
+
+async function handleBlogList(request, env, url) {
+    const { lang, setCookie } = resolveLanguage(request, url);
+    let posts = [];
+    let dbError = false;
+    try {
+        posts = await listPublishedPosts(env.DB, lang);
+    } catch {
+        dbError = true;
+    }
+    return htmlResponse(request, renderBlogList(lang, { posts, dbError }), 200, setCookie);
+}
+
+async function handleBlogPost(request, env, url, slug) {
+    const { lang, setCookie } = resolveLanguage(request, url);
+    let post = null;
+    let dbError = false;
+    try {
+        post = await getPublishedPost(env.DB, lang, slug);
+    } catch {
+        dbError = true;
+    }
+    const html = renderBlogPost(lang, { post, dbError, slug });
+    return htmlResponse(request, html, post || dbError ? 200 : 404, setCookie);
+}
 
 export default {
     async fetch(request, env) {
@@ -73,13 +144,29 @@ export default {
             return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
         }
 
+        const target = legacyRedirect(url);
+        if (target) {
+            return Response.redirect(new URL(target, url).toString(), 301);
+        }
+
         const render = PAGES[path];
         if (render) {
             const { lang, setCookie } = resolveLanguage(request, url);
-            const html = render(lang);
-            return htmlResponse(request.method === 'HEAD' ? null : html, 200, setCookie);
+            return htmlResponse(request, render(lang), 200, setCookie);
         }
 
-        return htmlResponse('<!DOCTYPE html><meta charset="utf-8"><title>404</title><h1>404 — Not Found</h1>', 404, null);
+        if (path === '/blog') {
+            return handleBlogList(request, env, url);
+        }
+
+        if (path.startsWith('/blog/')) {
+            const rest = path.slice('/blog/'.length);
+            if (rest !== '' && !rest.includes('/')) {
+                const slug = safeDecode(rest);
+                if (slug !== null) return handleBlogPost(request, env, url, slug);
+            }
+        }
+
+        return notFound(request);
     },
 };
