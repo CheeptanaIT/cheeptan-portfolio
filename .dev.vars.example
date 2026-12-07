@@ -1,0 +1,7 @@
+# คัดลอกไฟล์นี้เป็น .dev.vars แล้วใส่ค่า (ใช้เฉพาะตอน `npm run dev` บนเครื่อง)
+# .dev.vars ถูก ignore โดย git — ห้าม commit
+#
+# บน production ตั้งค่าด้วย: npx wrangler secret put <ชื่อ>
+ADMIN_PASSWORD=
+SESSION_SECRET=
+BREVO_API_KEY=
