@@ -64,10 +64,14 @@ function renderHero(c, channels) {
 <section class="p-hero" id="top">
     <div class="p-wrap p-hero-grid">
         <div class="p-hero-text">
+            <p class="p-status"><span class="p-dot" aria-hidden="true"></span>${esc(h.status)}</p>
             <p class="p-role">${esc(h.role)}</p>
             <h1>${esc(h.name)}</h1>
             ${h.name_th ? `<p class="p-name-th">${esc(h.name_th)}</p>` : ''}
             <p class="p-bio">${esc(h.bio)}</p>
+            <ul class="p-chips">
+                ${c.about.focus.map((f) => `<li>${esc(f.title)}</li>`).join('')}
+            </ul>
             <p class="p-meta">${esc(h.location)}</p>
             <div class="p-actions">
                 ${chat ? `<a class="p-btn p-btn-primary" href="${esc(chat.url)}"${chatAttrs}>${esc(ui.chat)}</a>` : ''}

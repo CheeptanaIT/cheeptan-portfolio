@@ -58,6 +58,12 @@ test('personal page has no blog link without D1 and shows it with D1', async () 
     assert.match(await (await get('/', { ...noD1, DB: fakeDb })).text(), /href="\/blog"/);
 });
 
+test('hero shows the availability status and the three focus chips', async () => {
+    const html = await (await get('/')).text();
+    assert.match(html, /class="p-status"[^>]*><span[^>]*><\/span>เปิดรับงานฟรีแลนซ์</);
+    assert.match(html, /<ul class="p-chips">[\s\S]*Virtualization &amp; Systems[\s\S]*Network &amp; Security[\s\S]*Backup &amp; Recovery/);
+});
+
 test('the stylesheet for the personal page is linked', async () => {
     const html = await (await get('/')).text();
     assert.match(html, /href="\/css\/personal\.css"/);

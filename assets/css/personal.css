@@ -10,6 +10,7 @@
     --accent: #2f6f5e;
     --accent-fg: #ffffff;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 [data-theme="dark"] {
@@ -442,8 +443,88 @@ button:focus-visible {
     }
 }
 
+/* สถานะรับงาน + ชิปทักษะใน hero */
+.p-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.p-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+.p-chips li {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 6px;
+    padding: 3px 10px;
+}
+
+/* ฟอนต์ monospace สำหรับแท็กและช่องทางติดต่อ */
+.p-tags li,
+.p-channels a span {
+    font-family: var(--mono);
+}
+
+/* แอนิเมชันเล็กๆ 180ms เมื่อชี้การ์ด/ปุ่ม */
+.p-card,
+.p-focus li,
+.p-channels a,
+.p-btn,
+.p-links a,
+.p-theme {
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+}
+
+.p-card:hover,
+.p-focus li:hover,
+.p-channels a:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+.p-btn:hover {
+    transform: translateY(-1px);
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .p-card,
+    .p-focus li,
+    .p-channels a,
+    .p-btn,
+    .p-links a,
+    .p-theme,
+    .p-card:hover,
+    .p-focus li:hover,
+    .p-channels a:hover,
+    .p-btn:hover {
+        transition: none;
+        transform: none;
     }
 }
