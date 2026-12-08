@@ -8,6 +8,13 @@ import { personalContent } from './personal-content.js';
 
 const SUPPORTED = ['th', 'en'];
 
+/** ขนาดที่รูปแสดงจริงในแต่ละความกว้างจอ (ใช้ให้เบราว์เซอร์เลือกไฟล์ที่เล็กพอ) */
+const PHOTO_SIZES = '(max-width: 640px) 200px, (max-width: 980px) 280px, 260px';
+
+/** favicon แบบ inline เพื่อไม่ให้เบราว์เซอร์ขอ /favicon.ico แล้วได้ 404 */
+const FAVICON =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6f5e'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ECY%3C/text%3E%3C/svg%3E";
+
 function renderHead(c, lang) {
     return `<!DOCTYPE html>
 <html lang="${esc(lang)}">
@@ -17,6 +24,7 @@ function renderHead(c, lang) {
     <meta name="color-scheme" content="light dark">
     <title>${esc(c.site_title)}</title>
     <meta name="description" content="${esc(c.meta_description)}">
+    <link rel="icon" href="${FAVICON}">
     <link rel="preload" href="/fonts/plex-thai-${lang === 'th' ? 'thai' : 'latin'}-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/personal.css">
     <script src="/js/theme.js"></script>
@@ -83,8 +91,8 @@ function renderHero(c, chat) {
         </div>
         <figure class="p-tile p-photo">
             <picture>
-                <source type="image/webp" srcset="/img/profile-600.webp">
-                <img src="/img/profile-600.jpg" alt="${esc(h.photo_alt)}" width="600" height="750" fetchpriority="high">
+                <source type="image/webp" srcset="/img/profile-400.webp 400w, /img/profile-600.webp 600w" sizes="${PHOTO_SIZES}">
+                <img src="/img/profile-600.jpg" srcset="/img/profile-400.jpg 400w, /img/profile-600.jpg 600w" sizes="${PHOTO_SIZES}" alt="${esc(h.photo_alt)}" width="600" height="750" fetchpriority="high">
             </picture>
         </figure>
     </div>

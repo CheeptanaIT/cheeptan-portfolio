@@ -30,7 +30,8 @@ test('header has the light/dark toggle and the theme script loads before the bod
 
 test('hero shows the profile photo and a chat button', async () => {
     const html = await (await get('/')).text();
-    assert.match(html, /<source type="image\/webp" srcset="\/img\/profile-600\.webp">/);
+    assert.match(html, /<source type="image\/webp" srcset="\/img\/profile-400\.webp 400w, \/img\/profile-600\.webp 600w"/);
+    assert.match(html, /srcset="\/img\/profile-400\.jpg 400w, \/img\/profile-600\.jpg 600w"/);
     assert.match(html, /<img src="\/img\/profile-600\.jpg" alt="[^"]+" width="600" height="750"/);
     assert.match(html, /class="p-btn p-btn-primary"[^>]*>ทักแชท</);
 });
@@ -70,6 +71,11 @@ test('bento layout: hero tiles, works and notes use the grid classes', async () 
     assert.match(html, /class="p-wrap p-bento"/);
     assert.equal((html.match(/class="p-tile p-hoverable p-work span-2"/g) || []).length, 4);
     assert.equal((html.match(/class="p-tile p-hoverable span-2"/g) || []).length, 1);
+});
+
+test('the page declares an inline favicon so the browser does not request /favicon.ico', async () => {
+    const html = await (await get('/')).text();
+    assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,/);
 });
 
 test('the floating chat button is rendered for mobile', async () => {
