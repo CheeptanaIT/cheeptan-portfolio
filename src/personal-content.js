@@ -40,8 +40,8 @@ export const personalContent = {
         hero: {
             name: 'Cheeptan Yenlad',
             name_th: 'ชีพธนา เย็นลับ',
-            role: 'IT Infrastructure & System Specialist',
-            bio: 'ดูแลระบบ IT Infrastructure, Virtualization และ Network Security ให้ผู้ใช้งานกว่า 200 คน มุ่งเน้นระบบที่เสถียร (High Availability) ข้อมูลที่ปลอดภัย และกู้คืนได้เมื่อเกิดเหตุ',
+            role: 'IT Infrastructure & Systems',
+            bio: 'ดูแลระบบ IT และเครือข่ายให้ผู้ใช้กว่า 200 คน เน้นระบบเสถียร ปลอดภัย และกู้คืนได้เมื่อเกิดเหตุ',
             status: 'เปิดรับงานฟรีแลนซ์',
             location: 'ตลิ่งชัน กรุงเทพฯ',
             photo_alt: 'รูปของ Cheeptan Yenlad',
@@ -50,7 +50,7 @@ export const personalContent = {
         about: {
             experience: [
                 {
-                    title: 'IT Infrastructure & System Specialist',
+                    title: 'เจ้าหน้าที่ IT',
                     org: 'บจก. บี.ซี.เอฟ. แกรนด์วู้ด',
                     period: 'พฤษภาคม 2568 — ปัจจุบัน',
                 },
@@ -166,8 +166,8 @@ export const personalContent = {
         hero: {
             name: 'Cheeptan Yenlad',
             name_th: null,
-            role: 'IT Infrastructure & System Specialist',
-            bio: 'I keep IT infrastructure, virtualization and network security running for 200+ users, with a focus on high availability, data security, and recovery when things go wrong.',
+            role: 'IT Infrastructure & Systems',
+            bio: 'I keep IT systems and networks running for 200+ users, focused on stability, security, and recovery.',
             status: 'Open for freelance work',
             location: 'Taling Chan, Bangkok, Thailand',
             photo_alt: 'Photo of Cheeptan Yenlad',
@@ -176,7 +176,7 @@ export const personalContent = {
         about: {
             experience: [
                 {
-                    title: 'IT Infrastructure & System Specialist',
+                    title: 'IT Officer',
                     org: 'B.C.F. Grandwood Co., Ltd.',
                     period: 'May 2025 — Present',
                 },

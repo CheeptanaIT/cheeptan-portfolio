@@ -583,9 +583,13 @@ button:focus-visible {
         order: 2;
     }
 
+    /* บนมือถือ รูปเป็นวงกลมเล็กอยู่เหนือชื่อ ไม่เหลือพื้นที่ว่างข้างรูป */
     .p-hero .p-photo {
-        width: 200px;
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
         order: 1;
+        justify-self: start;
     }
 
     .p-hero h1 {
