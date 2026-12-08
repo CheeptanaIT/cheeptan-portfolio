@@ -5,9 +5,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "test": "node --test",
-    "deploy": "wrangler deploy",
-    "db:migrate:local": "wrangler d1 migrations apply cheeptan-portfolio-blog --local",
-    "db:migrate:remote": "wrangler d1 migrations apply cheeptan-portfolio-blog --remote"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4"

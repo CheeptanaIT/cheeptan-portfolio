@@ -45,16 +45,16 @@ test('unknown ?lang value falls back to default and sets no cookie', async () =>
     assert.equal(res.headers.get('set-cookie'), null);
 });
 
-test('trailing slash on /portfolio is accepted', async () => {
-    const res = await get('/portfolio/');
-    assert.equal(res.status, 200);
-    assert.match(await res.text(), /data-type="project"/);
+test('/portfolio redirects to the works section on the home page', async () => {
+    const res = await get('/portfolio/', { redirect: 'manual' });
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get('location'), 'https://example.test/#works');
 });
 
-test('portfolio page lists both project and document items', async () => {
-    const html = await (await get('/portfolio?lang=en')).text();
-    assert.match(html, /data-type="document"/);
-    assert.match(html, /\[Sample\] VMware vSphere Migration/);
+test('old portfolio.php link keeps ?lang= in the redirect', async () => {
+    const res = await get('/portfolio.php?lang=en', { redirect: 'manual' });
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get('location'), 'https://example.test/?lang=en#works');
 });
 
 test('HEAD returns headers without a body', async () => {

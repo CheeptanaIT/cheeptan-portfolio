@@ -32,7 +32,7 @@ function renderHead(c, lang) {
 <body>`;
 }
 
-function renderHeader(c, lang, showBlog) {
+function renderHeader(c, lang) {
     const ui = c.ui;
     const langLink = (code) => `/?lang=${code}`;
     const langClass = (code) => (lang === code ? ' is-active' : '');
@@ -44,7 +44,6 @@ function renderHeader(c, lang, showBlog) {
             <li><a href="#about">${esc(ui.nav_about)}</a></li>
             <li><a href="#works">${esc(ui.nav_works)}</a></li>
             ${c.notes.length ? `<li><a href="#notes">${esc(ui.nav_notes)}</a></li>` : ''}
-            ${showBlog ? `<li><a href="/blog">${esc(ui.nav_blog)}</a></li>` : ''}
             <li><a href="#contact">${esc(ui.nav_contact)}</a></li>
         </ul>
         <div class="p-tools">
@@ -212,14 +211,14 @@ function visibleChannels(c) {
     return c.channels.filter((ch) => ch.url);
 }
 
-export function renderPersonal(lang, { showBlog = false } = {}) {
+export function renderPersonal(lang) {
     const safeLang = SUPPORTED.includes(lang) ? lang : 'th';
     const c = personalContent[safeLang];
     const channels = visibleChannels(c);
     const chat = chatChannel(channels);
     return (
         renderHead(c, safeLang) +
-        renderHeader(c, safeLang, showBlog) +
+        renderHeader(c, safeLang) +
         '\n<main>' +
         renderHero(c, chat) +
         renderAbout(c) +

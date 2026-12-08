@@ -10,14 +10,14 @@ Personal portfolio / resume site for **Cheeptan Yenlad** — IT Infrastructure &
 - Working contact form, sent through the Brevo HTTP API
 - Responsive layout, reviewed against WCAG accessibility basics
 - Auto-deploys to Cloudflare Workers on every push to `master`
-- Blog and `/admin` panel: **hidden for now** (they need Cloudflare D1, which is not enabled yet). See [Blog and admin (D1)](#blog-and-admin-d1)
+- One-page personal site: profile, experience, selected work, notes (shown when there are entries) and contact on `/`
+- Old PHP URLs (`index.php`, `portfolio.php`, `blog.php`, `blog-post.php`) redirect with 301 to the matching section on the home page
 
 ## Tech stack
 
 - Cloudflare Workers (JavaScript ES modules), no framework and no build step
 - Static assets (CSS, JS, images) served from `assets/` through the Workers assets binding
 - Brevo HTTP API for contact-form email
-- Cloudflare D1 (SQLite) for blog posts and login-attempt counters — optional, see below
 - Tests with the Node.js built-in test runner (`node --test`)
 - GitHub Actions for CI (tests on every PR) and deploy (tests, then `wrangler deploy`)
 
@@ -26,14 +26,11 @@ Personal portfolio / resume site for **Cheeptan Yenlad** — IT Infrastructure &
 ```
 src/
   worker.js          Entry point: routing, language selection, legacy URL redirects
-  content.js         All site copy, split by language (th/en)
-  render.js          Home and portfolio pages, shared layout
-  render-blog.js     Blog list and post pages (D1)
-  blog.js            Blog queries (D1)
+  personal-content.js  All one-page copy, split by language (th/en)
+  render-personal.js Home page (the whole site), bento layout
+  render.js          Shared helpers (esc, nl2br, supported languages)
+  content.js         Copy used by the contact form replies (th/en)
   contact.js         Contact form handler (Brevo)
-  admin/             Admin auth, session, CSRF, rate limit, routes (D1)
-  render-admin.js    Admin pages (D1)
-migrations/          D1 schema migrations, applied in filename order
 assets/              CSS, JavaScript, images (served at /css, /js, /img)
 test/                Test suite
 wrangler.jsonc       Worker configuration (bindings, vars, assets)
@@ -43,7 +40,7 @@ wrangler.jsonc       Worker configuration (bindings, vars, assets)
 
 ```bash
 npm install
-cp .dev.vars.example .dev.vars   # then fill in BREVO_API_KEY (and the admin keys once D1 is enabled)
+cp .dev.vars.example .dev.vars   # then fill in BREVO_API_KEY
 npm run dev                      # http://127.0.0.1:8787
 ```
 
@@ -70,35 +67,14 @@ Pushing to `master` runs [.github/workflows/deploy.yml](.github/workflows/deploy
 
 It needs two GitHub Actions secrets:
 
-- `CLOUDFLARE_API_TOKEN`: a token with Workers Scripts (Edit) and Account Settings (Read) permissions. Add D1 (Edit) once the blog is enabled
+- `CLOUDFLARE_API_TOKEN`: a token with Workers Scripts (Edit) and Account Settings (Read) permissions
 - `CLOUDFLARE_ACCOUNT_ID`
 
 [.github/workflows/ci.yml](.github/workflows/ci.yml) runs the tests on every pull request.
 
-## Blog and admin (D1)
+## Blog and admin
 
-Blog and admin are off while the Worker has no `DB` binding. In that state `/blog`, `/blog/<slug>` and `/admin/*` return 404, the nav and footer hide the blog link, and old `blog.php` links redirect to the home page.
-
-To turn them on:
-
-1. Create the database and add the binding to `wrangler.jsonc`:
-   ```jsonc
-   "d1_databases": [
-     { "binding": "DB", "database_name": "cheeptan-portfolio-blog", "database_id": "<id from wrangler d1 create>" }
-   ]
-   ```
-2. Apply the migrations: `npm run db:migrate:remote`
-3. Set the admin secrets:
-   ```bash
-   npx wrangler secret put ADMIN_PASSWORD     # the admin login password
-   npx wrangler secret put SESSION_SECRET     # any long random string, used to sign admin sessions
-   ```
-4. Add a step to `deploy.yml` that runs `npx wrangler d1 migrations apply <name> --remote` before `wrangler deploy`
-5. Add `D1 (Edit)` to the `CLOUDFLARE_API_TOKEN` permissions
-
-Blog posts live in D1, not in git. To move posts from the old MySQL database, export the `blog_posts` table and import it into D1 with the same columns (the schema is in `migrations/0001_blog_posts.sql`).
-
-The admin panel is protected by a password with a login rate limit (5 failed attempts per 15 minutes per IP, then a 15-minute lock). It is excluded from search engines by `robots.txt` and by a `noindex` meta tag.
+Removed in the one-page version. The old blog and its admin panel (Cloudflare D1) are no longer in the code. The previous implementation is in git history on branch `cf-migrate/4-admin` if it is ever needed again.
 
 ## License
 

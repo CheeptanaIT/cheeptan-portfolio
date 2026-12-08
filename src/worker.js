@@ -1,17 +1,26 @@
 /**
- * Cloudflare Worker — จุดเข้าของเว็บไซต์ (แทนไฟล์ .php เดิม)
+ * Cloudflare Worker — จุดเข้าของเว็บไซต์ (one-page personal site)
  * ไฟล์ static ใน assets/ จะถูกเสิร์ฟโดย assets binding ก่อนเสมอ
  * Worker นี้รับเฉพาะ route ที่ไม่มีไฟล์ static ตรงกัน
  */
-import { DEFAULT_LANGUAGE, SITE_LANGUAGES, renderPortfolio } from './render.js';
+import { DEFAULT_LANGUAGE, SITE_LANGUAGES } from './render.js';
 import { renderPersonal } from './render-personal.js';
-import { renderBlogList, renderBlogPost } from './render-blog.js';
-import { listPublishedPosts, getPublishedPost } from './blog.js';
 import { handleContact } from './contact.js';
-import { handleAdmin } from './admin/routes.js';
 
 const LANG_COOKIE = 'site_lang';
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
+
+/**
+ * URL เดิมให้ redirect ไปยังส่วนที่เทียบเท่าบนหน้าเดียว (301) เพื่อไม่ให้ลิงก์เก่าพัง
+ * หน้า portfolio และ blog ถูกรวมอยู่ในหน้าแรกแล้ว จึงไม่มีหน้าแยกอีก
+ */
+const LEGACY_REDIRECTS = {
+    '/index.php': '/',
+    '/portfolio.php': '/#works',
+    '/portfolio': '/#works',
+    '/blog.php': '/',
+    '/blog-post.php': '/',
+};
 
 /**
  * เลือกภาษาปัจจุบัน: ?lang= ก่อน (แล้วจำไว้ใน cookie) จากนั้น cookie, ไม่งั้นใช้ค่าเริ่มต้น
@@ -59,15 +68,6 @@ function htmlResponse(request, html, status, setCookieLang) {
     return new Response(request.method === 'HEAD' ? null : html, { status, headers });
 }
 
-/** decodeURIComponent ที่ไม่ throw กับ % ที่ผิดรูป (คืน null แทน) */
-function safeDecode(value) {
-    try {
-        return decodeURIComponent(value);
-    } catch {
-        return null;
-    }
-}
-
 function notFound(request) {
     return htmlResponse(
         request,
@@ -77,59 +77,14 @@ function notFound(request) {
     );
 }
 
-/**
- * URL เดิมจาก PHP ให้ redirect ไปยัง URL ใหม่ (301) เพื่อไม่ให้ลิงก์เก่าพัง
- * คง query ?lang= ไว้ด้วย
- */
-function legacyRedirect(url) {
+/** คืน URL ปลายทางของ redirect เดิม หรือ null ถ้าไม่ใช่ URL เก่า; คง ?lang= ไว้ */
+function legacyRedirectTarget(path, url) {
+    const target = LEGACY_REDIRECTS[path];
+    if (!target) return null;
+    const [pathname, hash] = target.split('#');
     const lang = url.searchParams.get('lang');
-    const suffix = lang && SITE_LANGUAGES.includes(lang) ? `?lang=${lang}` : '';
-    const slug = url.searchParams.get('slug');
-
-    switch (url.pathname) {
-        case '/index.php':
-            return `/${suffix}`;
-        case '/portfolio.php':
-            return `/portfolio${suffix}`;
-        case '/blog.php':
-            return `/blog${suffix}`;
-        case '/blog-post.php':
-            return slug && /^[a-z0-9-]+$/.test(slug)
-                ? `/blog/${slug}${suffix}`
-                : `/blog${suffix}`;
-        default:
-            return null;
-    }
-}
-
-const PAGES = {
-    '/': renderPersonal,
-    '/portfolio': renderPortfolio,
-};
-
-async function handleBlogList(request, env, url) {
-    const { lang, setCookie } = resolveLanguage(request, url);
-    let posts = [];
-    let dbError = false;
-    try {
-        posts = await listPublishedPosts(env.DB, lang);
-    } catch {
-        dbError = true;
-    }
-    return htmlResponse(request, renderBlogList(lang, { posts, dbError }), 200, setCookie);
-}
-
-async function handleBlogPost(request, env, url, slug) {
-    const { lang, setCookie } = resolveLanguage(request, url);
-    let post = null;
-    let dbError = false;
-    try {
-        post = await getPublishedPost(env.DB, lang, slug);
-    } catch {
-        dbError = true;
-    }
-    const html = renderBlogPost(lang, { post, dbError, slug });
-    return htmlResponse(request, html, post || dbError ? 200 : 404, setCookie);
+    const query = lang && SITE_LANGUAGES.includes(lang) ? `?lang=${lang}` : '';
+    return `${pathname}${query}${hash ? `#${hash}` : ''}`;
 }
 
 export default {
@@ -137,21 +92,13 @@ export default {
         const url = new URL(request.url);
         const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
 
-        // blog และ admin ต้องใช้ D1 (binding DB) ถ้ายังไม่ได้ตั้งค่า จะซ่อนทั้งหมด
-        const dbEnabled = Boolean(env.DB);
-
-        // URL ของฟอร์มติดต่อคงเดิม (main.js เรียก contact-handler.php) จึงไม่ต้องแก้ JS
+        // URL ของฟอร์มติดต่อคงเดิม จึงไม่ต้องแก้ JS ฝั่งหน้าเว็บ
         if (path === '/contact-handler.php') {
             return handleContact(request, env);
         }
 
-        // admin panel ใช้ POST ด้วย จึงต้องตรวจก่อนเช็ค method ของหน้าสาธารณะ
-        const adminResponse = dbEnabled ? await handleAdmin(request, env, url) : null;
-        if (adminResponse) return adminResponse;
-
-        // robots.txt ไม่อยู่ใน assets/ (ไฟล์ของ PHP site ยังอยู่ที่ root) จึงตอบจาก Worker
         if (path === '/robots.txt' && (request.method === 'GET' || request.method === 'HEAD')) {
-            return new Response(request.method === 'HEAD' ? null : 'User-agent: *\nDisallow: /admin/\n', {
+            return new Response(request.method === 'HEAD' ? null : 'User-agent: *\nAllow: /\n', {
                 headers: { 'Content-Type': 'text/plain; charset=utf-8' },
             });
         }
@@ -160,29 +107,14 @@ export default {
             return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
         }
 
-        const target = legacyRedirect(url);
+        const target = legacyRedirectTarget(path, url);
         if (target) {
-            // ลิงก์ blog เก่าที่ยังใช้ไม่ได้ ให้กลับไปหน้าแรกแทน
-            const safeTarget = !dbEnabled && target.startsWith('/blog') ? '/' : target;
-            return Response.redirect(new URL(safeTarget, url).toString(), 301);
+            return Response.redirect(new URL(target, url).toString(), 301);
         }
 
-        const render = PAGES[path];
-        if (render) {
+        if (path === '/') {
             const { lang, setCookie } = resolveLanguage(request, url);
-            return htmlResponse(request, render(lang, { showBlog: dbEnabled }), 200, setCookie);
-        }
-
-        if (dbEnabled && path === '/blog') {
-            return handleBlogList(request, env, url);
-        }
-
-        if (dbEnabled && path.startsWith('/blog/')) {
-            const rest = path.slice('/blog/'.length);
-            if (rest !== '' && !rest.includes('/')) {
-                const slug = safeDecode(rest);
-                if (slug !== null) return handleBlogPost(request, env, url, slug);
-            }
+            return htmlResponse(request, renderPersonal(lang), 200, setCookie);
         }
 
         return notFound(request);

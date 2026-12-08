@@ -53,10 +53,8 @@ test('English version is served with ?lang=en', async () => {
     assert.match(html, /Selected work/);
 });
 
-test('personal page has no blog link without D1 and shows it with D1', async () => {
-    assert.doesNotMatch(await (await get('/')).text(), /href="\/blog"/);
-    const fakeDb = { prepare: () => ({ bind: () => ({ all: async () => ({ results: [] }), first: async () => null }) }) };
-    assert.match(await (await get('/', { ...noD1, DB: fakeDb })).text(), /href="\/blog"/);
+test('personal page has no blog link (blog removed in the one-page version)', async () => {
+    assert.doesNotMatch(await (await get('/')).text(), /href="\/blog/);
 });
 
 test('hero shows the availability status and the three focus chips', async () => {

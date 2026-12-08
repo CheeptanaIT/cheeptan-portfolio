@@ -7,7 +7,7 @@
   "vars": {
     "CONTACT_FROM_EMAIL": "cheeptana.boy@gmail.com"
   },
-  // ยังไม่มี D1 binding: blog และ admin ถูกซ่อนไว้ (ดู README "Blog and admin (D1)")
+  // ไม่มี D1 binding: เว็บเป็นหน้าเดียว (one-page) ไม่มี blog หรือ admin
   // โฟลเดอร์ assets/ เสิร์ฟเป็น static ที่ root (เช่น /css/style.css)
   // Worker รับเฉพาะ path ที่ไม่มีไฟล์ตรงกัน
   "assets": {
