@@ -5,14 +5,13 @@ import worker from '../src/worker.js';
 const noD1 = { CONTACT_FROM_EMAIL: 'sender@example.test' };
 const get = (path, env = noD1) => worker.fetch(new Request(`https://example.test${path}`), env);
 
-test('home is the personal page with the six sections in order', async () => {
+test('home is the personal page with its sections in order', async () => {
     const html = await (await get('/')).text();
     const order = [
         'class="p-header"',
         'class="p-hero"',
         'id="about"',
         'id="works"',
-        'id="notes"',
         'id="contact"',
     ].map((marker) => html.indexOf(marker));
 
@@ -66,11 +65,24 @@ test('hero shows the availability status and the three focus chips', async () =>
     assert.match(html, /<ul class="p-chips">[\s\S]*Virtualization &amp; Systems[\s\S]*Network &amp; Security[\s\S]*Backup &amp; Recovery/);
 });
 
-test('bento layout: hero tiles, works and notes use the grid classes', async () => {
+test('bento layout: hero tiles and works use the grid classes', async () => {
     const html = await (await get('/')).text();
     assert.match(html, /class="p-wrap p-bento"/);
     assert.equal((html.match(/class="p-tile p-hoverable p-work span-2"/g) || []).length, 4);
-    assert.equal((html.match(/class="p-tile p-hoverable span-2"/g) || []).length, 1);
+});
+
+test('notes section and its menu link stay hidden while there are no notes', async () => {
+    for (const path of ['/', '/?lang=en']) {
+        const html = await (await get(path)).text();
+        assert.doesNotMatch(html, /id="notes"/);
+        assert.doesNotMatch(html, /href="#notes"/);
+    }
+});
+
+test('the page never claims the Specialist title', async () => {
+    for (const path of ['/', '/?lang=en']) {
+        assert.doesNotMatch(await (await get(path)).text(), /Specialist/);
+    }
 });
 
 test('the page declares an inline favicon so the browser does not request /favicon.ico', async () => {

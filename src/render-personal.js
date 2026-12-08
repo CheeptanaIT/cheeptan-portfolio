@@ -1,7 +1,7 @@
 /**
  * หน้า personal page แบบหน้าเดียว (หน้าแรก "/") จัดวางเป็น bento grid
  * ลำดับ: header (มีปุ่มสลับ light/dark) → hero → about & focus → selected works
- *       → notes & log → footer (ช่องทางติดต่อ) + ปุ่มทักแชทลอยบนมือถือ
+ *       → notes & log (แสดงเมื่อมีบันทึก) → footer (ช่องทางติดต่อ) + ปุ่มทักแชทลอยบนมือถือ
  */
 import { esc } from './render.js';
 import { personalContent } from './personal-content.js';
@@ -43,7 +43,7 @@ function renderHeader(c, lang, showBlog) {
         <ul class="p-links">
             <li><a href="#about">${esc(ui.nav_about)}</a></li>
             <li><a href="#works">${esc(ui.nav_works)}</a></li>
-            <li><a href="#notes">${esc(ui.nav_notes)}</a></li>
+            ${c.notes.length ? `<li><a href="#notes">${esc(ui.nav_notes)}</a></li>` : ''}
             ${showBlog ? `<li><a href="/blog">${esc(ui.nav_blog)}</a></li>` : ''}
             <li><a href="#contact">${esc(ui.nav_contact)}</a></li>
         </ul>
@@ -158,7 +158,9 @@ function renderWorks(c) {
 </section>`;
 }
 
+/** ซ่อนทั้ง section ถ้ายังไม่มีบันทึกจริง */
 function renderNotes(c) {
+    if (!c.notes.length) return '';
     const ui = c.ui;
     return `
 <section class="p-section" id="notes">

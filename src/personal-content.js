@@ -1,12 +1,12 @@
 /**
  * ข้อมูลของหน้า personal page (หน้าเดียว) แยกสองภาษา
  * - ช่องทางติดต่อที่ url เป็นค่าว่าง จะไม่แสดงในหน้า (เช่น LINE, Fastwork รอใส่ลิงก์จริง)
- * - รายการใน notes ที่ขึ้นต้นด้วย [ตัวอย่าง] คือข้อความแทนที่ต้องแก้ก่อนเผยแพร่
+ * - notes ว่างไว้ section "บันทึก" และลิงก์ในเมนูจะไม่แสดง ใส่รายการ { title, summary, url } เมื่อมีบันทึกจริง
  */
 export const personalContent = {
     th: {
-        site_title: 'Cheeptan Yenlad — IT Infrastructure & System Specialist',
-        meta_description: 'ดูแลระบบ IT Infrastructure, Virtualization และ Network Security ให้ผู้ใช้งานกว่า 200 คน',
+        site_title: 'Cheeptan Yenlad · IT Infrastructure & Support',
+        meta_description: 'เจ้าหน้าที่ IT ดูแล Server บน VMware, Fortinet Firewall, Active Directory และ Backup ให้ผู้ใช้ราว 200 คน',
 
         ui: {
             nav_about: 'เกี่ยวกับ',
@@ -23,7 +23,7 @@ export const personalContent = {
             focus_title: 'เรื่องที่โฟกัส',
             works_eyebrow: 'ผลงานเด่น',
             works_title: 'ปัญหาและวิธีแก้ไข',
-            works_intro: 'ตัวอย่างงานที่ลงมือทำ เริ่มจากปัญหาที่เจอ ไปถึงวิธีแก้และผลที่ได้',
+            works_intro: 'งานที่ตั้งค่าและดูแลเองที่ บจก. บี.ซี.เอฟ. แกรนด์วู้ด',
             label_problem: 'ปัญหา',
             label_solution: 'วิธีแก้ไข',
             label_result: 'ผลลัพธ์',
@@ -33,7 +33,7 @@ export const personalContent = {
             read_more: 'อ่านต่อ',
             contact_eyebrow: 'ติดต่อ',
             contact_title: 'ช่องทางติดต่อ',
-            footer_role: 'IT Infrastructure & System Specialist',
+            footer_role: 'IT Infrastructure & Support',
             rights: 'สงวนลิขสิทธิ์',
         },
 
@@ -41,7 +41,7 @@ export const personalContent = {
             name: 'Cheeptan Yenlad',
             name_th: 'ชีพธนา เย็นลับ',
             role: 'IT Infrastructure & Systems',
-            bio: 'ดูแลระบบ IT และเครือข่ายให้ผู้ใช้กว่า 200 คน เน้นระบบเสถียร ปลอดภัย และกู้คืนได้เมื่อเกิดเหตุ',
+            bio: 'ดูแลระบบ IT และเครือข่ายให้ผู้ใช้ราว 200 คน ตั้งค่า Server, Firewall และ Backup เอง และซัพพอร์ตผู้ใช้ทั้งฮาร์ดแวร์และซอฟต์แวร์',
             status: 'เปิดรับงานฟรีแลนซ์',
             location: 'ตลิ่งชัน กรุงเทพฯ',
             photo_alt: 'รูปของ Cheeptan Yenlad',
@@ -69,52 +69,36 @@ export const personalContent = {
 
         works: [
             {
-                title: 'ดูแลผู้ใช้ 50–200 คนและระบบ Server บน VMware',
+                title: 'Server บน VMware และซัพพอร์ตผู้ใช้ราว 200 คน',
                 tags: ['VMware', 'User Support'],
-                problem: 'ผู้ใช้จำนวนมากพึ่งระบบไอทีทุกวัน ระบบที่ล่มกระทบการทำงานทั้งองค์กร',
-                solution: 'ดูแลระบบ Server บน VMware และให้การสนับสนุนด้านไอทีอย่างครอบคลุม',
-                result: 'มุ่งให้ระบบมี uptime สูงสุด และลดการหยุดระบบที่ไม่ได้วางแผน',
+                problem: 'ผู้ใช้ราว 200 คนใช้ระบบไอทีทุกวัน ถ้า Server ล่มหรือเครื่องเสีย งานของคนที่ใช้ระบบนั้นก็หยุดตาม',
+                solution: 'สร้าง VM และดูแล Host บน VMware เอง และรับเรื่องซัพพอร์ตผู้ใช้ทั้งฮาร์ดแวร์และซอฟต์แวร์',
+                result: 'คนที่ตั้งค่า Server เป็นคนเดียวกับที่รับเรื่องจากผู้ใช้ จึงรู้ว่าปัญหาแต่ละเรื่องมาจากระบบส่วนไหน',
             },
             {
-                title: 'วางความปลอดภัยเครือข่ายด้วย Fortinet',
+                title: 'แบ่ง VLAN และเขียน Policy บน Fortinet',
                 tags: ['Fortinet', 'VLAN'],
-                problem: 'ต้องป้องกันการเข้าถึงที่ไม่ได้รับอนุญาต และจัดสรร Bandwidth ให้เครือข่ายเสถียร',
-                solution: 'ตั้งค่า Fortinet Firewall, Switch และ Access Point พร้อมแบ่ง VLAN และกำหนด Policy',
-                result: 'ควบคุมการเข้าถึงเครือข่ายได้ และการใช้ Bandwidth เป็นไปอย่างเสถียร',
+                problem: 'ต้องกันการเข้าถึงที่ไม่ได้รับอนุญาต และแบ่ง Bandwidth ให้แต่ละส่วนใช้งานได้ไม่ติดขัด',
+                solution: 'แบ่ง VLAN และเขียน Policy บน Fortinet Firewall เอง พร้อมตั้งค่า Switch และ Access Point',
+                result: 'แต่ละ VLAN เข้าถึงได้เฉพาะระบบที่ Policy อนุญาต และ Bandwidth ถูกแบ่งตามที่ตั้งไว้',
             },
             {
-                title: 'จัดระเบียบสิทธิ์การใช้งานด้วย GPO และ Active Directory',
+                title: 'กำหนดสิทธิ์ผู้ใช้ด้วย GPO และ Active Directory',
                 tags: ['Active Directory', 'GPO'],
-                problem: 'สิทธิ์การใช้งานของพนักงานต้องตรงตามนโยบาย และเครื่อง Client ต้องปลอดภัยขึ้น',
-                solution: 'ออกแบบและบริหาร Group Policy (GPO) บน Active Directory',
-                result: 'เครื่อง Client ปลอดภัยขึ้น และสิทธิ์การใช้งานเป็นระเบียบตามนโยบายบริษัท',
+                problem: 'สิทธิ์ของพนักงานต้องตรงกับนโยบายบริษัท และเครื่อง Client ต้องตั้งค่าความปลอดภัยให้เหมือนกันทุกเครื่อง',
+                solution: 'ออกแบบและเขียน Group Policy (GPO) บน Active Directory เอง',
+                result: 'สิทธิ์ของพนักงานตรงกับนโยบาย และเครื่อง Client ได้การตั้งค่าความปลอดภัยชุดเดียวกันจาก GPO',
             },
             {
-                title: 'ระบบ Backup และ NAS ที่กู้คืนได้จริง',
+                title: 'Backup และ NAS ที่ทดสอบ Restore แล้ว',
                 tags: ['Backup', 'NAS'],
-                problem: 'ข้อมูลสำคัญต้องไม่สูญหาย และต้อง Restore ได้ทันทีเมื่อเกิดเหตุฉุกเฉิน',
-                solution: 'ดูแลระบบ Backup และ NAS พร้อมตรวจความถูกต้องของข้อมูลสม่ำเสมอ',
-                result: 'ข้อมูลสำคัญพร้อม Restore เมื่อเกิดเหตุ',
+                problem: 'ข้อมูลสำคัญต้องไม่หาย และต้องกู้คืนได้เมื่อเกิดเหตุ',
+                solution: 'ดูแลระบบ Backup และ NAS ตรวจความถูกต้องของข้อมูลสม่ำเสมอ และทดสอบ Restore จริง',
+                result: 'รู้แน่ว่า Backup ที่มีอยู่กู้คืนได้ เพราะเคยลอง Restore แล้ว',
             },
         ],
 
-        notes: [
-            {
-                title: '[ตัวอย่าง] บทเรียนจากการย้ายระบบ Server',
-                summary: '[ตัวอย่าง] สรุป 2–3 บรรทัด: เจอปัญหาอะไร เรียนรู้อะไร และจะทำต่างไปอย่างไรครั้งหน้า',
-                url: '',
-            },
-            {
-                title: '[ตัวอย่าง] Backup ที่กู้คืนไม่ได้ ก็เท่ากับไม่มี Backup',
-                summary: '[ตัวอย่าง] สรุปสั้นๆ จากประสบการณ์ทดสอบการ Restore จริง',
-                url: '',
-            },
-            {
-                title: '[ตัวอย่าง] Checklist ก่อนปล่อยนโยบาย Firewall ใหม่',
-                summary: '[ตัวอย่าง] สรุปขั้นตอนที่ใช้ตรวจก่อนเปลี่ยน Policy ให้ไม่กระทบผู้ใช้',
-                url: '',
-            },
-        ],
+        notes: [],
 
         channels: [
             { key: 'line', label: 'LINE', value: '', url: '' },
@@ -131,8 +115,8 @@ export const personalContent = {
     },
 
     en: {
-        site_title: 'Cheeptan Yenlad — IT Infrastructure & System Specialist',
-        meta_description: 'Keeping IT infrastructure, virtualization and network security running for 200+ users.',
+        site_title: 'Cheeptan Yenlad · IT Infrastructure & Support',
+        meta_description: 'IT officer running VMware servers, Fortinet firewalls, Active Directory and backups for about 200 users.',
 
         ui: {
             nav_about: 'About',
@@ -149,7 +133,7 @@ export const personalContent = {
             focus_title: 'What I focus on',
             works_eyebrow: 'Selected work',
             works_title: 'Problems & how I solved them',
-            works_intro: 'Examples of work I have hands-on experience with: the problem, the fix, and the outcome.',
+            works_intro: 'Systems I set up and run myself at B.C.F. Grandwood.',
             label_problem: 'Problem',
             label_solution: 'Solution',
             label_result: 'Result',
@@ -159,7 +143,7 @@ export const personalContent = {
             read_more: 'Read more',
             contact_eyebrow: 'Contact',
             contact_title: 'Get in touch',
-            footer_role: 'IT Infrastructure & System Specialist',
+            footer_role: 'IT Infrastructure & Support',
             rights: 'All rights reserved.',
         },
 
@@ -167,7 +151,7 @@ export const personalContent = {
             name: 'Cheeptan Yenlad',
             name_th: null,
             role: 'IT Infrastructure & Systems',
-            bio: 'I keep IT systems and networks running for 200+ users, focused on stability, security, and recovery.',
+            bio: 'I run IT systems and the network for about 200 users. I set up the servers, firewall and backups myself, and handle hardware and software support.',
             status: 'Open for freelance work',
             location: 'Taling Chan, Bangkok, Thailand',
             photo_alt: 'Photo of Cheeptan Yenlad',
@@ -195,52 +179,36 @@ export const personalContent = {
 
         works: [
             {
-                title: 'Supporting 50–200 users and VMware-based servers',
+                title: 'VMware servers and support for about 200 users',
                 tags: ['VMware', 'User Support'],
-                problem: 'Many users depend on IT every day, and an outage stops work across the whole organization.',
-                solution: 'Maintain VMware-based servers and provide comprehensive IT support.',
-                result: 'Aim for maximum uptime and fewer unplanned outages.',
+                problem: 'About 200 people use IT systems every day. When a server goes down or a machine breaks, their work stops with it.',
+                solution: 'I build the VMs and manage the VMware hosts myself, and handle user support for hardware and software.',
+                result: 'The person who set up the servers is the one taking the support calls, so I know which part of the system each problem comes from.',
             },
             {
-                title: 'Network security with Fortinet',
+                title: 'VLANs and firewall policy on Fortinet',
                 tags: ['Fortinet', 'VLAN'],
-                problem: 'Block unauthorized access and keep bandwidth allocation stable across the network.',
-                solution: 'Configure Fortinet firewalls, switches and access points, with VLAN segmentation and policy rules.',
-                result: 'Access to the network is controlled and bandwidth stays stable.',
+                problem: 'Unauthorized access had to be blocked, and bandwidth split so each part of the network runs without congestion.',
+                solution: 'I split the network into VLANs and wrote the Fortinet firewall policies myself, then configured the switches and access points.',
+                result: 'Each VLAN reaches only the systems its policy allows, and bandwidth is shared the way I set it.',
             },
             {
-                title: 'Access control with GPO and Active Directory',
+                title: 'User permissions with GPO and Active Directory',
                 tags: ['Active Directory', 'GPO'],
-                problem: 'Employee access rights must match policy, and client machines need stronger security.',
-                solution: 'Design and manage Group Policy (GPO) in Active Directory.',
-                result: 'Client machines are more secure and access rights follow company policy.',
+                problem: 'Employee permissions had to match company policy, and every client machine needed the same security settings.',
+                solution: 'I designed and wrote the Group Policy Objects (GPOs) in Active Directory myself.',
+                result: 'Permissions match company policy, and every client gets the same security settings from GPO.',
             },
             {
-                title: 'Backup and NAS that can actually restore',
+                title: 'Backup and NAS with tested restores',
                 tags: ['Backup', 'NAS'],
-                problem: 'Critical data must not be lost, and it must be restorable immediately in an emergency.',
-                solution: 'Maintain backup systems and NAS storage, and regularly verify data integrity.',
-                result: 'Critical data is ready to restore when something goes wrong.',
+                problem: 'Important data must not be lost, and it has to be recoverable when something goes wrong.',
+                solution: 'I run the backup system and NAS, check data integrity regularly, and test real restores.',
+                result: 'I know the backups can be restored because I have restored from them.',
             },
         ],
 
-        notes: [
-            {
-                title: '[Sample] Lessons from a server migration',
-                summary: '[Sample] Two or three lines: what went wrong, what I learned, and what I would do differently.',
-                url: '',
-            },
-            {
-                title: '[Sample] A backup you cannot restore is not a backup',
-                summary: '[Sample] A short takeaway from a real restore test.',
-                url: '',
-            },
-            {
-                title: '[Sample] Checklist before rolling out new firewall policy',
-                summary: '[Sample] The steps I use to change policy without disrupting users.',
-                url: '',
-            },
-        ],
+        notes: [],
 
         channels: [
             { key: 'line', label: 'LINE', value: '', url: '' },
