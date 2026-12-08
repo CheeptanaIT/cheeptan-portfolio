@@ -3,7 +3,8 @@
  * ไฟล์ static ใน assets/ จะถูกเสิร์ฟโดย assets binding ก่อนเสมอ
  * Worker นี้รับเฉพาะ route ที่ไม่มีไฟล์ static ตรงกัน
  */
-import { DEFAULT_LANGUAGE, SITE_LANGUAGES, renderHome, renderPortfolio } from './render.js';
+import { DEFAULT_LANGUAGE, SITE_LANGUAGES, renderPortfolio } from './render.js';
+import { renderPersonal } from './render-personal.js';
 import { renderBlogList, renderBlogPost } from './render-blog.js';
 import { listPublishedPosts, getPublishedPost } from './blog.js';
 import { handleContact } from './contact.js';
@@ -102,7 +103,7 @@ function legacyRedirect(url) {
 }
 
 const PAGES = {
-    '/': renderHome,
+    '/': renderPersonal,
     '/portfolio': renderPortfolio,
 };
 
@@ -136,13 +137,16 @@ export default {
         const url = new URL(request.url);
         const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
 
+        // blog และ admin ต้องใช้ D1 (binding DB) ถ้ายังไม่ได้ตั้งค่า จะซ่อนทั้งหมด
+        const dbEnabled = Boolean(env.DB);
+
         // URL ของฟอร์มติดต่อคงเดิม (main.js เรียก contact-handler.php) จึงไม่ต้องแก้ JS
         if (path === '/contact-handler.php') {
             return handleContact(request, env);
         }
 
         // admin panel ใช้ POST ด้วย จึงต้องตรวจก่อนเช็ค method ของหน้าสาธารณะ
-        const adminResponse = await handleAdmin(request, env, url);
+        const adminResponse = dbEnabled ? await handleAdmin(request, env, url) : null;
         if (adminResponse) return adminResponse;
 
         // robots.txt ไม่อยู่ใน assets/ (ไฟล์ของ PHP site ยังอยู่ที่ root) จึงตอบจาก Worker
@@ -158,20 +162,22 @@ export default {
 
         const target = legacyRedirect(url);
         if (target) {
-            return Response.redirect(new URL(target, url).toString(), 301);
+            // ลิงก์ blog เก่าที่ยังใช้ไม่ได้ ให้กลับไปหน้าแรกแทน
+            const safeTarget = !dbEnabled && target.startsWith('/blog') ? '/' : target;
+            return Response.redirect(new URL(safeTarget, url).toString(), 301);
         }
 
         const render = PAGES[path];
         if (render) {
             const { lang, setCookie } = resolveLanguage(request, url);
-            return htmlResponse(request, render(lang), 200, setCookie);
+            return htmlResponse(request, render(lang, { showBlog: dbEnabled }), 200, setCookie);
         }
 
-        if (path === '/blog') {
+        if (dbEnabled && path === '/blog') {
             return handleBlogList(request, env, url);
         }
 
-        if (path.startsWith('/blog/')) {
+        if (dbEnabled && path.startsWith('/blog/')) {
             const rest = path.slice('/blog/'.length);
             if (rest !== '' && !rest.includes('/')) {
                 const slug = safeDecode(rest);

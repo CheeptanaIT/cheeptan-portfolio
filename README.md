@@ -2,71 +2,103 @@
 
 Personal portfolio / resume site for **Cheeptan Yenlad** — IT Infrastructure & Operations Specialist.
 
-**Live site:** [cheeptana.infinityfree.io](http://cheeptana.infinityfree.io/)
+**Live site:** https://cheeptan-portfolio.<your-subdomain>.workers.dev (set after the first deploy)
 
 ## Features
 
 - Bilingual Thai / English with a persistent language switch (cookie-based)
-- Working contact form — sends via SMTP (PHPMailer) in production, falls back to `mail()` locally
-- Portfolio page for project and document case studies
-- Blog backed by MySQL (schema included), with a password-protected `/admin/` panel for writing and editing posts
+- Working contact form, sent through the Brevo HTTP API
 - Responsive layout, reviewed against WCAG accessibility basics
-- Auto-deploys to hosting via GitHub Actions on every push to `master`
+- Auto-deploys to Cloudflare Workers on every push to `master`
+- Blog and `/admin` panel: **hidden for now** (they need Cloudflare D1, which is not enabled yet). See [Blog and admin (D1)](#blog-and-admin-d1)
 
 ## Tech stack
 
-- PHP 8, no framework — a single [config.php](config.php) drives all page content
-- MySQL / MariaDB via PDO for the blog
-- Vanilla CSS and JavaScript, no build step
-- [PHPMailer](includes/PHPMailer) for SMTP email delivery
-- GitHub Actions + FTP deploy to shared hosting
+- Cloudflare Workers (JavaScript ES modules), no framework and no build step
+- Static assets (CSS, JS, images) served from `assets/` through the Workers assets binding
+- Brevo HTTP API for contact-form email
+- Cloudflare D1 (SQLite) for blog posts and login-attempt counters — optional, see below
+- Tests with the Node.js built-in test runner (`node --test`)
+- GitHub Actions for CI (tests on every PR) and deploy (tests, then `wrangler deploy`)
 
 ## Project structure
 
 ```
-config.php            All site copy/content, split by language (th/en)
-includes/             Shared layout (header/footer), language + DB helpers, icons
-index.php             Home page (hero, about, competencies, achievements, contact)
-portfolio.php         Portfolio / case studies page
-blog.php, blog-post.php  MySQL-backed blog listing and post detail
-contact-handler.php   Contact form submission endpoint
-assets/               CSS, JS, images
-schema.sql            MySQL schema + seed data for the blog
-.github/workflows/    CI deploy workflow
+src/
+  worker.js          Entry point: routing, language selection, legacy URL redirects
+  content.js         All site copy, split by language (th/en)
+  render.js          Home and portfolio pages, shared layout
+  render-blog.js     Blog list and post pages (D1)
+  blog.js            Blog queries (D1)
+  contact.js         Contact form handler (Brevo)
+  admin/             Admin auth, session, CSRF, rate limit, routes (D1)
+  render-admin.js    Admin pages (D1)
+migrations/          D1 schema migrations, applied in filename order
+assets/              CSS, JavaScript, images (served at /css, /js, /img)
+test/                Test suite
+wrangler.jsonc       Worker configuration (bindings, vars, assets)
 ```
 
 ## Local development
 
 ```bash
-php -S 127.0.0.1:8899
+npm install
+cp .dev.vars.example .dev.vars   # then fill in BREVO_API_KEY (and the admin keys once D1 is enabled)
+npm run dev                      # http://127.0.0.1:8787
 ```
 
-The blog feature additionally needs a local MySQL/MariaDB server, with the database
-created first and the schema imported into it:
+Run the tests:
 
 ```bash
-mysql -u root -e "CREATE DATABASE p1_home_blog CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-mysql -u root p1_home_blog < schema.sql
+npm test
 ```
 
-## Admin panel
+## Secrets
 
-Blog posts are managed at `/admin/` (list, create, edit, delete — no public link, reached by
-typing the URL directly). It's protected by a single password, stored only as a hash via
-`ADMIN_PASSWORD_HASH` — never the plaintext. Generate it once with:
+`BREVO_API_KEY` is kept in GitHub Actions secrets. The deploy workflow copies it to the Worker as a Worker secret on every deploy, so you don't need to run `wrangler secret put` for it.
 
-```bash
-php -r "echo password_hash('your-password', PASSWORD_DEFAULT), PHP_EOL;"
-```
+If you change the key, update the GitHub secret and push to `master` (or run the deploy workflow manually).
 
-Then set the resulting hash as the `ADMIN_PASSWORD_HASH` value in `includes/local.env.php`
-(local dev) or as a GitHub Secret of the same name (production).
+`CONTACT_FROM_EMAIL` is a plain variable in `wrangler.jsonc`. It must be a sender address that is verified in Brevo.
 
 ## Deployment
 
-Every push to `master` triggers [.github/workflows/deploy.yml](.github/workflows/deploy.yml), which uploads the site to hosting via FTP using GitHub Secrets (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR`).
+Pushing to `master` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
 
-Database and SMTP credentials are read from environment variables at runtime — see [.env.example](.env.example) for the full list and where to find each value on the hosting side.
+1. `npm test`
+2. `wrangler deploy`
+
+It needs two GitHub Actions secrets:
+
+- `CLOUDFLARE_API_TOKEN`: a token with Workers Scripts (Edit) and Account Settings (Read) permissions. Add D1 (Edit) once the blog is enabled
+- `CLOUDFLARE_ACCOUNT_ID`
+
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs the tests on every pull request.
+
+## Blog and admin (D1)
+
+Blog and admin are off while the Worker has no `DB` binding. In that state `/blog`, `/blog/<slug>` and `/admin/*` return 404, the nav and footer hide the blog link, and old `blog.php` links redirect to the home page.
+
+To turn them on:
+
+1. Create the database and add the binding to `wrangler.jsonc`:
+   ```jsonc
+   "d1_databases": [
+     { "binding": "DB", "database_name": "cheeptan-portfolio-blog", "database_id": "<id from wrangler d1 create>" }
+   ]
+   ```
+2. Apply the migrations: `npm run db:migrate:remote`
+3. Set the admin secrets:
+   ```bash
+   npx wrangler secret put ADMIN_PASSWORD     # the admin login password
+   npx wrangler secret put SESSION_SECRET     # any long random string, used to sign admin sessions
+   ```
+4. Add a step to `deploy.yml` that runs `npx wrangler d1 migrations apply <name> --remote` before `wrangler deploy`
+5. Add `D1 (Edit)` to the `CLOUDFLARE_API_TOKEN` permissions
+
+Blog posts live in D1, not in git. To move posts from the old MySQL database, export the `blog_posts` table and import it into D1 with the same columns (the schema is in `migrations/0001_blog_posts.sql`).
+
+The admin panel is protected by a password with a login rate limit (5 failed attempts per 15 minutes per IP, then a 15-minute lock). It is excluded from search engines by `robots.txt` and by a `noindex` meta tag.
 
 ## License
 

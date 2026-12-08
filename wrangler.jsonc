@@ -3,20 +3,13 @@
   "name": "cheeptan-portfolio",
   "main": "src/worker.js",
   "compatibility_date": "2026-07-01",
-  // โฟลเดอร์ assets/ เสิร์ฟเป็น static ที่ root (เช่น /css/style.css)
-  // Worker รับเฉพาะ path ที่ไม่มีไฟล์ตรงกัน
   // ค่าที่ไม่ใช่ความลับ — ต้องเป็นอีเมลที่ verify ไว้ใน Brevo
   "vars": {
     "CONTACT_FROM_EMAIL": "cheeptana.boy@gmail.com"
   },
-  // ฐานข้อมูล blog (D1) — migrations อยู่ใน migrations/
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "cheeptan-portfolio-blog",
-      "database_id": "e125bb9e-7ae1-4be4-96a4-249475a5d812"
-    }
-  ],
+  // ยังไม่มี D1 binding: blog และ admin ถูกซ่อนไว้ (ดู README "Blog and admin (D1)")
+  // โฟลเดอร์ assets/ เสิร์ฟเป็น static ที่ root (เช่น /css/style.css)
+  // Worker รับเฉพาะ path ที่ไม่มีไฟล์ตรงกัน
   "assets": {
     "directory": "./assets",
     "binding": "ASSETS"

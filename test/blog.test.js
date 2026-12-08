@@ -93,11 +93,10 @@ test('database failure shows the error-state message with status 200', async () 
     assert.match(await res.text(), /ไม่สามารถโหลดบทความได้ในขณะนี้/);
 });
 
-test('missing DB binding is treated as a database error, not a crash', async () => {
+test('missing DB binding hides the blog (404) instead of crashing', async () => {
     env = {};
     const res = await get('/blog');
-    assert.equal(res.status, 200);
-    assert.match(await res.text(), /ไม่สามารถโหลดบทความได้/);
+    assert.equal(res.status, 404);
 });
 
 test('published post renders title, escaped content and line breaks', async () => {

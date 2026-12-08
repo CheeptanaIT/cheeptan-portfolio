@@ -5,12 +5,14 @@
   "scripts": {
     "dev": "wrangler dev",
     "test": "node --test",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply cheeptan-portfolio-blog --local",
+    "db:migrate:remote": "wrangler d1 migrations apply cheeptan-portfolio-blog --remote"
   },
   "devDependencies": {
     "wrangler": "^4"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   }
 }

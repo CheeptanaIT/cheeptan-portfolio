@@ -1,0 +1,637 @@
+/* Personal page (หน้าเดียว) — bento grid, ธีมสว่างเป็นค่าเริ่มต้น, [data-theme="dark"] คือโหมดมืด */
+
+/* ฟอนต์ IBM Plex Sans Thai เก็บไว้ในเว็บเอง (แยกตาม subset ตาม unicode-range) */
+@font-face {
+    font-family: "IBM Plex Sans Thai";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/plex-thai-thai-400.woff2) format("woff2");
+    unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face {
+    font-family: "IBM Plex Sans Thai";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(/fonts/plex-thai-latin-400.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "IBM Plex Sans Thai";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(/fonts/plex-thai-thai-600.woff2) format("woff2");
+    unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face {
+    font-family: "IBM Plex Sans Thai";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(/fonts/plex-thai-latin-600.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "IBM Plex Sans Thai";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(/fonts/plex-thai-thai-700.woff2) format("woff2");
+    unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face {
+    font-family: "IBM Plex Sans Thai";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(/fonts/plex-thai-latin-700.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    color-scheme: light;
+    --bg: #fafafa;
+    --fg: #111827;
+    --muted: #5b6474;
+    --line: #e5e7eb;
+    --card: #ffffff;
+    --accent: #2f6f5e;
+    --accent-fg: #ffffff;
+    --shadow: 0 1px 2px rgba(17, 24, 39, 0.05);
+    --radius: 20px;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b0f19;
+    --fg: #ecebe6;
+    --muted: #9ca3af;
+    --line: #232a38;
+    --card: #131928;
+    --accent: #6fd3b5;
+    --accent-fg: #0b0f19;
+    --shadow: none;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "IBM Plex Sans Thai", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+a {
+    color: var(--accent);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.25;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.p-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 1. Header */
+.p-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+}
+
+.p-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+}
+
+.p-brand {
+    font-weight: 700;
+    color: var(--fg);
+    text-decoration: none;
+    margin-right: auto;
+}
+
+.p-links {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.p-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.p-links a:hover {
+    color: var(--fg);
+}
+
+.p-tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.p-lang {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.p-lang a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.p-lang a.is-active {
+    color: var(--fg);
+    font-weight: 600;
+}
+
+.p-theme {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--fg);
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p-theme::before {
+    content: "\263E";
+}
+
+[data-theme="dark"] .p-theme::before {
+    content: "\2600";
+}
+
+/* Bento grid: 4 คอลัมน์บนจอใหญ่ */
+.p-bento {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.p-tile {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.span-2 {
+    grid-column: span 2;
+}
+
+/* 2. Hero */
+.p-hero {
+    padding: 56px 0 48px;
+}
+
+.p-hero .p-identity {
+    grid-column: span 3;
+    padding: 40px;
+    justify-content: center;
+}
+
+.p-hero .p-photo {
+    grid-column: span 1;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* รูปเต็มกล่องตามความสูงของการ์ดข้อความ (บนจอใหญ่), บนมือถือใช้สัดส่วนรูปเดิม */
+.p-hero .p-photo picture {
+    display: block;
+    height: 100%;
+}
+
+.p-hero .p-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% 20%;
+}
+
+.p-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin: 0 0 14px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.p-role {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+.p-hero h1 {
+    font-size: 2.6rem;
+    margin: 0;
+}
+
+.p-name-th {
+    color: var(--muted);
+    margin: 0;
+}
+
+.p-bio {
+    font-size: 1.1rem;
+    margin: 8px 0 4px;
+}
+
+.p-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 4px;
+    padding: 0;
+}
+
+.p-chips li {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 3px 10px;
+}
+
+.p-meta {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.p-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.p-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.p-btn-primary {
+    background: var(--accent);
+    color: var(--accent-fg);
+}
+
+.p-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* sections ทั่วไป */
+.p-section {
+    padding: 64px 0;
+    border-top: 1px solid var(--line);
+}
+
+.p-section-alt {
+    background: var(--card);
+}
+
+.p-eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+.p-section h2,
+.p-footer h2 {
+    font-size: 1.8rem;
+    margin: 0 0 12px;
+}
+
+.p-section .p-tile h2 {
+    font-size: 1.2rem;
+    margin: 0 0 6px;
+}
+
+.p-intro {
+    color: var(--muted);
+    margin: 0 0 28px;
+}
+
+.p-muted {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* 3. About & focus */
+.p-timeline {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.p-timeline li {
+    border-left: 2px solid var(--line);
+    padding-left: 16px;
+}
+
+.p-timeline strong,
+.p-focus strong {
+    display: block;
+}
+
+.p-focus {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.p-focus li {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 16px;
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+/* 4. Selected works (การ์ดละ 2 คอลัมน์ = 2x2 บนจอใหญ่) และ 5. Notes */
+.p-work dl {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.p-work dt {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.p-work dd {
+    margin: 0 0 6px;
+}
+
+.p-work h3,
+.p-tile > h3 {
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.p-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.p-tags li {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 10px;
+}
+
+.p-card-link {
+    margin-top: auto;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* 6. Footer / ช่องทางติดต่อ */
+.p-footer {
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    padding: 64px 0 40px;
+}
+
+.p-channels {
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.p-channels a {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--fg);
+}
+
+.p-channels a strong {
+    font-size: 1rem;
+}
+
+.p-channels a span {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.p-copy {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ปุ่มทักแชทลอยด้านล่าง (แสดงเฉพาะมือถือ) */
+.p-chat-fab {
+    display: none;
+}
+
+/* hover motion 180ms (ปิดเมื่อ reduce motion) */
+.p-hoverable,
+.p-focus li,
+.p-channels a {
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.p-hoverable:hover,
+.p-focus li:hover,
+.p-channels a:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+    .p-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .span-2,
+    .p-hero .p-identity {
+        grid-column: span 2;
+    }
+
+    .p-hero .p-photo {
+        grid-column: span 2;
+        width: 280px;
+        justify-self: start;
+    }
+}
+
+@media (max-width: 640px) {
+    .p-bento {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .span-2,
+    .p-hero .p-identity,
+    .p-hero .p-photo {
+        grid-column: span 1;
+    }
+
+    .p-hero {
+        padding: 24px 0 96px;
+    }
+
+    .p-hero .p-identity {
+        padding: 24px;
+        order: 2;
+    }
+
+    /* บนมือถือ รูปเป็นวงกลมเล็กอยู่เหนือชื่อ ไม่เหลือพื้นที่ว่างข้างรูป */
+    .p-hero .p-photo {
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        order: 1;
+        justify-self: start;
+    }
+
+    .p-hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .p-section {
+        padding: 48px 0;
+    }
+
+    .p-chat-fab {
+        display: block;
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        z-index: 20;
+        text-align: center;
+        padding: 14px 20px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-fg);
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .p-hoverable,
+    .p-focus li,
+    .p-channels a,
+    .p-btn,
+    .p-hoverable:hover,
+    .p-focus li:hover,
+    .p-channels a:hover,
+    .p-btn:hover {
+        transition: none;
+        transform: none;
+    }
+}

@@ -37,7 +37,7 @@ export function icon(name) {
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 }
 
-function header(data, lang, currentPage, path) {
+function header(data, lang, currentPage, path, showBlog) {
     const ui = data.ui;
     const brandHref = currentPage === 'home' ? '#top' : '/';
     const blogActive = currentPage === 'blog' ? ' is-active' : '';
@@ -62,7 +62,7 @@ function header(data, lang, currentPage, path) {
             <li><a href="/#about">${esc(ui.nav_about)}</a></li>
             <li><a href="/#competencies">${esc(ui.nav_competencies)}</a></li>
             <li><a href="/#achievements">${esc(ui.nav_achievements)}</a></li>
-            <li><a href="/blog" class="${blogActive.trim()}">${esc(ui.nav_blog)}</a></li>
+            ${showBlog ? `<li><a href="/blog" class="${blogActive.trim()}">${esc(ui.nav_blog)}</a></li>` : ''}
             <li><a href="/#contact">${esc(ui.nav_contact)}</a></li>
             <li class="nav-lang-switch">
                 <a href="${langLink('th')}" class="${langActive('th').trim()}">TH</a>
@@ -76,7 +76,7 @@ function header(data, lang, currentPage, path) {
 `;
 }
 
-function footer(data) {
+function footer(data, showBlog) {
     const ui = data.ui;
     return `</main>
 <footer class="site-footer-wrap">
@@ -92,7 +92,7 @@ function footer(data) {
                     <a href="/#about">${esc(ui.nav_about)}</a>
                     <a href="/#competencies">${esc(ui.nav_competencies)}</a>
                     <a href="/#achievements">${esc(ui.nav_achievements)}</a>
-                    <a href="/blog">${esc(ui.nav_blog)}</a>
+                    ${showBlog ? `<a href="/blog">${esc(ui.nav_blog)}</a>` : ''}
                     <a href="/#contact">${esc(ui.nav_contact)}</a>
                 </nav>
             </div>
@@ -109,12 +109,13 @@ function footer(data) {
 }
 
 /** ประกอบ layout ทั้งหน้า (header + body + footer) */
-export function page({ lang, currentPage, path, body }) {
+// showBlog = true เฉพาะตอนมี D1 binding (blog และ admin เปิดใช้งาน)
+export function page({ lang, currentPage, path, body, showBlog = false }) {
     const data = content[lang];
-    return header(data, lang, currentPage, path) + body + footer(data);
+    return header(data, lang, currentPage, path, showBlog) + body + footer(data, showBlog);
 }
 
-export function renderHome(lang) {
+export function renderHome(lang, { showBlog = false } = {}) {
     const data = content[lang];
     const ui = data.ui;
 
@@ -279,10 +280,10 @@ export function renderHome(lang) {
     </div>
 </section>
 `;
-    return page({ lang, currentPage: 'home', path: '/', body });
+    return page({ lang, currentPage: 'home', path: '/', body, showBlog });
 }
 
-export function renderPortfolio(lang) {
+export function renderPortfolio(lang, { showBlog = false } = {}) {
     const data = content[lang];
     const p = data.portfolio;
 
@@ -326,5 +327,5 @@ export function renderPortfolio(lang) {
     </div>
 </section>
 `;
-    return page({ lang, currentPage: 'portfolio', path: '/portfolio', body });
+    return page({ lang, currentPage: 'portfolio', path: '/portfolio', body, showBlog });
 }

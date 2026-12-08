@@ -20,7 +20,7 @@ test('home page defaults to Thai', async () => {
     assert.match(res.headers.get('content-type'), /text\/html/);
     const html = await res.text();
     assert.match(html, /<html lang="th">/);
-    assert.match(html, /นายชีพธนา เย็นลับ/);
+    assert.match(html, /ชีพธนา เย็นลับ/);
     assert.equal(res.headers.get('set-cookie'), null);
 });
 
@@ -28,7 +28,7 @@ test('?lang=en renders English and sets the site_lang cookie', async () => {
     const res = await get('/?lang=en');
     const html = await res.text();
     assert.match(html, /<html lang="en">/);
-    assert.match(html, /Open to New Opportunities/);
+    assert.match(html, /Selected work/);
     const cookie = res.headers.get('set-cookie');
     assert.match(cookie, /^site_lang=en;/);
     assert.match(cookie, /HttpOnly|Secure/);
