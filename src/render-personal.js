@@ -1,0 +1,207 @@
+/**
+ * หน้า personal page แบบหน้าเดียว (หน้าแรก "/")
+ * ลำดับ: header (มีปุ่มสลับ light/dark) → hero → about & focus → selected works
+ *       → notes & log → footer (ช่องทางติดต่อ)
+ */
+import { esc } from './render.js';
+import { personalContent } from './personal-content.js';
+
+const SUPPORTED = ['th', 'en'];
+
+function renderHead(c, lang) {
+    return `<!DOCTYPE html>
+<html lang="${esc(lang)}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>${esc(c.site_title)}</title>
+    <meta name="description" content="${esc(c.meta_description)}">
+    <link rel="stylesheet" href="/css/personal.css">
+    <script src="/js/theme.js"></script>
+</head>
+<body>`;
+}
+
+function renderHeader(c, lang, showBlog) {
+    const ui = c.ui;
+    const langLink = (code) => `/?lang=${code}`;
+    const langClass = (code) => (lang === code ? ' is-active' : '');
+    return `
+<header class="p-header">
+    <nav class="p-nav" aria-label="${esc(ui.nav_about)}">
+        <a class="p-brand" href="#top">Cheeptan Yenlad</a>
+        <ul class="p-links">
+            <li><a href="#about">${esc(ui.nav_about)}</a></li>
+            <li><a href="#works">${esc(ui.nav_works)}</a></li>
+            <li><a href="#notes">${esc(ui.nav_notes)}</a></li>
+            ${showBlog ? `<li><a href="/blog">${esc(ui.nav_blog)}</a></li>` : ''}
+            <li><a href="#contact">${esc(ui.nav_contact)}</a></li>
+        </ul>
+        <div class="p-tools">
+            <div class="p-lang" aria-label="${esc(ui.lang_label)}">
+                <a href="${langLink('th')}" class="${langClass('th').trim()}" hreflang="th">TH</a>
+                <span aria-hidden="true">/</span>
+                <a href="${langLink('en')}" class="${langClass('en').trim()}" hreflang="en">EN</a>
+            </div>
+            <button type="button" class="p-theme" id="theme-toggle" aria-label="${esc(ui.theme_label)}" title="${esc(ui.theme_label)}"></button>
+        </div>
+    </nav>
+</header>`;
+}
+
+/** ช่องทางแชท: ใช้ LINE ก่อน ถ้ายังไม่ได้ใส่ลิงก์จะใช้อีเมลแทน */
+function chatChannel(channels) {
+    return channels.find((ch) => ch.key === 'line') ?? channels.find((ch) => ch.key === 'email') ?? null;
+}
+
+function renderHero(c, channels) {
+    const h = c.hero;
+    const ui = c.ui;
+    const chat = chatChannel(channels);
+    const chatAttrs = chat && chat.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+    return `
+<section class="p-hero" id="top">
+    <div class="p-wrap p-hero-grid">
+        <div class="p-hero-text">
+            <p class="p-role">${esc(h.role)}</p>
+            <h1>${esc(h.name)}</h1>
+            ${h.name_th ? `<p class="p-name-th">${esc(h.name_th)}</p>` : ''}
+            <p class="p-bio">${esc(h.bio)}</p>
+            <p class="p-meta">${esc(h.location)}</p>
+            <div class="p-actions">
+                ${chat ? `<a class="p-btn p-btn-primary" href="${esc(chat.url)}"${chatAttrs}>${esc(ui.chat)}</a>` : ''}
+                <a class="p-btn" href="#works">${esc(ui.view_works)}</a>
+            </div>
+        </div>
+        <figure class="p-photo">
+            <img src="/img/profile.jpg" alt="${esc(h.photo_alt)}" width="800" height="1000">
+        </figure>
+    </div>
+</section>`;
+}
+
+function renderAbout(c) {
+    const ui = c.ui;
+    const a = c.about;
+    return `
+<section class="p-section" id="about">
+    <div class="p-wrap">
+        <p class="p-eyebrow">${esc(ui.about_eyebrow)}</p>
+        <div class="p-two-col">
+            <div>
+                <h2>${esc(ui.experience_title)}</h2>
+                <ul class="p-timeline">
+                    ${a.experience.map((e) => `<li>
+                        <strong>${esc(e.title)}</strong>
+                        <span class="p-muted">${esc(e.org)} · ${esc(e.period)}</span>
+                    </li>`).join('\n                    ')}
+                </ul>
+            </div>
+            <div>
+                <h2>${esc(ui.focus_title)}</h2>
+                <ul class="p-focus">
+                    ${a.focus.map((f) => `<li>
+                        <strong>${esc(f.title)}</strong>
+                        <span class="p-muted">${esc(f.text)}</span>
+                    </li>`).join('\n                    ')}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>`;
+}
+
+function renderWorks(c) {
+    const ui = c.ui;
+    return `
+<section class="p-section p-section-alt" id="works">
+    <div class="p-wrap">
+        <p class="p-eyebrow">${esc(ui.works_eyebrow)}</p>
+        <h2>${esc(ui.works_title)}</h2>
+        <p class="p-intro">${esc(ui.works_intro)}</p>
+        <div class="p-grid">
+            ${c.works.map((w) => `<article class="p-card">
+                <h3>${esc(w.title)}</h3>
+                <ul class="p-tags">
+                    ${w.tags.map((t) => `<li>${esc(t)}</li>`).join('')}
+                </ul>
+                <dl>
+                    <dt>${esc(ui.label_problem)}</dt>
+                    <dd>${esc(w.problem)}</dd>
+                    <dt>${esc(ui.label_solution)}</dt>
+                    <dd>${esc(w.solution)}</dd>
+                    <dt>${esc(ui.label_result)}</dt>
+                    <dd>${esc(w.result)}</dd>
+                </dl>
+            </article>`).join('\n            ')}
+        </div>
+    </div>
+</section>`;
+}
+
+function renderNotes(c) {
+    const ui = c.ui;
+    return `
+<section class="p-section" id="notes">
+    <div class="p-wrap">
+        <p class="p-eyebrow">${esc(ui.notes_eyebrow)}</p>
+        <h2>${esc(ui.notes_title)}</h2>
+        <p class="p-intro">${esc(ui.notes_intro)}</p>
+        <div class="p-grid">
+            ${c.notes.map((n) => `<article class="p-card">
+                <h3>${esc(n.title)}</h3>
+                <p class="p-muted">${esc(n.summary)}</p>
+                ${n.url ? `<a class="p-card-link" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(ui.read_more)} &rarr;</a>` : ''}
+            </article>`).join('\n            ')}
+        </div>
+    </div>
+</section>`;
+}
+
+function renderFooter(c, channels) {
+    const ui = c.ui;
+    const year = new Date().getFullYear();
+    const external = (url) => (url.startsWith('http') ? ' target="_blank" rel="noopener"' : '');
+    return `
+</main>
+<footer class="p-footer" id="contact">
+    <div class="p-wrap">
+        <p class="p-eyebrow">${esc(ui.contact_eyebrow)}</p>
+        <h2>${esc(ui.contact_title)}</h2>
+        <ul class="p-channels">
+            ${channels.map((ch) => `<li>
+                <a href="${esc(ch.url)}"${external(ch.url)}>
+                    <strong>${esc(ch.label)}</strong>
+                    <span>${esc(ch.value || ch.label)}</span>
+                </a>
+            </li>`).join('\n            ')}
+        </ul>
+        <p class="p-copy">&copy; ${year} Cheeptan Yenlad · ${esc(ui.footer_role)} · ${esc(ui.rights)}</p>
+    </div>
+</footer>
+</body>
+</html>
+`;
+}
+
+/** ช่องทางที่ยังไม่มีลิงก์จะไม่แสดง */
+function visibleChannels(c) {
+    return c.channels.filter((ch) => ch.url);
+}
+
+export function renderPersonal(lang, { showBlog = false } = {}) {
+    const safeLang = SUPPORTED.includes(lang) ? lang : 'th';
+    const c = personalContent[safeLang];
+    const channels = visibleChannels(c);
+    return (
+        renderHead(c, safeLang) +
+        renderHeader(c, safeLang, showBlog) +
+        '\n<main>' +
+        renderHero(c, channels) +
+        renderAbout(c) +
+        renderWorks(c) +
+        renderNotes(c) +
+        renderFooter(c, channels)
+    );
+}

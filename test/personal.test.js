@@ -1,0 +1,64 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../src/worker.js';
+
+const noD1 = { CONTACT_FROM_EMAIL: 'sender@example.test' };
+const get = (path, env = noD1) => worker.fetch(new Request(`https://example.test${path}`), env);
+
+test('home is the personal page with the six sections in order', async () => {
+    const html = await (await get('/')).text();
+    const order = [
+        'class="p-header"',
+        'class="p-hero"',
+        'id="about"',
+        'id="works"',
+        'id="notes"',
+        'id="contact"',
+    ].map((marker) => html.indexOf(marker));
+
+    for (const [i, pos] of order.entries()) {
+        assert.ok(pos > -1, `missing section marker #${i}`);
+        if (i > 0) assert.ok(pos > order[i - 1], `section #${i} is out of order`);
+    }
+});
+
+test('header has the light/dark toggle and the theme script loads before the body', async () => {
+    const html = await (await get('/')).text();
+    assert.match(html, /<button[^>]+id="theme-toggle"/);
+    assert.ok(html.indexOf('/js/theme.js') < html.indexOf('<body>'));
+});
+
+test('hero shows the profile photo and a chat button', async () => {
+    const html = await (await get('/')).text();
+    assert.match(html, /src="\/img\/profile\.jpg"/);
+    assert.match(html, /class="p-btn p-btn-primary"[^>]*>ทักแชท</);
+});
+
+test('chat button falls back to email while LINE has no link yet', async () => {
+    const html = await (await get('/')).text();
+    assert.match(html, /href="mailto:Cheeptana\.boy@gmail\.com"[^>]*>ทักแชท</);
+});
+
+test('channels without a link are not shown in the footer', async () => {
+    const html = await (await get('/')).text();
+    assert.doesNotMatch(html, /Fastwork/);
+    assert.match(html, /href="https:\/\/github\.com\/cheeptana"/);
+    assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/cheeptana-yenlad-53944931b"/);
+});
+
+test('English version is served with ?lang=en', async () => {
+    const html = await (await get('/?lang=en')).text();
+    assert.match(html, /<html lang="en">/);
+    assert.match(html, /Selected work/);
+});
+
+test('personal page has no blog link without D1 and shows it with D1', async () => {
+    assert.doesNotMatch(await (await get('/')).text(), /href="\/blog"/);
+    const fakeDb = { prepare: () => ({ bind: () => ({ all: async () => ({ results: [] }), first: async () => null }) }) };
+    assert.match(await (await get('/', { ...noD1, DB: fakeDb })).text(), /href="\/blog"/);
+});
+
+test('the stylesheet for the personal page is linked', async () => {
+    const html = await (await get('/')).text();
+    assert.match(html, /href="\/css\/personal\.css"/);
+});

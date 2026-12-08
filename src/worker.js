@@ -3,7 +3,8 @@
  * ไฟล์ static ใน assets/ จะถูกเสิร์ฟโดย assets binding ก่อนเสมอ
  * Worker นี้รับเฉพาะ route ที่ไม่มีไฟล์ static ตรงกัน
  */
-import { DEFAULT_LANGUAGE, SITE_LANGUAGES, renderHome, renderPortfolio } from './render.js';
+import { DEFAULT_LANGUAGE, SITE_LANGUAGES, renderPortfolio } from './render.js';
+import { renderPersonal } from './render-personal.js';
 import { renderBlogList, renderBlogPost } from './render-blog.js';
 import { listPublishedPosts, getPublishedPost } from './blog.js';
 import { handleContact } from './contact.js';
@@ -102,7 +103,7 @@ function legacyRedirect(url) {
 }
 
 const PAGES = {
-    '/': renderHome,
+    '/': renderPersonal,
     '/portfolio': renderPortfolio,
 };
 
