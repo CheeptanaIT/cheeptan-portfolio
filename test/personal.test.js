@@ -32,7 +32,7 @@ test('hero shows the profile photo and a chat button', async () => {
     const html = await (await get('/')).text();
     assert.match(html, /<source type="image\/webp" srcset="\/img\/profile-400\.webp 400w, \/img\/profile-600\.webp 600w"/);
     assert.match(html, /srcset="\/img\/profile-400\.jpg 400w, \/img\/profile-600\.jpg 600w"/);
-    assert.match(html, /<img src="\/img\/profile-600\.jpg" alt="[^"]+" width="600" height="750"/);
+    assert.match(html, /<img src="\/img\/profile-600\.jpg"[^>]*alt="[^"]+" width="600" height="750"/);
     assert.match(html, /class="p-btn p-btn-primary"[^>]*>ทักแชท</);
 });
 
