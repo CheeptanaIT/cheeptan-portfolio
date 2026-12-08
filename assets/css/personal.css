@@ -166,7 +166,7 @@ button:focus-visible {
 
 .p-hero-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1fr 260px;
     gap: 48px;
     align-items: center;
 }
@@ -225,6 +225,9 @@ button:focus-visible {
 
 .p-photo {
     margin: 0;
+    width: 100%;
+    max-width: 260px;
+    justify-self: end;
 }
 
 .p-photo img {
@@ -426,7 +429,8 @@ button:focus-visible {
 
     .p-photo {
         order: -1;
-        max-width: 320px;
+        max-width: 220px;
+        justify-self: start;
     }
 
     .p-hero {
