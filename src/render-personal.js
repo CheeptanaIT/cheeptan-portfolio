@@ -1,7 +1,7 @@
 /**
- * หน้า personal page แบบหน้าเดียว (หน้าแรก "/")
+ * หน้า personal page แบบหน้าเดียว (หน้าแรก "/") จัดวางเป็น bento grid
  * ลำดับ: header (มีปุ่มสลับ light/dark) → hero → about & focus → selected works
- *       → notes & log → footer (ช่องทางติดต่อ)
+ *       → notes & log → footer (ช่องทางติดต่อ) + ปุ่มทักแชทลอยบนมือถือ
  */
 import { esc } from './render.js';
 import { personalContent } from './personal-content.js';
@@ -17,6 +17,7 @@ function renderHead(c, lang) {
     <meta name="color-scheme" content="light dark">
     <title>${esc(c.site_title)}</title>
     <meta name="description" content="${esc(c.meta_description)}">
+    <link rel="preload" href="/fonts/plex-thai-${lang === 'th' ? 'thai' : 'latin'}-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/personal.css">
     <script src="/js/theme.js"></script>
 </head>
@@ -55,15 +56,17 @@ function chatChannel(channels) {
     return channels.find((ch) => ch.key === 'line') ?? channels.find((ch) => ch.key === 'email') ?? null;
 }
 
-function renderHero(c, channels) {
+function chatAttrs(chat) {
+    return chat.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+}
+
+function renderHero(c, chat) {
     const h = c.hero;
     const ui = c.ui;
-    const chat = chatChannel(channels);
-    const chatAttrs = chat && chat.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
     return `
 <section class="p-hero" id="top">
-    <div class="p-wrap p-hero-grid">
-        <div class="p-hero-text">
+    <div class="p-wrap p-bento">
+        <div class="p-tile p-identity">
             <p class="p-status"><span class="p-dot" aria-hidden="true"></span>${esc(h.status)}</p>
             <p class="p-role">${esc(h.role)}</p>
             <h1>${esc(h.name)}</h1>
@@ -74,12 +77,15 @@ function renderHero(c, channels) {
             </ul>
             <p class="p-meta">${esc(h.location)}</p>
             <div class="p-actions">
-                ${chat ? `<a class="p-btn p-btn-primary" href="${esc(chat.url)}"${chatAttrs}>${esc(ui.chat)}</a>` : ''}
+                ${chat ? `<a class="p-btn p-btn-primary" href="${esc(chat.url)}"${chatAttrs(chat)}>${esc(ui.chat)}</a>` : ''}
                 <a class="p-btn" href="#works">${esc(ui.view_works)}</a>
             </div>
         </div>
-        <figure class="p-photo">
-            <img src="/img/profile.jpg" alt="${esc(h.photo_alt)}" width="800" height="1000">
+        <figure class="p-tile p-photo">
+            <picture>
+                <source type="image/webp" srcset="/img/profile-600.webp">
+                <img src="/img/profile-600.jpg" alt="${esc(h.photo_alt)}" width="600" height="750" fetchpriority="high">
+            </picture>
         </figure>
     </div>
 </section>`;
@@ -92,8 +98,8 @@ function renderAbout(c) {
 <section class="p-section" id="about">
     <div class="p-wrap">
         <p class="p-eyebrow">${esc(ui.about_eyebrow)}</p>
-        <div class="p-two-col">
-            <div>
+        <div class="p-bento">
+            <div class="p-tile span-2">
                 <h2>${esc(ui.experience_title)}</h2>
                 <ul class="p-timeline">
                     ${a.experience.map((e) => `<li>
@@ -102,7 +108,7 @@ function renderAbout(c) {
                     </li>`).join('\n                    ')}
                 </ul>
             </div>
-            <div>
+            <div class="p-tile span-2">
                 <h2>${esc(ui.focus_title)}</h2>
                 <ul class="p-focus">
                     ${a.focus.map((f) => `<li>
@@ -124,8 +130,8 @@ function renderWorks(c) {
         <p class="p-eyebrow">${esc(ui.works_eyebrow)}</p>
         <h2>${esc(ui.works_title)}</h2>
         <p class="p-intro">${esc(ui.works_intro)}</p>
-        <div class="p-grid">
-            ${c.works.map((w) => `<article class="p-card">
+        <div class="p-bento">
+            ${c.works.map((w) => `<article class="p-tile p-hoverable p-work span-2">
                 <h3>${esc(w.title)}</h3>
                 <ul class="p-tags">
                     ${w.tags.map((t) => `<li>${esc(t)}</li>`).join('')}
@@ -152,8 +158,8 @@ function renderNotes(c) {
         <p class="p-eyebrow">${esc(ui.notes_eyebrow)}</p>
         <h2>${esc(ui.notes_title)}</h2>
         <p class="p-intro">${esc(ui.notes_intro)}</p>
-        <div class="p-grid">
-            ${c.notes.map((n) => `<article class="p-card">
+        <div class="p-bento">
+            ${c.notes.map((n, i) => `<article class="p-tile p-hoverable${i === 0 ? ' span-2' : ''}">
                 <h3>${esc(n.title)}</h3>
                 <p class="p-muted">${esc(n.summary)}</p>
                 ${n.url ? `<a class="p-card-link" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(ui.read_more)} &rarr;</a>` : ''}
@@ -163,19 +169,21 @@ function renderNotes(c) {
 </section>`;
 }
 
-function renderFooter(c, channels) {
+function renderFooter(c, channels, chat) {
     const ui = c.ui;
     const year = new Date().getFullYear();
     const external = (url) => (url.startsWith('http') ? ' target="_blank" rel="noopener"' : '');
+    const fab = chat ? `<a class="p-chat-fab" href="${esc(chat.url)}"${chatAttrs(chat)}>${esc(ui.chat)}</a>` : '';
     return `
 </main>
+${fab}
 <footer class="p-footer" id="contact">
     <div class="p-wrap">
         <p class="p-eyebrow">${esc(ui.contact_eyebrow)}</p>
         <h2>${esc(ui.contact_title)}</h2>
         <ul class="p-channels">
             ${channels.map((ch) => `<li>
-                <a href="${esc(ch.url)}"${external(ch.url)}>
+                <a class="p-tile p-hoverable" href="${esc(ch.url)}"${external(ch.url)}>
                     <strong>${esc(ch.label)}</strong>
                     <span>${esc(ch.value || ch.label)}</span>
                 </a>
@@ -198,14 +206,15 @@ export function renderPersonal(lang, { showBlog = false } = {}) {
     const safeLang = SUPPORTED.includes(lang) ? lang : 'th';
     const c = personalContent[safeLang];
     const channels = visibleChannels(c);
+    const chat = chatChannel(channels);
     return (
         renderHead(c, safeLang) +
         renderHeader(c, safeLang, showBlog) +
         '\n<main>' +
-        renderHero(c, channels) +
+        renderHero(c, chat) +
         renderAbout(c) +
         renderWorks(c) +
         renderNotes(c) +
-        renderFooter(c, channels)
+        renderFooter(c, channels, chat)
     );
 }

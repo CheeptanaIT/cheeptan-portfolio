@@ -30,7 +30,8 @@ test('header has the light/dark toggle and the theme script loads before the bod
 
 test('hero shows the profile photo and a chat button', async () => {
     const html = await (await get('/')).text();
-    assert.match(html, /src="\/img\/profile\.jpg"/);
+    assert.match(html, /<source type="image\/webp" srcset="\/img\/profile-600\.webp">/);
+    assert.match(html, /<img src="\/img\/profile-600\.jpg" alt="[^"]+" width="600" height="750"/);
     assert.match(html, /class="p-btn p-btn-primary"[^>]*>ทักแชท</);
 });
 
@@ -62,6 +63,24 @@ test('hero shows the availability status and the three focus chips', async () =>
     const html = await (await get('/')).text();
     assert.match(html, /class="p-status"[^>]*><span[^>]*><\/span>เปิดรับงานฟรีแลนซ์</);
     assert.match(html, /<ul class="p-chips">[\s\S]*Virtualization &amp; Systems[\s\S]*Network &amp; Security[\s\S]*Backup &amp; Recovery/);
+});
+
+test('bento layout: hero tiles, works and notes use the grid classes', async () => {
+    const html = await (await get('/')).text();
+    assert.match(html, /class="p-wrap p-bento"/);
+    assert.equal((html.match(/class="p-tile p-hoverable p-work span-2"/g) || []).length, 4);
+    assert.equal((html.match(/class="p-tile p-hoverable span-2"/g) || []).length, 1);
+});
+
+test('the floating chat button is rendered for mobile', async () => {
+    const html = await (await get('/')).text();
+    assert.match(html, /<a class="p-chat-fab" href="mailto:Cheeptana\.boy@gmail\.com"[^>]*>ทักแชท<\/a>/);
+});
+
+test('the Thai font is preloaded from the site itself, not Google', async () => {
+    const html = await (await get('/')).text();
+    assert.match(html, /<link rel="preload" href="\/fonts\/plex-thai-thai-400\.woff2"/);
+    assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/);
 });
 
 test('the stylesheet for the personal page is linked', async () => {
