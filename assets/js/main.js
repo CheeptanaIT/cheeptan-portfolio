@@ -36,23 +36,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    var filterBtns = document.querySelectorAll('.filter-btn');
-    var portfolioCards = document.querySelectorAll('.portfolio-card');
-    if (filterBtns.length && portfolioCards.length) {
-        filterBtns.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
-                btn.classList.add('is-active');
-
-                var filter = btn.dataset.filter;
-                portfolioCards.forEach(function (card) {
-                    var show = filter === 'all' || card.dataset.type === filter;
-                    card.classList.toggle('is-hidden', !show);
-                });
-            });
-        });
-    }
-
     var form = document.getElementById('contact-form');
     if (!form) return;
 
