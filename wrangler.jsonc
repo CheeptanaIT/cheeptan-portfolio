@@ -5,6 +5,10 @@
   "compatibility_date": "2026-07-01",
   // โฟลเดอร์ assets/ เสิร์ฟเป็น static ที่ root (เช่น /css/style.css)
   // Worker รับเฉพาะ path ที่ไม่มีไฟล์ตรงกัน
+  // ค่าที่ไม่ใช่ความลับ — ต้องเป็นอีเมลที่ verify ไว้ใน Brevo
+  "vars": {
+    "CONTACT_FROM_EMAIL": "cheeptana.boy@gmail.com"
+  },
   "assets": {
     "directory": "./assets",
     "binding": "ASSETS"
