@@ -11,18 +11,6 @@ const LANG_COOKIE = 'site_lang';
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 
 /**
- * URL เดิมให้ redirect ไปยังส่วนที่เทียบเท่าบนหน้าเดียว (301) เพื่อไม่ให้ลิงก์เก่าพัง
- * หน้า portfolio และ blog ถูกรวมอยู่ในหน้าแรกแล้ว จึงไม่มีหน้าแยกอีก
- */
-const LEGACY_REDIRECTS = {
-    '/index.php': '/',
-    '/portfolio.php': '/#works',
-    '/portfolio': '/#works',
-    '/blog.php': '/',
-    '/blog-post.php': '/',
-};
-
-/**
  * เลือกภาษาปัจจุบัน: ?lang= ก่อน (แล้วจำไว้ใน cookie) จากนั้น cookie, ไม่งั้นใช้ค่าเริ่มต้น
  * เทียบเท่า includes/lang.php ของเดิม
  */
@@ -77,16 +65,6 @@ function notFound(request) {
     );
 }
 
-/** คืน URL ปลายทางของ redirect เดิม หรือ null ถ้าไม่ใช่ URL เก่า; คง ?lang= ไว้ */
-function legacyRedirectTarget(path, url) {
-    const target = LEGACY_REDIRECTS[path];
-    if (!target) return null;
-    const [pathname, hash] = target.split('#');
-    const lang = url.searchParams.get('lang');
-    const query = lang && SITE_LANGUAGES.includes(lang) ? `?lang=${lang}` : '';
-    return `${pathname}${query}${hash ? `#${hash}` : ''}`;
-}
-
 export default {
     async fetch(request, env) {
         const url = new URL(request.url);
@@ -105,11 +83,6 @@ export default {
 
         if (request.method !== 'GET' && request.method !== 'HEAD') {
             return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
-        }
-
-        const target = legacyRedirectTarget(path, url);
-        if (target) {
-            return Response.redirect(new URL(target, url).toString(), 301);
         }
 
         if (path === '/') {

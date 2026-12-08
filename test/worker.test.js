@@ -45,16 +45,9 @@ test('unknown ?lang value falls back to default and sets no cookie', async () =>
     assert.equal(res.headers.get('set-cookie'), null);
 });
 
-test('/portfolio redirects to the works section on the home page', async () => {
-    const res = await get('/portfolio/', { redirect: 'manual' });
-    assert.equal(res.status, 301);
-    assert.equal(res.headers.get('location'), 'https://example.test/#works');
-});
-
-test('old portfolio.php link keeps ?lang= in the redirect', async () => {
-    const res = await get('/portfolio.php?lang=en', { redirect: 'manual' });
-    assert.equal(res.status, 301);
-    assert.equal(res.headers.get('location'), 'https://example.test/?lang=en#works');
+test('/portfolio is not served here (it stays on my-profile)', async () => {
+    assert.equal((await get('/portfolio/')).status, 404);
+    assert.equal((await get('/portfolio.php')).status, 404);
 });
 
 test('HEAD returns headers without a body', async () => {

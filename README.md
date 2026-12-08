@@ -11,7 +11,7 @@ Personal portfolio / resume site for **Cheeptan Yenlad** — IT Infrastructure &
 - Responsive layout, reviewed against WCAG accessibility basics
 - Auto-deploys to Cloudflare Workers on every push to `master`
 - One-page personal site: profile, experience, selected work, notes (shown when there are entries) and contact on `/`
-- Old PHP URLs (`index.php`, `portfolio.php`, `blog.php`, `blog-post.php`) redirect with 301 to the matching section on the home page
+- Only the home page is served here. Pages that depend on the old InfinityFree site (`portfolio`, `blog`, the PHP URLs) stay on `my-profile` and are not handled by this Worker
 
 ## Tech stack
 

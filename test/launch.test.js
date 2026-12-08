@@ -25,11 +25,9 @@ test('/admin is not found', async () => {
     assert.equal((await get('/admin/login')).status, 404);
 });
 
-test('old blog URLs redirect to the home page instead of a 404', async () => {
-    for (const from of ['/blog.php', '/blog-post.php?slug=old-post']) {
-        const res = await get(from, { redirect: 'manual' });
-        assert.equal(res.status, 301, from);
-        assert.equal(new URL(res.headers.get('location'), 'https://example.test').pathname, '/', from);
+test('old PHP URLs are not served here (they stay on my-profile)', async () => {
+    for (const from of ['/blog.php', '/blog-post.php?slug=old-post', '/index.php']) {
+        assert.equal((await get(from)).status, 404, from);
     }
 });
 
