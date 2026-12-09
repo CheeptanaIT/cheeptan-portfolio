@@ -45,14 +45,14 @@ const between = (html, from, to) => html.slice(html.indexOf(from), html.indexOf(
 const heroOf = (html) => between(html, 'class="p-hero"', 'id="me"');
 const text = (html) => html.replace(/<[^>]+>/g, '');
 
-test('hero opens with who he is, then what he does now', async () => {
+test('hero headline says what he does, then the description', async () => {
     const html = await (await get('/')).text();
     const hero = text(heroOf(html));
-    const who = hero.indexOf('ชอบแก้ปัญหาเทคนิคมาตั้งแต่ ปวช.');
-    const job = hero.indexOf('IT Support ที่ไล่หาต้นตอปัญหาหน้างาน');
-    assert.ok(who > -1, 'hero should say what he has liked since vocational school');
-    assert.ok(job > who, 'the job comes after who he is');
-    assert.match(heroOf(html), /<mark>แก้ปัญหา<\/mark>/);
+    const head = hero.indexOf('การแก้ปัญหาทางเทคนิค ตรวจหาต้นตอพร้อมวางแผนแนวทางป้องกัน');
+    const desc = hero.indexOf('ดูแล server คอมพิวเตอร์');
+    assert.ok(head > -1, 'headline');
+    assert.ok(desc > head, 'description follows the headline');
+    assert.match(heroOf(html), /<mark>การแก้ปัญหาทางเทคนิค<\/mark>/);
     assert.match(heroOf(html), /class="p-btn" href="#contact"/);
     assert.doesNotMatch(html, /p-status|p-role|p-chips|เปิดรับงานฟรีแลนซ์/);
 });
@@ -63,7 +63,7 @@ test('hero has a longer intro and one line of short facts', async () => {
         ['/?lang=en', ['2 projects I built myself', '6 skill areas', '2021–2025']],
     ]) {
         const hero = heroOf(await (await get(path)).text());
-        assert.match(hero, /class="p-why"/, path);
+        assert.match(hero, /class="p-now"/, path);
         const line = hero.slice(hero.indexOf('class="p-facts"'), hero.indexOf('</p>', hero.indexOf('class="p-facts"')));
         for (const f of facts) assert.ok(line.includes(f), `${path}: ${f}`);
         assert.doesNotMatch(hero, /class="p-stats"/, path);
