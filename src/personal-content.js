@@ -15,7 +15,7 @@ export const personalContent = {
         ui: {
             nav_me: 'เกี่ยวกับ',
             nav_how: 'วิธีคิด',
-            nav_work: 'งาน',
+            nav_work: 'ทักษะ',
             nav_contact: 'ติดต่อ',
             nav_label: 'เมนูหลัก',
             theme_label: 'สลับโหมดสว่าง/มืด',
@@ -32,11 +32,9 @@ export const personalContent = {
             notes_eyebrow: 'บันทึก',
             notes_title: 'เรื่องจากหน้างาน',
             read_more: 'อ่านต่อ',
-            work_eyebrow: 'งานตอนนี้',
-            work_title: 'หนึ่งวันทำอะไรบ้าง',
-            day_title: 'แต่ละวัน',
-            systems_title: 'ระบบที่ตั้งค่าเอง',
-            made_title: 'ระบบที่เขียนขึ้นเอง',
+            work_eyebrow: 'ทักษะและประสบการณ์',
+            work_title: 'ทำอะไรได้บ้าง',
+            made_title: 'สิ่งที่ลงมือสร้างเอง',
             about_eyebrow: 'เส้นทาง',
             about_title: 'การศึกษาและงาน',
             contact_eyebrow: 'ติดต่อ',
@@ -92,14 +90,15 @@ export const personalContent = {
         ],
 
         work: {
-            intro: 'งานของผมคือทำให้งานฝั่ง IT ลื่นที่สุด ทีม IT 4 คนดูแลผู้ใช้ราว 200 คนที่ บจก. บี.ซี.เอฟ. แกรนด์วู้ด',
-            stats: [
-                { value: '~200', label: 'ผู้ใช้ที่ดูแล' },
-                { value: '4', label: 'คนในทีม IT' },
-                { value: '2568', label: 'เริ่มงานที่นี่' },
+            intro: 'ดูแลได้ทั้งแบบ remote และงานหน้าเครื่อง ตั้งแต่ปัญหาของผู้ใช้รายคนไปจนถึงระบบที่ใช้ร่วมกัน',
+            skills: [
+                { title: 'ซ่อมเครื่องและเครื่องพิมพ์', text: 'แก้ปัญหาเครื่องค้างและงานพิมพ์ที่ไม่ออก ทั้งแบบ remote และหน้าเครื่อง' },
+                { title: 'ดูแล server และ virtualization', text: 'สร้างและดูแลเครื่องเสมือนกับ host รวมถึงตรวจให้ server ทำงานต่อเนื่อง' },
+                { title: 'เครือข่ายและ firewall', text: 'แบ่ง VLAN และเขียน policy ของ firewall' },
+                { title: 'ตั้งค่าเครื่องจากส่วนกลาง', text: 'ออกแบบนโยบายตั้งค่าเครื่องคอมจากส่วนกลางผ่านระบบ directory' },
+                { title: 'Backup และการกู้คืน', text: 'ทดสอบการ restore ข้อมูลจาก backup จริง เพื่อให้มั่นใจว่ากู้กลับมาได้' },
+                { title: 'เอกสารและ Excel', text: 'ออกแบบ template เอกสารและไฟล์ Excel ให้ใช้งานง่าย' },
             ],
-            day: 'เข้างานมาดูว่าเครื่องสแกนนิ้วใช้ได้ปกติ และสังเกตกล้องไปด้วยระหว่างเดินเข้าออฟฟิศ จากนั้นลงบันทึกกล้อง ทั้ง CCTV ในอาคารและกล้องติดรถ (MDVR) ตรวจแผนงานรายไตรมาส และดูหน้า monitor ของ server ระหว่างวันรับเรื่องที่ผู้ใช้แจ้งเข้ามา ดูแล stock อุปกรณ์กับหมึกพิมพ์ และทำ PM (บำรุงรักษาเชิงป้องกัน) ตามรอบที่วางไว้',
-            systems: 'สร้าง VM และดูแล host บน VMware, แบ่ง VLAN และเขียน policy บน Fortinet, ออกแบบ GPO บน Active Directory และทดสอบ restore ข้อมูลจาก backup จริง',
         },
 
         made: [
@@ -129,7 +128,7 @@ export const personalContent = {
             },
             {
                 title: 'เจ้าหน้าที่ IT',
-                org: 'บจก. บี.ซี.เอฟ. แกรนด์วู้ด',
+                org: 'บริษัทเอกชน',
                 period: 'พฤษภาคม 2568 – ปัจจุบัน',
             },
         ],
@@ -160,7 +159,7 @@ export const personalContent = {
         ui: {
             nav_me: 'About',
             nav_how: 'How I work',
-            nav_work: 'Work',
+            nav_work: 'Skills',
             nav_contact: 'Contact',
             nav_label: 'Main menu',
             theme_label: 'Toggle light/dark theme',
@@ -177,11 +176,9 @@ export const personalContent = {
             notes_eyebrow: 'Notes',
             notes_title: 'Stories from the job',
             read_more: 'Read more',
-            work_eyebrow: 'Work now',
-            work_title: 'What a working day looks like',
-            day_title: 'A typical day',
-            systems_title: 'Systems I set up',
-            made_title: 'Systems I am building',
+            work_eyebrow: 'Skills and experience',
+            work_title: 'What I can do',
+            made_title: 'Things I built myself',
             about_eyebrow: 'The path so far',
             about_title: 'Education & work',
             contact_eyebrow: 'Contact',
@@ -236,14 +233,15 @@ export const personalContent = {
         ],
 
         work: {
-            intro: 'My job is to keep IT running as smoothly as possible. Our IT team of four looks after about 200 users at B.C.F. Grandwood.',
-            stats: [
-                { value: '~200', label: 'users I look after' },
-                { value: '4', label: 'people in the IT team' },
-                { value: '2025', label: 'joined the company' },
+            intro: 'I can handle both remote and at-the-desk support, from one person\'s problem to systems that everyone shares.',
+            skills: [
+                { title: 'Repairs and printers', text: 'Fixing frozen machines and print jobs that will not come out, remotely or at the desk.' },
+                { title: 'Servers and virtualization', text: 'Building and running virtual machines and their hosts, and checking that servers keep running.' },
+                { title: 'Networks and firewalls', text: 'Splitting networks into VLANs and writing firewall policies.' },
+                { title: 'Central PC settings', text: 'Designing computer settings policies that are applied from one central directory.' },
+                { title: 'Backup and restore', text: 'Testing restores from real backups, so I know the data can come back.' },
+                { title: 'Documents and Excel', text: 'Designing document templates and Excel files that are easy to use.' },
             ],
-            day: 'I start by checking that the fingerprint scanner works, keeping an eye on the cameras on the way in. Then I log the footage from the building CCTV and the vehicle cameras (MDVR), check the quarterly plan and look over the server monitoring. During the day I handle requests from users, keep track of spare equipment and printer ink, and do preventive maintenance (PM) on its planned rounds.',
-            systems: 'VMs and hosts on VMware, VLANs and policies on Fortinet, Group Policy on Active Directory, and backups that I have restored from.',
         },
 
         made: [
@@ -272,7 +270,7 @@ export const personalContent = {
             },
             {
                 title: 'IT Officer',
-                org: 'B.C.F. Grandwood Co., Ltd.',
+                org: 'Private company',
                 period: 'May 2025 – Present',
             },
         ],

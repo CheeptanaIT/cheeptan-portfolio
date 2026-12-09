@@ -21,7 +21,7 @@
 
     if (!('IntersectionObserver' in window)) return;
     var targets = document.querySelectorAll(
-        '.p-section .p-tile, .p-section > .p-wrap > h2, .p-section .p-intro, .p-story p, .p-stats, .p-sub, .p-timeline li, .p-footer .p-form'
+        '.p-section .p-tile, .p-section > .p-wrap > h2, .p-section .p-intro, .p-story p, .p-sub, .p-timeline li, .p-footer .p-form'
     );
     var observer = new IntersectionObserver(
         function (entries) {

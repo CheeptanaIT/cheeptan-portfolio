@@ -319,34 +319,6 @@ button:focus-visible {
     margin: 0 0 28px;
 }
 
-/* ตัวเลขของงาน (อยู่ใน section งานตอนนี้) */
-.p-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 36px;
-    margin: 0 0 28px;
-}
-
-.p-stats div {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.p-stats dt {
-    font-size: 2rem;
-    font-weight: 400;
-    line-height: 1;
-}
-
-.p-stats dd {
-    margin: 0;
-    max-width: 7em;
-    font-size: 0.85rem;
-    line-height: 1.3;
-    color: var(--muted);
-}
-
 .p-profile {
     padding: 14px;
     text-align: center;
@@ -885,14 +857,6 @@ button:focus-visible {
     }
 
     .p-headline {
-        font-size: 1.6rem;
-    }
-
-    .p-stats {
-        gap: 12px 24px;
-    }
-
-    .p-stats dt {
         font-size: 1.6rem;
     }
 

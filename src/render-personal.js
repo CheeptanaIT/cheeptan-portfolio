@@ -1,7 +1,7 @@
 /**
  * หน้า personal page แบบหน้าเดียว (หน้าแรก "/") จัดวางเป็น bento grid
  * ลำดับ (เล่าว่าเป็นใครก่อนเล่าว่าทำงานอะไร): header → hero → เกี่ยวกับผม → วิธีคิด
- *       → บันทึก (แสดงเมื่อมี) → งานตอนนี้ → เส้นทาง → footer (ติดต่อ + งานเสริม) + ปุ่มติดต่อลอยบนมือถือ
+ *       → บันทึก (แสดงเมื่อมี) → ทักษะ → เส้นทาง → footer (ติดต่อ + งานเสริม) + ปุ่มติดต่อลอยบนมือถือ
  */
 import { esc } from './render.js';
 import { personalContent } from './personal-content.js';
@@ -196,7 +196,7 @@ function renderHow(c) {
 </section>`;
 }
 
-/** งานตอนนี้: ตัวเลข → แต่ละวัน + ระบบที่ตั้งค่าเอง → ระบบที่เขียนเอง (หัวข้อการ์ดเป็น h4 อยู่ใต้ h3) */
+/** ทักษะและประสบการณ์: การ์ดความสามารถ → สิ่งที่ลงมือสร้างเอง (หัวข้อการ์ดเป็น h4 อยู่ใต้ h3) */
 function renderWork(c) {
     const ui = c.ui;
     const w = c.work;
@@ -206,18 +206,11 @@ function renderWork(c) {
         <p class="p-eyebrow">${esc(ui.work_eyebrow)}</p>
         <h2>${esc(ui.work_title)}</h2>
         <p class="p-intro">${esc(w.intro)}</p>
-        <dl class="p-stats">
-            ${w.stats.map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}
-        </dl>
         <div class="p-bento">
-            <article class="p-tile span-2">
-                <h3>${esc(ui.day_title)}</h3>
-                <p class="p-muted">${esc(w.day)}</p>
-            </article>
-            <article class="p-tile span-2">
-                <h3>${esc(ui.systems_title)}</h3>
-                <p class="p-muted">${esc(w.systems)}</p>
-            </article>
+            ${w.skills.map((s) => `<article class="p-tile span-2">
+                <h3>${esc(s.title)}</h3>
+                <p class="p-muted">${esc(s.text)}</p>
+            </article>`).join('\n            ')}
         </div>
         <h3 class="p-sub">${esc(ui.made_title)}</h3>
         <div class="p-bento">

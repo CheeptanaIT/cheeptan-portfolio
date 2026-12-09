@@ -99,7 +99,7 @@ test('motion script is deferred and the timeline carries year pills', async () =
 test('side work is mentioned only in the contact section', async () => {
     const html = await (await get('/')).text();
     const contactAt = html.indexOf('id="contact"');
-    assert.ok(html.indexOf('Excel') > contactAt);
+    assert.ok(html.indexOf('แก้ปัญหาเครื่องและระบบแบบรีโมท') > contactAt);
     assert.ok(html.indexOf('งานแก้ปัญหาด่วนนอกเวลางาน') > contactAt);
 });
 
@@ -121,12 +121,23 @@ test('the Windows 11 story is on the page in both languages', async () => {
     }
 });
 
-test('work is one section: team size, stats, the day, and the systems he writes', async () => {
-    const work = between(await (await get('/')).text(), 'id="work"', 'id="about"');
-    assert.match(work, /ทีม IT 4 คน/);
-    const stats = work.slice(work.indexOf('class="p-stats"'));
-    assert.equal((stats.slice(0, stats.indexOf('</dl>')).match(/<dt>/g) || []).length, 3);
-    for (const w of ['MDVR', 'VMware', 'CMMS', 'ITAM']) assert.match(work, new RegExp(w));
+test('work lists what he can do (6 skills) and the projects he built himself', async () => {
+    for (const path of ['/', '/?lang=en']) {
+        const work = between(await (await get(path)).text(), 'id="work"', 'id="about"');
+        assert.equal((work.match(/class="p-tile span-2"/g) || []).length, 8, `${path}: 6 skills + 2 projects`);
+        assert.doesNotMatch(work, /class="p-stats"/, path);
+        assert.match(work, /CMMS/);
+        assert.match(work, /ITAM/);
+    }
+});
+
+test('the page does not name the employer, its size, or internal security tools', async () => {
+    for (const path of ['/', '/?lang=en']) {
+        const html = await (await get(path)).text();
+        assert.doesNotMatch(html, /บี\.ซี\.เอฟ|แกรนด์วู้ด|B\.C\.F|Grandwood/, path);
+        assert.doesNotMatch(html, /ทีม IT 4 คน|people in the IT team|~200|ราว 200|about 200|users I look after/, path);
+        assert.doesNotMatch(html, /MDVR|CCTV|สแกนนิ้ว|fingerprint|VMware|Fortinet|Active Directory|\bGPO\b/i, path);
+    }
 });
 
 test('the journey runs oldest first, from college to the current job', async () => {
