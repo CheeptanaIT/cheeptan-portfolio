@@ -134,6 +134,8 @@ function renderHero(c, channels) {
             <p class="p-hello">${esc(h.hello[0])}<b>${esc(h.hello[1])}</b></p>
             <p class="p-headline">${esc(lead)}<mark>${esc(mark)}</mark>${esc(rest)}</p>
             <p class="p-now">${esc(h.now)}</p>
+            <p class="p-why">${esc(h.why)}</p>
+            <p class="p-facts">${h.facts.map((f) => `<span>${esc(f)}</span>`).join('<span class="p-sep" aria-hidden="true">·</span>')}</p>
             <div class="p-actions">
                 ${renderIconLinks(channels)}
                 <a class="p-btn" href="#contact">${esc(ui.contact_link)}</a>

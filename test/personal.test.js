@@ -57,6 +57,19 @@ test('hero opens with who he is, then what he does now', async () => {
     assert.doesNotMatch(html, /p-status|p-role|p-chips|เปิดรับงานฟรีแลนซ์/);
 });
 
+test('hero has a longer intro and one line of short facts', async () => {
+    for (const [path, facts] of [
+        ['/', ['2 โปรเจกต์ที่เขียนเอง', 'ทักษะ 6 ด้าน', 'ป.ตรี IT 2564–2568']],
+        ['/?lang=en', ['2 projects I built myself', '6 skill areas', '2021–2025']],
+    ]) {
+        const hero = heroOf(await (await get(path)).text());
+        assert.match(hero, /class="p-why"/, path);
+        const line = hero.slice(hero.indexOf('class="p-facts"'), hero.indexOf('</p>', hero.indexOf('class="p-facts"')));
+        for (const f of facts) assert.ok(line.includes(f), `${path}: ${f}`);
+        assert.doesNotMatch(hero, /class="p-stats"/, path);
+    }
+});
+
 test('hero has labelled icon links but no work stats', async () => {
     const hero = heroOf(await (await get('/')).text());
     assert.doesNotMatch(hero, /p-stats/);

@@ -346,7 +346,29 @@ button:focus-visible {
     color: var(--muted);
     font-size: 1.1rem;
     max-width: 38em;
-    margin: 0 0 28px;
+    margin: 0 0 12px;
+}
+
+.p-why {
+    color: var(--muted);
+    max-width: 38em;
+    margin: 0 0 20px;
+}
+
+/* แถวข้อเท็จจริงสั้นๆ ใต้ hero */
+.p-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    color: var(--fg);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0 0 24px;
+}
+
+.p-sep {
+    color: var(--accent);
 }
 
 .p-profile {
