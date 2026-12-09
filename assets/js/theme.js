@@ -22,9 +22,15 @@
     document.addEventListener('DOMContentLoaded', function () {
         var button = document.getElementById('theme-toggle');
         if (!button) return;
+        // aria-pressed="true" หมายถึงโหมดมืดเปิดอยู่ (ให้ screen reader บอกสถานะได้)
+        function syncPressed() {
+            button.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+        }
+        syncPressed();
         button.addEventListener('click', function () {
             var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
             root.setAttribute('data-theme', next);
+            syncPressed();
             try {
                 localStorage.setItem(KEY, next);
             } catch (e) {

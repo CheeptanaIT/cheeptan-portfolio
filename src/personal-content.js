@@ -1,38 +1,46 @@
 /**
  * ข้อมูลของหน้า personal page (หน้าเดียว) แยกสองภาษา
+ * แหล่งข้อเท็จจริง: docs/superpowers/specs/2026-12-08-interview-notes.md (อย่าเพิ่มข้อเท็จจริงที่ไม่มีในนั้น)
  * - ช่องทางติดต่อที่ url เป็นค่าว่าง จะไม่แสดงในหน้า (เช่น LINE, Fastwork รอใส่ลิงก์จริง)
- * - notes ว่างไว้ section "บันทึก" และลิงก์ในเมนูจะไม่แสดง ใส่รายการ { title, summary, url } เมื่อมีบันทึกจริง
+ * - notes ว่างไว้ section "บันทึก" และลิงก์ในเมนูจะไม่แสดง
+ * - ห้ามพูดถึงแผนห้องประชุมและ ERP ของบริษัท
+ * - repo ITAM ยังเป็น private: แสดงชื่ออย่างเดียว ไม่ใส่ลิงก์
  */
 export const personalContent = {
     th: {
         site_title: 'Cheeptan Yenlad · IT Infrastructure & Support',
-        meta_description: 'เจ้าหน้าที่ IT ดูแล Server บน VMware, Fortinet Firewall, Active Directory และ Backup ให้ผู้ใช้ราว 200 คน',
+        meta_description: 'ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์ ชอบงาน support เพราะเป็นปัญหาที่คุมไม่ได้',
 
         ui: {
-            nav_about: 'เกี่ยวกับ',
-            nav_works: 'ผลงาน',
+            nav_how: 'วิธีคิด',
             nav_notes: 'บันทึก',
+            nav_care: 'งาน',
             nav_contact: 'ติดต่อ',
-            nav_blog: 'บล็อก',
+            nav_label: 'เมนูหลัก',
             theme_label: 'สลับโหมดสว่าง/มืด',
             lang_label: 'เลือกภาษา',
-            chat: 'ทักแชท',
-            view_works: 'ดูผลงาน',
-            about_eyebrow: 'เกี่ยวกับและสิ่งที่โฟกัส',
-            experience_title: 'ประสบการณ์และการศึกษา',
-            focus_title: 'เรื่องที่โฟกัส',
-            works_eyebrow: 'ผลงานเด่น',
-            works_title: 'ปัญหาและวิธีแก้ไข',
-            works_intro: 'งานที่ตั้งค่าและดูแลเองที่ บจก. บี.ซี.เอฟ. แกรนด์วู้ด',
-            label_problem: 'ปัญหา',
-            label_solution: 'วิธีแก้ไข',
-            label_result: 'ผลลัพธ์',
+            chat_line: 'ทักแชท LINE',
+            chat_email: 'ส่งอีเมล',
+            contact_link: 'ติดต่อ',
+            how_eyebrow: 'วิธีคิด',
+            how_title: 'เวลาเจอปัญหาใหม่',
+            how_intro: 'ดูแลทั้งแบบ remote และไปหน้าเครื่อง ปัญหาที่เจอบ่อยคือเครื่องค้าง และ Printer Spooler (ตัวจัดคิวงานพิมพ์ของ Windows) ไม่ทำงาน',
             notes_eyebrow: 'บันทึก',
-            notes_title: 'Notes & Log',
-            notes_intro: 'ความรู้และประสบการณ์จากการทำงานจริง',
+            notes_title: 'เรื่องจากหน้างาน',
             read_more: 'อ่านต่อ',
+            care_eyebrow: 'งานประจำวัน',
+            care_title: 'หนึ่งวันทำอะไรบ้าง',
+            care_intro: 'งานของผมคือทำให้งานฝั่ง IT ลื่นที่สุด ทีม IT 4 คนดูแลผู้ใช้ราว 200 คนที่ บจก. บี.ซี.เอฟ. แกรนด์วู้ด',
+            care_systems: 'ระบบที่ตั้งค่าเอง: สร้าง VM และดูแล host บน VMware, แบ่ง VLAN และเขียน policy บน Fortinet, ออกแบบ GPO บน Active Directory และทดสอบ restore ข้อมูลจาก backup จริง',
+            made_eyebrow: 'ปัญหาที่เจอแล้วลองแก้',
+            made_title: 'ระบบที่เขียนขึ้นเอง',
+            about_eyebrow: 'เกี่ยวกับ',
+            experience_title: 'ประสบการณ์และการศึกษา',
+            personal_title: 'เรื่องส่วนตัว',
             contact_eyebrow: 'ติดต่อ',
-            contact_title: 'ช่องทางติดต่อ',
+            contact_title: 'ทักมาได้',
+            contact_invite: 'ถามเรื่องคอม เครื่องพิมพ์ หรืออยากคุยเรื่อง IT ทั่วไปก็ทักมาได้ครับ',
+            side_title: 'รับงานเสริมด้วย',
             footer_role: 'IT Infrastructure & Support',
             rights: 'สงวนลิขสิทธิ์',
         },
@@ -40,69 +48,74 @@ export const personalContent = {
         hero: {
             name: 'Cheeptan Yenlad',
             name_th: 'ชีพธนา เย็นลับ',
-            role: 'IT Infrastructure & Systems',
-            bio: 'ดูแลระบบ IT และเครือข่ายให้ผู้ใช้ราว 200 คน ตั้งค่า Server, Firewall และ Backup เอง และซัพพอร์ตผู้ใช้ทั้งฮาร์ดแวร์และซอฟต์แวร์',
-            status: 'เปิดรับงานฟรีแลนซ์',
+            intro: 'ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์',
+            why: 'ผมชอบงาน support มากกว่าเขียนโปรแกรม เขียนโปรแกรมคือการกันข้อผิดพลาดที่คุมได้ ส่วนงาน support ต้องรับมือกับข้อผิดพลาดที่คุมไม่ได้ ซึ่งท้าทายกว่า',
             location: 'ตลิ่งชัน กรุงเทพฯ',
             photo_alt: 'รูปของ Cheeptan Yenlad',
         },
+
+        how: [
+            { title: 'กำหนดขอบเขตก่อน', text: 'เริ่มจากจุดที่มีปัญหา ไล่ดูว่าเกิดจากส่วนไหนได้บ้าง แล้วบีบให้แคบลงเรื่อยๆ' },
+            { title: 'แก้ให้ใช้งานได้', text: 'ทำให้เครื่องหรือระบบกลับมาใช้งานได้' },
+            { title: 'หาสาเหตุและกันไม่ให้เกิดซ้ำ', text: 'ตรวจว่าต้นเหตุจริงคืออะไร แล้วหาทางป้องกันไม่ให้อาการเดิมกลับมา' },
+        ],
+
+        notes: [
+            {
+                title: 'Windows 11 เครื่องใหม่ แต่ผู้ใช้แจ้งว่าช้า',
+                summary:
+                    'ตรวจ RAM, CPU และ Disk ก่อน ทุกอย่างปกติ เครือข่ายก็ปกติ พอเข้าไปดูที่ Windows ถึงเจอว่าอัปเดตใหญ่รุ่น 25H2 ค้างอยู่ ทำให้ CPU ทำงานหนักเป็นช่วงๆ และเน็ตไม่เสถียร แก้โดยอัปเดตให้เสร็จ รีสตาร์ต แล้วล้าง temp กับ cache จากนั้นตั้งเวลาอัปเดตให้ชัดเจน อาการเดิมจะได้ไม่กลับมา',
+                url: '',
+            },
+        ],
+
+        care: [
+            { title: 'ตอนเข้างาน', text: 'ดูว่าเครื่องสแกนนิ้วใช้งานได้ปกติ ระหว่างเดินเข้าออฟฟิศก็สังเกตกล้องไปด้วยว่ามีอะไรแปลกไหม' },
+            { title: 'เริ่มงาน', text: 'ลงบันทึกกล้อง ทั้ง CCTV ในอาคารและกล้องติดรถ (MDVR) ตรวจแผนงานรายไตรมาส และดูหน้า monitor ของ server' },
+            { title: 'ระหว่างวัน', text: 'รับเรื่องที่ผู้ใช้แจ้งเข้ามา และดูแล stock อุปกรณ์กับหมึกพิมพ์' },
+            { title: 'ตามรอบ', text: 'ทำ PM (บำรุงรักษาเชิงป้องกัน) ตามรอบที่วางไว้' },
+        ],
+
+        made: [
+            {
+                title: 'CMMS: ระบบแจ้งซ่อมบำรุง',
+                label: 'ใช้ภายในองค์กร',
+                text: 'เดิมการแจ้งซ่อมใช้กระดาษ ต้องเขียนเอกสารทุกครั้งและทำสรุปรายเดือนเอง บางงานตกหล่น ประวัติเครื่องจักรบางเครื่องก็หาไม่เจอ ตอนนี้กำลังเขียนระบบนี้ด้วย PHP ให้แจ้งซ่อมและเก็บประวัติไว้ที่เดียว',
+            },
+            {
+                title: 'ITAM: ระบบจัดการทรัพย์สิน IT',
+                label: 'กำลังปรับปรุง · CheeptanaIT/it-asset-management',
+                text: 'โปรแกรมฟรีมีตัวเลือกน้อย ตัวที่เป็น open source บางตัวก็ไม่รองรับระบบเก่า และติดตั้งยาก ผมเลยเขียนขึ้นเองด้วย PHP เป็น open project',
+            },
+        ],
 
         about: {
             experience: [
                 {
                     title: 'เจ้าหน้าที่ IT',
                     org: 'บจก. บี.ซี.เอฟ. แกรนด์วู้ด',
-                    period: 'พฤษภาคม 2568 — ปัจจุบัน',
+                    period: 'พฤษภาคม 2568 – ปัจจุบัน',
                 },
                 {
                     title: 'ปริญญาตรี สาขาเทคโนโลยีสารสนเทศ',
                     org: 'มหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก วิทยาเขตจักรพงษภูวนารถ',
-                    period: '2564 — 2568',
+                    period: '2564 – 2568',
                 },
             ],
-            focus: [
-                { title: 'Virtualization & Systems', text: 'VMware vSphere / ESXi, Active Directory และ Group Policy' },
-                { title: 'Network & Security', text: 'Fortinet Firewall, VLAN Segmentation และ Access Point' },
-                { title: 'Backup & Recovery', text: 'ระบบ Backup, NAS และการทดสอบการกู้คืนข้อมูล' },
+            personal: [
+                'เริ่มจากชอบเขียนโปรแกรม เพราะทุกครั้งที่เขียนก็ได้เข้าใจวิธีทำงานแบบใหม่ หลังๆ ถึงรู้ว่าที่ชอบจริงคือได้เข้าใจ tech ใหม่ๆ แล้วเอาความรู้นั้นมาทำให้งานง่ายขึ้น จะบอกว่าเพราะขี้เกียจก็ไม่ผิด',
+                'เวลาว่างชอบดึงโปรเจกต์ที่น่าสนใจมาลองใช้ ช่วงนี้กำลังลอง skill ของ Claude Code',
             ],
         },
 
-        works: [
-            {
-                title: 'Server บน VMware และซัพพอร์ตผู้ใช้ราว 200 คน',
-                tags: ['VMware', 'User Support'],
-                problem: 'ผู้ใช้ราว 200 คนใช้ระบบไอทีทุกวัน ถ้า Server ล่มหรือเครื่องเสีย งานของคนที่ใช้ระบบนั้นก็หยุดตาม',
-                solution: 'สร้าง VM และดูแล Host บน VMware เอง และรับเรื่องซัพพอร์ตผู้ใช้ทั้งฮาร์ดแวร์และซอฟต์แวร์',
-                result: 'คนที่ตั้งค่า Server เป็นคนเดียวกับที่รับเรื่องจากผู้ใช้ จึงรู้ว่าปัญหาแต่ละเรื่องมาจากระบบส่วนไหน',
-            },
-            {
-                title: 'แบ่ง VLAN และเขียน Policy บน Fortinet',
-                tags: ['Fortinet', 'VLAN'],
-                problem: 'ต้องกันการเข้าถึงที่ไม่ได้รับอนุญาต และแบ่ง Bandwidth ให้แต่ละส่วนใช้งานได้ไม่ติดขัด',
-                solution: 'แบ่ง VLAN และเขียน Policy บน Fortinet Firewall เอง พร้อมตั้งค่า Switch และ Access Point',
-                result: 'แต่ละ VLAN เข้าถึงได้เฉพาะระบบที่ Policy อนุญาต และ Bandwidth ถูกแบ่งตามที่ตั้งไว้',
-            },
-            {
-                title: 'กำหนดสิทธิ์ผู้ใช้ด้วย GPO และ Active Directory',
-                tags: ['Active Directory', 'GPO'],
-                problem: 'สิทธิ์ของพนักงานต้องตรงกับนโยบายบริษัท และเครื่อง Client ต้องตั้งค่าความปลอดภัยให้เหมือนกันทุกเครื่อง',
-                solution: 'ออกแบบและเขียน Group Policy (GPO) บน Active Directory เอง',
-                result: 'สิทธิ์ของพนักงานตรงกับนโยบาย และเครื่อง Client ได้การตั้งค่าความปลอดภัยชุดเดียวกันจาก GPO',
-            },
-            {
-                title: 'Backup และ NAS ที่ทดสอบ Restore แล้ว',
-                tags: ['Backup', 'NAS'],
-                problem: 'ข้อมูลสำคัญต้องไม่หาย และต้องกู้คืนได้เมื่อเกิดเหตุ',
-                solution: 'ดูแลระบบ Backup และ NAS ตรวจความถูกต้องของข้อมูลสม่ำเสมอ และทดสอบ Restore จริง',
-                result: 'รู้แน่ว่า Backup ที่มีอยู่กู้คืนได้ เพราะเคยลอง Restore แล้ว',
-            },
-        ],
-
-        notes: [],
+        side: {
+            items: ['แก้ปัญหาเครื่องและระบบแบบรีโมท', 'ออกแบบ template เอกสารและ Excel', 'งานแก้ปัญหาด่วนนอกเวลางาน'],
+            terms: 'ขอให้ไม่กระทบเวลางานประจำ ใช้เวลาไม่นาน และตกลงขอบเขตกับระยะเวลาให้ชัดก่อนเริ่ม',
+        },
 
         channels: [
             { key: 'line', label: 'LINE', value: '', url: '' },
-            { key: 'github', label: 'GitHub', value: 'github.com/cheeptana', url: 'https://github.com/cheeptana' },
+            { key: 'github', label: 'GitHub', value: 'github.com/CheeptanaIT', url: 'https://github.com/CheeptanaIT' },
             {
                 key: 'linkedin',
                 label: 'LinkedIn',
@@ -116,33 +129,38 @@ export const personalContent = {
 
     en: {
         site_title: 'Cheeptan Yenlad · IT Infrastructure & Support',
-        meta_description: 'IT officer running VMware servers, Fortinet firewalls, Active Directory and backups for about 200 users.',
+        meta_description: 'I work in IT, looking after servers, computers and printers. I like support work because the problems are the ones nobody can plan for.',
 
         ui: {
-            nav_about: 'About',
-            nav_works: 'Work',
+            nav_how: 'How I work',
             nav_notes: 'Notes',
+            nav_care: 'My day',
             nav_contact: 'Contact',
-            nav_blog: 'Blog',
+            nav_label: 'Main menu',
             theme_label: 'Toggle light/dark theme',
             lang_label: 'Choose language',
-            chat: 'Chat with me',
-            view_works: 'See my work',
-            about_eyebrow: 'About & Focus',
-            experience_title: 'Experience & Education',
-            focus_title: 'What I focus on',
-            works_eyebrow: 'Selected work',
-            works_title: 'Problems & how I solved them',
-            works_intro: 'Systems I set up and run myself at B.C.F. Grandwood.',
-            label_problem: 'Problem',
-            label_solution: 'Solution',
-            label_result: 'Result',
+            chat_line: 'Chat on LINE',
+            chat_email: 'Email me',
+            contact_link: 'Contact',
+            how_eyebrow: 'How I work',
+            how_title: 'When a new problem comes in',
+            how_intro: 'I work both remotely and at the desk. The most common problems are frozen machines and a stopped Print Spooler (the Windows service that queues print jobs).',
             notes_eyebrow: 'Notes',
-            notes_title: 'Notes & Log',
-            notes_intro: 'Things I have learned from real work.',
+            notes_title: 'Stories from the job',
             read_more: 'Read more',
+            care_eyebrow: 'My day',
+            care_title: 'What a working day looks like',
+            care_intro: 'My job is to keep IT running as smoothly as possible. Our IT team of four looks after about 200 users at B.C.F. Grandwood.',
+            care_systems: 'Systems I set up myself: VMs and hosts on VMware, VLANs and policies on Fortinet, Group Policy on Active Directory, and backups that I have restored from.',
+            made_eyebrow: 'Problems I tried to fix',
+            made_title: 'Systems I am building',
+            about_eyebrow: 'About',
+            experience_title: 'Experience & Education',
+            personal_title: 'A bit about me',
             contact_eyebrow: 'Contact',
-            contact_title: 'Get in touch',
+            contact_title: 'Say hello',
+            contact_invite: 'Questions about computers or printers, or just want to talk IT? Send me a message.',
+            side_title: 'I also take small side jobs',
             footer_role: 'IT Infrastructure & Support',
             rights: 'All rights reserved.',
         },
@@ -150,69 +168,74 @@ export const personalContent = {
         hero: {
             name: 'Cheeptan Yenlad',
             name_th: null,
-            role: 'IT Infrastructure & Systems',
-            bio: 'I run IT systems and the network for about 200 users. I set up the servers, firewall and backups myself, and handle hardware and software support.',
-            status: 'Open for freelance work',
+            intro: 'I work in IT, looking after servers, computers and printers.',
+            why: 'I like support more than programming. Programming is about preventing the errors you can control. Support means dealing with the ones you cannot, and that is the challenge I enjoy.',
             location: 'Taling Chan, Bangkok, Thailand',
             photo_alt: 'Photo of Cheeptan Yenlad',
         },
+
+        how: [
+            { title: 'Set the scope first', text: 'Start where the problem shows up, list what could cause it, and keep narrowing it down.' },
+            { title: 'Get it working', text: 'Bring the machine or system back to a usable state.' },
+            { title: 'Find the cause and stop it coming back', text: 'Check what really caused it, then put something in place so the same problem does not return.' },
+        ],
+
+        notes: [
+            {
+                title: 'A new Windows 11 PC that users said was slow',
+                summary:
+                    'RAM, CPU and disk all checked out, and so did the network. Looking at Windows itself, I found the 25H2 feature update stuck halfway, which pushed the CPU hard at intervals and made the connection unstable. I let the update finish, restarted, cleared temp files and caches, then set a clear update schedule so it would not happen again.',
+                url: '',
+            },
+        ],
+
+        care: [
+            { title: 'Arriving', text: 'Check that the fingerprint scanner works, and keep an eye on the cameras on the way into the office.' },
+            { title: 'Starting work', text: 'Log the camera footage from the building CCTV and the vehicle cameras (MDVR), check the quarterly plan, and look over the server monitoring.' },
+            { title: 'During the day', text: 'Handle requests from users, and keep track of spare equipment and printer ink.' },
+            { title: 'On schedule', text: 'Preventive maintenance (PM) on its planned rounds.' },
+        ],
+
+        made: [
+            {
+                title: 'CMMS: maintenance requests',
+                label: 'Internal use',
+                text: 'Maintenance requests used to be on paper. Every request meant a form, the monthly summary was done by hand, some jobs fell through the cracks, and the history of some machines could not be found. I am writing this system in PHP so requests and history live in one place.',
+            },
+            {
+                title: 'ITAM: IT asset management',
+                label: 'Being reworked · CheeptanaIT/it-asset-management',
+                text: 'Free tools offered few choices, some open source ones did not support older systems, and they were hard to install. So I wrote my own in PHP as an open project.',
+            },
+        ],
 
         about: {
             experience: [
                 {
                     title: 'IT Officer',
                     org: 'B.C.F. Grandwood Co., Ltd.',
-                    period: 'May 2025 — Present',
+                    period: 'May 2025 – Present',
                 },
                 {
                     title: "Bachelor's Degree in Information Technology",
                     org: 'Rajamangala University of Technology Tawan-ok, Chakrabongsebhuwanart Campus',
-                    period: '2021 — 2025',
+                    period: '2021 – 2025',
                 },
             ],
-            focus: [
-                { title: 'Virtualization & Systems', text: 'VMware vSphere / ESXi, Active Directory and Group Policy' },
-                { title: 'Network & Security', text: 'Fortinet Firewall, VLAN segmentation and access points' },
-                { title: 'Backup & Recovery', text: 'Backup systems, NAS, and recovery testing' },
+            personal: [
+                'I started out loving programming, because every program taught me a new way of working. Later I realised what I really like is understanding new tech and using it to make work easier. You could call it laziness, and you would not be wrong.',
+                'In my free time I pull in interesting projects to try out. Lately that means Claude Code skills.',
             ],
         },
 
-        works: [
-            {
-                title: 'VMware servers and support for about 200 users',
-                tags: ['VMware', 'User Support'],
-                problem: 'About 200 people use IT systems every day. When a server goes down or a machine breaks, their work stops with it.',
-                solution: 'I build the VMs and manage the VMware hosts myself, and handle user support for hardware and software.',
-                result: 'The person who set up the servers is the one taking the support calls, so I know which part of the system each problem comes from.',
-            },
-            {
-                title: 'VLANs and firewall policy on Fortinet',
-                tags: ['Fortinet', 'VLAN'],
-                problem: 'Unauthorized access had to be blocked, and bandwidth split so each part of the network runs without congestion.',
-                solution: 'I split the network into VLANs and wrote the Fortinet firewall policies myself, then configured the switches and access points.',
-                result: 'Each VLAN reaches only the systems its policy allows, and bandwidth is shared the way I set it.',
-            },
-            {
-                title: 'User permissions with GPO and Active Directory',
-                tags: ['Active Directory', 'GPO'],
-                problem: 'Employee permissions had to match company policy, and every client machine needed the same security settings.',
-                solution: 'I designed and wrote the Group Policy Objects (GPOs) in Active Directory myself.',
-                result: 'Permissions match company policy, and every client gets the same security settings from GPO.',
-            },
-            {
-                title: 'Backup and NAS with tested restores',
-                tags: ['Backup', 'NAS'],
-                problem: 'Important data must not be lost, and it has to be recoverable when something goes wrong.',
-                solution: 'I run the backup system and NAS, check data integrity regularly, and test real restores.',
-                result: 'I know the backups can be restored because I have restored from them.',
-            },
-        ],
-
-        notes: [],
+        side: {
+            items: ['Remote fixes for computers and systems', 'Document and Excel templates', 'Urgent fixes outside office hours'],
+            terms: 'As long as it does not clash with my day job, is quick to do, and has a clear scope and timeline agreed up front.',
+        },
 
         channels: [
             { key: 'line', label: 'LINE', value: '', url: '' },
-            { key: 'github', label: 'GitHub', value: 'github.com/cheeptana', url: 'https://github.com/cheeptana' },
+            { key: 'github', label: 'GitHub', value: 'github.com/CheeptanaIT', url: 'https://github.com/CheeptanaIT' },
             {
                 key: 'linkedin',
                 label: 'LinkedIn',

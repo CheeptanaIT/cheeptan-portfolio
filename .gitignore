@@ -5,3 +5,6 @@ Thumbs.db
 node_modules/
 .wrangler/
 .dev.vars
+
+# brainstorming mockups (local only)
+.superpowers/

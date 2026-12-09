@@ -28,7 +28,7 @@ test('?lang=en renders English and sets the site_lang cookie', async () => {
     const res = await get('/?lang=en');
     const html = await res.text();
     assert.match(html, /<html lang="en">/);
-    assert.match(html, /Selected work/);
+    assert.match(html, /How I work/);
     const cookie = res.headers.get('set-cookie');
     assert.match(cookie, /^site_lang=en;/);
     assert.match(cookie, /HttpOnly|Secure/);

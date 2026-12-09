@@ -87,7 +87,7 @@ export default {
 
         if (path === '/') {
             const { lang, setCookie } = resolveLanguage(request, url);
-            return htmlResponse(request, renderPersonal(lang), 200, setCookie);
+            return htmlResponse(request, renderPersonal(lang, url.origin), 200, setCookie);
         }
 
         return notFound(request);
