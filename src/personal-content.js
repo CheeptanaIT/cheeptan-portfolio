@@ -74,11 +74,19 @@ export const personalContent = {
             likes: ['ติดบ้าน', 'เล่นเกม', 'ฟังเพลง', 'ลองโปรเจกต์ใหม่'],
         },
 
-        how: [
-            { title: 'กำหนดขอบเขตก่อน', text: 'เริ่มจากจุดที่มีปัญหา ไล่ดูว่าเกิดจากส่วนไหนได้บ้าง แล้วบีบให้แคบลงเรื่อยๆ' },
-            { title: 'แก้ให้ใช้งานได้', text: 'ทำให้เครื่องหรือระบบกลับมาใช้งานได้' },
-            { title: 'หาสาเหตุและกันไม่ให้เกิดซ้ำ', text: 'ตรวจว่าต้นเหตุจริงคืออะไร แล้วหาทางป้องกันไม่ให้อาการเดิมกลับมา' },
-        ],
+        // ย่อหน้าเล่าขั้นตอน: lead คือคำนำสั้นๆ ที่เน้นสี ส่วน text คือเนื้อความ
+        how: {
+            paragraphs: [
+                {
+                    lead: 'ผมเริ่มจากกำหนดขอบเขตก่อน',
+                    text: 'เริ่มจากจุดที่มีปัญหา ไล่ดูว่าเกิดจากส่วนไหนได้บ้าง แล้วบีบให้แคบลงเรื่อยๆ เมื่อรู้แล้วว่าอยู่ตรงไหน ก็ทำให้เครื่องหรือระบบกลับมาใช้งานได้',
+                },
+                {
+                    lead: 'จากนั้นจึงหาสาเหตุ',
+                    text: 'ตรวจว่าต้นเหตุจริงคืออะไร แล้วหาทางป้องกันไม่ให้อาการเดิมกลับมา',
+                },
+            ],
+        },
 
         notes: [
             {
@@ -213,11 +221,18 @@ export const personalContent = {
             likes: ['Homebody', 'Games', 'Music', 'Trying new projects'],
         },
 
-        how: [
-            { title: 'Set the scope first', text: 'Start where the problem shows up, list what could cause it, and keep narrowing it down.' },
-            { title: 'Get it working', text: 'Bring the machine or system back to a usable state.' },
-            { title: 'Find the cause and stop it coming back', text: 'Check what really caused it, then put something in place so the same problem does not return.' },
-        ],
+        how: {
+            paragraphs: [
+                {
+                    lead: 'I start by setting the scope.',
+                    text: 'I begin where the problem shows up, work out which parts could have caused it, and keep narrowing it down. Once I know where it is, I bring the machine or system back to a usable state.',
+                },
+                {
+                    lead: 'Then I find the cause.',
+                    text: 'I check what really caused the problem, and put something in place so the same symptom does not come back.',
+                },
+            ],
+        },
 
         notes: [
             {

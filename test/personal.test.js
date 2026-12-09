@@ -93,7 +93,8 @@ test('motion script is deferred and the timeline carries year pills', async () =
     assert.match(html, /<script src="\/js\/motion\.js" defer><\/script>/);
     assert.equal((html.match(/class="p-year"/g) || []).length, 2);
     const how = html.slice(html.indexOf('id="how"'), html.indexOf('id="notes"'));
-    assert.equal((how.match(/class="p-num"/g) || []).length, 3);
+    assert.equal((how.match(/class="p-lead"/g) || []).length, 2, 'two method paragraphs, each with a lead');
+    assert.equal((how.match(/<li/g) || []).length, 0, 'no numbered cards');
 });
 
 test('side work is mentioned only in the contact section', async () => {

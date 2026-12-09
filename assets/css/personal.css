@@ -266,14 +266,15 @@ button:focus-visible {
     grid-column: 1 / -1;
 }
 
-/* วิธีคิด 3 ขั้น: เรียงแนวนอนบนจอใหญ่ */
-.p-trio {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+/* วิธีคิด: ย่อหน้าเล่าขั้นตอน มีเส้นสีข้างและคำนำที่เน้นสี */
+.p-method {
+    border-left: 3px solid var(--accent);
+    padding-left: 22px;
+}
+
+.p-lead {
+    color: var(--accent);
+    font-weight: 600;
 }
 
 /* 2. Hero: ข้อความซ้าย การ์ดรูปขวา (มือถือ: การ์ดรูปขึ้นก่อน) */
@@ -594,18 +595,6 @@ button:focus-visible {
     display: block;
 }
 
-/* ป้ายตัวเลขขั้นของวิธีคิด */
-.p-num {
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
 
 /* การ์ดค่อยๆ โผล่ตอนเลื่อน: motion.js ใส่ class เองเท่านั้น (ไม่มี JS = แสดงปกติ) */
 .p-reveal {
@@ -829,8 +818,7 @@ button:focus-visible {
         gap: 4px;
     }
 
-    .p-bento,
-    .p-trio {
+    .p-bento {
         grid-template-columns: minmax(0, 1fr);
     }
 

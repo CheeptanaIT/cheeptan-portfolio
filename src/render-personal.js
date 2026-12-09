@@ -177,6 +177,7 @@ function renderMe(c) {
 </section>`;
 }
 
+/** วิธีคิด: ย่อหน้าเล่าขั้นตอน คำนำแต่ละย่อหน้าเน้นสี และมีเส้นสีข้างให้ดูเป็นบทความ */
 function renderHow(c) {
     const ui = c.ui;
     return `
@@ -185,13 +186,9 @@ function renderHow(c) {
         <p class="p-eyebrow">${esc(ui.how_eyebrow)}</p>
         <h2>${esc(ui.how_title)}</h2>
         <p class="p-intro">${esc(ui.how_intro)}</p>
-        <ol class="p-trio">
-            ${c.how.map((s, i) => `<li class="p-tile">
-                <span class="p-num" aria-hidden="true">${i + 1}</span>
-                <h3>${esc(s.title)}</h3>
-                <p class="p-muted">${esc(s.text)}</p>
-            </li>`).join('\n            ')}
-        </ol>
+        <div class="p-story p-method">
+            ${c.how.paragraphs.map((p) => `<p><span class="p-lead">${esc(p.lead)}</span> ${esc(p.text)}</p>`).join('\n            ')}
+        </div>
     </div>
 </section>`;
 }
