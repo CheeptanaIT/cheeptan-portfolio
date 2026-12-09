@@ -236,7 +236,7 @@ function renderAbout(c) {
             ${c.journey.map((e) => `<li>
                 ${e.period ? `<span class="p-year">${esc(e.period)}</span>` : ''}
                 <strong>${esc(e.title)}</strong>
-                <span class="p-muted">${esc(e.org)}</span>
+                ${e.org ? `<span class="p-muted">${esc(e.org)}</span>` : ''}
             </li>`).join('\n            ')}
         </ul>
     </div>

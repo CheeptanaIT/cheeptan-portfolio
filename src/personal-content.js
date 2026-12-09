@@ -104,7 +104,7 @@ export const personalContent = {
         made: [
             {
                 title: 'CMMS: ระบบแจ้งซ่อมบำรุง',
-                label: 'ใช้ภายในองค์กร',
+                label: 'ใช้งานจริง',
                 text: 'เดิมการแจ้งซ่อมใช้กระดาษ ต้องเขียนเอกสารทุกครั้งและทำสรุปรายเดือนเอง บางงานตกหล่น ประวัติเครื่องจักรบางเครื่องก็หาไม่เจอ ตอนนี้กำลังเขียนระบบนี้ด้วย PHP ให้แจ้งซ่อมและเก็บประวัติไว้ที่เดียว',
             },
             {
@@ -128,7 +128,7 @@ export const personalContent = {
             },
             {
                 title: 'เจ้าหน้าที่ IT',
-                org: 'บริษัทเอกชน',
+                org: '',
                 period: 'พฤษภาคม 2568 – ปัจจุบัน',
             },
         ],
@@ -247,7 +247,7 @@ export const personalContent = {
         made: [
             {
                 title: 'CMMS: maintenance requests',
-                label: 'Internal use',
+                label: 'In use',
                 text: 'Maintenance requests used to be on paper. Every request meant a form, the monthly summary was done by hand, some jobs fell through the cracks, and the history of some machines could not be found. I am writing this system in PHP so requests and history live in one place.',
             },
             {
@@ -270,7 +270,7 @@ export const personalContent = {
             },
             {
                 title: 'IT Officer',
-                org: 'Private company',
+                org: '',
                 period: 'May 2025 – Present',
             },
         ],

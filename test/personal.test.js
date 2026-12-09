@@ -137,6 +137,7 @@ test('the page does not name the employer, its size, or internal security tools'
         assert.doesNotMatch(html, /บี\.ซี\.เอฟ|แกรนด์วู้ด|B\.C\.F|Grandwood/, path);
         assert.doesNotMatch(html, /ทีม IT 4 คน|people in the IT team|~200|ราว 200|about 200|users I look after/, path);
         assert.doesNotMatch(html, /MDVR|CCTV|สแกนนิ้ว|fingerprint|VMware|Fortinet|Active Directory|\bGPO\b/i, path);
+        assert.doesNotMatch(html, /องค์กร|บริษัท|company|organi[sz]ation|employer/i, path);
     }
 });
 
