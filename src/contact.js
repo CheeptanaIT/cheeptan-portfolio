@@ -1,5 +1,5 @@
 /**
- * ตัวจัดการฟอร์มติดต่อ — ย้ายมาจาก contact-handler.php
+ * ตัวจัดการฟอร์มติดต่อ (ฟอร์มอยู่ท้ายหน้าแรก ส่งด้วย assets/js/contact-form.js) — ย้ายมาจาก contact-handler.php
  * ส่งอีเมลผ่าน Brevo HTTP API แทน SMTP (Workers ไม่รองรับ PHPMailer/SMTP ตรงๆ)
  *
  * ต้องตั้งค่า secret ก่อนใช้งาน:
@@ -70,6 +70,12 @@ export async function handleContact(request, env) {
         return json({ success: false, message: MESSAGES.th.bad_method }, 405);
     }
 
+    // เบราว์เซอร์ส่ง Origin มาเสมอกับ POST: ถ้ามาจากเว็บอื่นให้ปฏิเสธ (กันเว็บอื่นใช้ฟอร์มนี้ส่งเมล)
+    const origin = request.headers.get('Origin');
+    if (origin && origin !== new URL(request.url).origin) {
+        return json({ success: false, message: MESSAGES.th.bad_method }, 403);
+    }
+
     let form;
     try {
         form = await request.formData();
@@ -80,6 +86,11 @@ export async function handleContact(request, env) {
     const lang = form.get('lang') === 'en' ? 'en' : 'th';
     const m = MESSAGES[lang];
     const data = content[lang];
+
+    // ช่องดักบอต (ซ่อนจากคน): ถ้ามีค่า ตอบเหมือนสำเร็จแต่ไม่ส่งอีเมล บอตจะได้ไม่ลองใหม่
+    if (cleanField(form.get('website')) !== '') {
+        return json({ success: true, message: m.success });
+    }
 
     const name = cleanField(form.get('name'));
     const email = cleanField(form.get('email'));

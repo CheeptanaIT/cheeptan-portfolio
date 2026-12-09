@@ -152,6 +152,31 @@ test('notes section and its menu link stay hidden while there are no notes', () 
     }
 });
 
+test('the contact section has a form that sends to the mail handler', async () => {
+    for (const [path, lang] of [['/', 'th'], ['/?lang=en', 'en']]) {
+        const html = await (await get(path)).text();
+        const contact = html.slice(html.indexOf('id="contact"'));
+        assert.match(contact, /<form class="[^"]*\bp-form"[^>]*action="\/contact-handler\.php" method="post"/, path);
+        for (const field of ['name', 'email', 'message']) {
+            assert.match(contact, new RegExp(`<label[^>]*for="cf-${field}"`), `${path}: label ${field}`);
+            assert.match(contact, new RegExp(`id="cf-${field}" name="${field}"[^>]*required`), `${path}: ${field}`);
+        }
+        assert.match(contact, new RegExp(`<input type="hidden" name="lang" value="${lang}">`));
+        assert.match(contact, /name="website"[^>]*tabindex="-1"[^>]*autocomplete="off"/, 'honeypot');
+        assert.match(contact, /role="status" aria-live="polite"/);
+        assert.match(html, /<script src="\/js\/contact-form\.js" defer><\/script>/);
+    }
+});
+
+test('contact channels are icons, not big cards', async () => {
+    const html = await (await get('/')).text();
+    const contact = html.slice(html.indexOf('id="contact"'));
+    assert.doesNotMatch(html, /class="p-channels"/);
+    for (const label of ['GitHub', 'LinkedIn', 'Email']) {
+        assert.match(contact, new RegExp(`class="p-icon" href="[^"]+"[^>]*aria-label="${label}"`));
+    }
+});
+
 test('channels without a link are not shown in the footer', async () => {
     const html = await (await get('/')).text();
     assert.doesNotMatch(html, /Fastwork/);

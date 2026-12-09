@@ -7,11 +7,11 @@ const env = { CONTACT_FROM_EMAIL: 'sender@example.test' };
 const get = (path) => worker.fetch(new Request(`https://example.test${path}`), env);
 const page = async (path) => (await get(path)).text();
 
-test('the contact button says email while LINE has no link', async () => {
+test('the floating button jumps to the contact form while LINE has no link', async () => {
     const th = await page('/?lang=th');
     const en = await page('/?lang=en');
-    assert.match(th, /href="mailto:[^"]+"[^>]*>ส่งอีเมล</);
-    assert.match(en, /href="mailto:[^"]+"[^>]*>Email me</);
+    assert.match(th, /class="p-chat-fab" href="#contact">ส่งข้อความ</);
+    assert.match(en, /class="p-chat-fab" href="#contact">Send a message</);
     assert.doesNotMatch(th, />ทักแชท</);
     assert.doesNotMatch(en, />Chat with me</);
 });

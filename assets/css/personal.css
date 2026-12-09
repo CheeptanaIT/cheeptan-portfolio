@@ -692,32 +692,106 @@ button:focus-visible {
     padding: 64px 0 40px;
 }
 
-.p-channels {
-    list-style: none;
-    margin: 0 0 40px;
-    padding: 0;
+/* ติดต่อ: ข้อความชวน + ไอคอนช่องทางซ้าย ฟอร์มส่งข้อความขวา */
+.p-contact {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 40px;
+    align-items: start;
+    margin: 0 0 40px;
 }
 
-.p-channels a {
-    display: flex;
-    flex-direction: column;
-    padding: 16px 18px;
-    text-decoration: none;
+.p-contact .p-intro {
+    font-size: 1.05rem;
     color: var(--fg);
 }
 
-.p-channels a strong {
-    font-size: 1rem;
+.p-contact-icons {
+    margin-top: 12px;
 }
 
-.p-channels a span {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--muted);
-    overflow-wrap: anywhere;
+.p-form {
+    gap: 6px;
+    background: var(--bg);
+}
+
+.p-form label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.p-form input,
+.p-form textarea {
+    font: inherit;
+    color: var(--fg);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    width: 100%;
+    transition: border-color 180ms ease;
+}
+
+.p-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.p-form input:focus-visible,
+.p-form textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+.p-form .p-btn {
+    align-self: flex-start;
+    margin-top: 14px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.p-btn-solid {
+    background: var(--accent);
+    color: var(--accent-fg);
+}
+
+.p-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ช่องดักบอต: ซ่อนจากคนทั้งสายตาและ screen reader */
+.p-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.p-form-status {
+    margin: 6px 0 0;
+    font-weight: 600;
+    min-height: 1.5em;
+}
+
+.p-form-status.is-ok {
+    color: var(--accent);
+}
+
+.p-form-status.is-error {
+    color: #c0392b;
+}
+
+[data-theme="dark"] .p-form-status.is-error {
+    color: #f08a7e;
+}
+
+.p-form-note {
+    font-size: 0.85rem;
 }
 
 .p-copy {
@@ -729,18 +803,6 @@ button:focus-visible {
 /* ปุ่มทักแชทลอยด้านล่าง (แสดงเฉพาะมือถือ) */
 .p-chat-fab {
     display: none;
-}
-
-/* hover motion 180ms (ปิดเมื่อ reduce motion) */
-.p-hoverable,
-.p-channels a {
-    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.p-hoverable:hover,
-.p-channels a:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
 }
 
 /* Responsive */
@@ -762,7 +824,8 @@ button:focus-visible {
         font-size: 1.9rem;
     }
 
-    .p-me {
+    .p-me,
+    .p-contact {
         grid-template-columns: minmax(0, 1fr);
         gap: 24px;
     }
@@ -872,12 +935,10 @@ button:focus-visible {
         scroll-behavior: auto;
     }
 
-    .p-hoverable,
-    .p-channels a,
     .p-btn,
-    .p-hoverable:hover,
-    .p-channels a:hover,
-    .p-btn:hover {
+    .p-btn:hover,
+    .p-form input,
+    .p-form textarea {
         transition: none;
         transform: none;
     }

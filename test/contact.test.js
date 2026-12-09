@@ -23,11 +23,11 @@ afterEach(() => {
     globalThis.fetch = originalFetch;
 });
 
-function submit(fields, method = 'POST') {
+function submit(fields, method = 'POST', headers = {}) {
     const form = new FormData();
     for (const [k, v] of Object.entries(fields)) form.append(k, v);
     return worker.fetch(
-        new Request('https://example.test/contact-handler.php', { method, body: form }),
+        new Request('https://example.test/contact-handler.php', { method, body: form, headers }),
         env
     );
 }
@@ -106,4 +106,22 @@ test('network failure returns 500 instead of throwing', async () => {
     const res = await submit({ ...valid, lang: 'en' });
     assert.equal(res.status, 500);
     assert.equal((await res.json()).message, 'Unable to send your message right now. Please try again later');
+});
+
+test('a filled honeypot looks like success to the bot but sends nothing', async () => {
+    const res = await submit({ ...valid, website: 'http://spam.example' });
+    assert.equal((await res.json()).success, true);
+    assert.equal(calls.length, 0);
+});
+
+test('posts from another site are refused', async () => {
+    const res = await submit(valid, 'POST', { Origin: 'https://evil.example' });
+    assert.equal(res.status, 403);
+    assert.equal(calls.length, 0);
+});
+
+test('posts from the page itself are accepted', async () => {
+    const res = await submit(valid, 'POST', { Origin: 'https://example.test' });
+    assert.equal((await res.json()).success, true);
+    assert.equal(calls.length, 1);
 });

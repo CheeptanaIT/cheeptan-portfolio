@@ -61,6 +61,7 @@ ${renderSocialMeta(c, lang, origin)}
     <script src="/js/theme.js"></script>
     <script src="/js/fab.js" defer></script>
     <script src="/js/motion.js" defer></script>
+    <script src="/js/contact-form.js" defer></script>
 </head>
 <body>`;
 }
@@ -91,18 +92,12 @@ function renderHeader(c, lang) {
 </header>`;
 }
 
-/** ช่องทางแชท: ใช้ LINE ก่อน ถ้ายังไม่ได้ใส่ลิงก์จะใช้อีเมลแทน */
-function chatChannel(channels) {
-    return channels.find((ch) => ch.key === 'line') ?? channels.find((ch) => ch.key === 'email') ?? null;
-}
-
-function chatAttrs(chat) {
-    return chat.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
-}
-
-/** ป้ายปุ่มตามช่องทางจริง: LINE เป็นแชท ส่วนอีเมลบอกตรงๆ ว่าเป็นอีเมล */
-function chatLabel(ui, chat) {
-    return chat.key === 'line' ? ui.chat_line : ui.chat_email;
+/** ปุ่มลอยบนมือถือ: ถ้ามีลิงก์ LINE ให้ทักแชท ไม่งั้นพาไปฟอร์มส่งข้อความท้ายหน้า */
+function renderFab(ui, channels) {
+    const line = channels.find((ch) => ch.key === 'line');
+    return line
+        ? `<a class="p-chat-fab" href="${esc(line.url)}" target="_blank" rel="noopener">${esc(ui.chat_line)}</a>`
+        : `<a class="p-chat-fab" href="#contact">${esc(ui.chat_form)}</a>`;
 }
 
 /** ไอคอนของช่องทางที่แสดงใน hero (SVG inline ใช้สีตามตัวอักษร) */
@@ -275,27 +270,49 @@ function renderNotes(c) {
 </section>`;
 }
 
-function renderFooter(c, channels, chat) {
+/**
+ * ฟอร์มส่งข้อความ: contact-form.js ส่งแบบไม่ออกจากหน้าแล้วแสดงผลใน role="status"
+ * ช่อง website ซ่อนจากคน ใช้ดักบอต (src/contact.js ทิ้งข้อความที่กรอกช่องนี้)
+ */
+function renderForm(ui, lang) {
+    return `<form class="p-tile p-form" action="/contact-handler.php" method="post" data-sending="${esc(ui.form_sending)}" data-failed="${esc(ui.form_failed)}">
+                <input type="hidden" name="lang" value="${esc(lang)}">
+                <div class="p-hp" aria-hidden="true">
+                    <label for="cf-website">Website</label>
+                    <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <label for="cf-name">${esc(ui.form_name)}</label>
+                <input type="text" id="cf-name" name="name" maxlength="100" autocomplete="name" required>
+                <label for="cf-email">${esc(ui.form_email)}</label>
+                <input type="email" id="cf-email" name="email" maxlength="254" autocomplete="email" required>
+                <label for="cf-message">${esc(ui.form_message)}</label>
+                <textarea id="cf-message" name="message" rows="5" maxlength="2000" required></textarea>
+                <button type="submit" class="p-btn p-btn-solid">${esc(ui.form_send)}</button>
+                <p class="p-form-status" role="status" aria-live="polite"></p>
+                <p class="p-muted p-form-note">${esc(ui.form_note)}</p>
+            </form>`;
+}
+
+function renderFooter(c, channels, lang) {
     const ui = c.ui;
     const year = new Date().getFullYear();
-    const external = (url) => (url.startsWith('http') ? ' target="_blank" rel="noopener"' : '');
-    const fab = chat ? `<a class="p-chat-fab" href="${esc(chat.url)}"${chatAttrs(chat)}>${esc(chatLabel(ui, chat))}</a>` : '';
     return `
 </main>
-${fab}
+${renderFab(ui, channels)}
 <footer class="p-footer" id="contact">
     <div class="p-wrap">
         <p class="p-eyebrow">${esc(ui.contact_eyebrow)}</p>
         <h2>${esc(ui.contact_title)}</h2>
-        <p class="p-intro">${esc(ui.contact_invite)}</p>
-        <ul class="p-channels">
-            ${channels.map((ch) => `<li>
-                <a class="p-tile p-hoverable" href="${esc(ch.url)}"${external(ch.url)}>
-                    <strong>${esc(ch.label)}</strong>
-                    <span>${esc(ch.value || ch.label)}</span>
-                </a>
-            </li>`).join('\n            ')}
-        </ul>
+        <div class="p-contact">
+            <div>
+                <p class="p-intro">${esc(ui.contact_invite)}</p>
+                <p class="p-muted">${esc(ui.contact_elsewhere)}</p>
+                <div class="p-actions p-contact-icons">
+                    ${renderIconLinks(channels)}
+                </div>
+            </div>
+            ${renderForm(ui, lang)}
+        </div>
         <div class="p-side">
             <h3>${esc(ui.side_title)}</h3>
             <ul>
@@ -321,7 +338,6 @@ export function renderPersonal(lang, origin = '') {
     const safeLang = SUPPORTED.includes(lang) ? lang : 'th';
     const c = personalContent[safeLang];
     const channels = visibleChannels(c);
-    const chat = chatChannel(channels);
     return (
         renderHead(c, safeLang, origin) +
         renderHeader(c, safeLang) +
@@ -332,6 +348,6 @@ export function renderPersonal(lang, origin = '') {
         renderNotes(c) +
         renderWork(c) +
         renderAbout(c) +
-        renderFooter(c, channels, chat)
+        renderFooter(c, channels, safeLang)
     );
 }
