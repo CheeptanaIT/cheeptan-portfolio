@@ -343,9 +343,8 @@ button:focus-visible {
 }
 
 .p-now {
-    color: var(--fg);
+    color: var(--muted);
     font-size: 1.1rem;
-    font-weight: 600;
     max-width: 38em;
     margin: 0 0 12px;
 }
@@ -356,20 +355,18 @@ button:focus-visible {
     margin: 0 0 20px;
 }
 
-/* แถวข้อเท็จจริงสั้นๆ ใต้ hero */
+/* แถวข้อเท็จจริงสั้นๆ ใต้ hero: ใช้รูปแบบเนื้อหาทั่วไป ไม่ตัวหนา */
 .p-facts {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 10px;
-    color: var(--fg);
-    font-size: 0.9rem;
-    font-weight: 600;
+    color: var(--muted);
     margin: 0 0 24px;
 }
 
 .p-sep {
-    color: var(--accent);
+    color: var(--muted);
 }
 
 .p-profile {
