@@ -45,6 +45,16 @@ const between = (html, from, to) => html.slice(html.indexOf(from), html.indexOf(
 const heroOf = (html) => between(html, 'class="p-hero"', 'id="me"');
 const text = (html) => html.replace(/<[^>]+>/g, '');
 
+test('English hero has the same headline and description shape', async () => {
+    const html = await (await get('/?lang=en')).text();
+    const hero = text(heroOf(html));
+    const head = hero.indexOf('Technical problem solving by tracing root causes');
+    const desc = hero.indexOf('I look after servers, computers, printers and networks');
+    assert.ok(head > -1, 'English headline');
+    assert.ok(desc > head, 'English description follows the headline');
+    assert.match(heroOf(html), /<mark>Technical problem solving<\/mark>/);
+});
+
 test('hero headline says what he does, then the description', async () => {
     const html = await (await get('/')).text();
     const hero = text(heroOf(html));
