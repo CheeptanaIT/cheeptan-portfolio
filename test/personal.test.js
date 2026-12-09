@@ -121,10 +121,11 @@ test('the Windows 11 story is on the page in both languages', async () => {
     }
 });
 
-test('work lists what he can do (6 skills) and the projects he built himself', async () => {
+test('work tells what he can do in prose, then the two projects he built himself', async () => {
     for (const path of ['/', '/?lang=en']) {
         const work = between(await (await get(path)).text(), 'id="work"', 'id="about"');
-        assert.equal((work.match(/class="p-tile span-2"/g) || []).length, 8, `${path}: 6 skills + 2 projects`);
+        assert.equal((work.match(/class="p-tile span-2"/g) || []).length, 2, `${path}: the 2 projects only`);
+        assert.equal((work.match(/<div class="p-story">\s*<p>/g) || []).length, 1, path);
         assert.doesNotMatch(work, /class="p-stats"/, path);
         assert.match(work, /CMMS/);
         assert.match(work, /ITAM/);

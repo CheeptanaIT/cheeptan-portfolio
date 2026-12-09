@@ -196,7 +196,7 @@ function renderHow(c) {
 </section>`;
 }
 
-/** ทักษะและประสบการณ์: การ์ดความสามารถ → สิ่งที่ลงมือสร้างเอง (หัวข้อการ์ดเป็น h4 อยู่ใต้ h3) */
+/** ทักษะและประสบการณ์: ย่อหน้าเล่าความสามารถ → สิ่งที่ลงมือสร้างเอง (หัวข้อการ์ดเป็น h4 อยู่ใต้ h3) */
 function renderWork(c) {
     const ui = c.ui;
     const w = c.work;
@@ -206,11 +206,8 @@ function renderWork(c) {
         <p class="p-eyebrow">${esc(ui.work_eyebrow)}</p>
         <h2>${esc(ui.work_title)}</h2>
         <p class="p-intro">${esc(w.intro)}</p>
-        <div class="p-bento">
-            ${w.skills.map((s) => `<article class="p-tile span-2">
-                <h3>${esc(s.title)}</h3>
-                <p class="p-muted">${esc(s.text)}</p>
-            </article>`).join('\n            ')}
+        <div class="p-story">
+            ${w.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n            ')}
         </div>
         <h3 class="p-sub">${esc(ui.made_title)}</h3>
         <div class="p-bento">

@@ -91,13 +91,9 @@ export const personalContent = {
 
         work: {
             intro: 'ดูแลได้ทั้งแบบ remote และงานหน้าเครื่อง ตั้งแต่ปัญหาของผู้ใช้รายคนไปจนถึงระบบที่ใช้ร่วมกัน',
-            skills: [
-                { title: 'ซ่อมเครื่องและเครื่องพิมพ์', text: 'แก้ปัญหาเครื่องค้างและงานพิมพ์ที่ไม่ออก ทั้งแบบ remote และหน้าเครื่อง' },
-                { title: 'ดูแล server และ virtualization', text: 'สร้างและดูแลเครื่องเสมือนกับ host รวมถึงตรวจให้ server ทำงานต่อเนื่อง' },
-                { title: 'เครือข่ายและ firewall', text: 'แบ่ง VLAN และเขียน policy ของ firewall' },
-                { title: 'ตั้งค่าเครื่องจากส่วนกลาง', text: 'ออกแบบนโยบายตั้งค่าเครื่องคอมจากส่วนกลางผ่านระบบ directory' },
-                { title: 'Backup และการกู้คืน', text: 'ทดสอบการ restore ข้อมูลจาก backup จริง เพื่อให้มั่นใจว่ากู้กลับมาได้' },
-                { title: 'เอกสารและ Excel', text: 'ออกแบบ template เอกสารและไฟล์ Excel ให้ใช้งานง่าย' },
+            paragraphs: [
+                'ซ่อมได้ทั้งเครื่องคอมและเครื่องพิมพ์ ทั้งแบบ remote และหน้าเครื่อง ตั้งแต่เครื่องค้างไปจนถึงงานพิมพ์ที่ไม่ออก ฝั่งระบบ ผมสร้างและดูแลเครื่องเสมือนกับ host ตรวจให้ server ทำงานต่อเนื่อง และแบ่ง VLAN พร้อมเขียน policy ของ firewall',
+                'ตั้งค่าเครื่องคอมจากส่วนกลางผ่านระบบ directory และทดสอบการ restore จาก backup จริง เพื่อให้มั่นใจว่าข้อมูลกู้กลับมาได้ ส่วนงานเอกสารก็ออกแบบ template และไฟล์ Excel ให้ใช้งานง่าย',
             ],
         },
 
@@ -234,13 +230,9 @@ export const personalContent = {
 
         work: {
             intro: 'I can handle both remote and at-the-desk support, from one person\'s problem to systems that everyone shares.',
-            skills: [
-                { title: 'Repairs and printers', text: 'Fixing frozen machines and print jobs that will not come out, remotely or at the desk.' },
-                { title: 'Servers and virtualization', text: 'Building and running virtual machines and their hosts, and checking that servers keep running.' },
-                { title: 'Networks and firewalls', text: 'Splitting networks into VLANs and writing firewall policies.' },
-                { title: 'Central PC settings', text: 'Designing computer settings policies that are applied from one central directory.' },
-                { title: 'Backup and restore', text: 'Testing restores from real backups, so I know the data can come back.' },
-                { title: 'Documents and Excel', text: 'Designing document templates and Excel files that are easy to use.' },
+            paragraphs: [
+                'I can fix both computers and printers, remotely or at the desk, from a frozen machine to a print job that will not come out. On the systems side I build and run virtual machines and their hosts, keep servers running steadily, split networks into VLANs and write firewall policies.',
+                'I set up computer settings from one central directory, and I test restores from real backups so I know the data can come back. I also design document templates and Excel files that are easy to use.',
             ],
         },
 
