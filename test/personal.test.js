@@ -126,7 +126,7 @@ test('work tells what he can do in prose, then the two projects he built himself
     for (const path of ['/', '/?lang=en']) {
         const work = between(await (await get(path)).text(), 'id="work"', 'id="about"');
         assert.equal((work.match(/class="p-tile span-2"/g) || []).length, 2, `${path}: the 2 projects only`);
-        assert.equal((work.match(/<div class="p-story">\s*<p>/g) || []).length, 1, path);
+        assert.equal((work.match(/class="p-lead"/g) || []).length, 6, `${path}: six keyword-led paragraphs`);
         assert.doesNotMatch(work, /class="p-stats"/, path);
         assert.match(work, /CMMS/);
         assert.match(work, /ITAM/);

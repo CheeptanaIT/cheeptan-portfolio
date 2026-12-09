@@ -1,6 +1,6 @@
 # Cheeptan Portfolio
 
-Personal portfolio / resume site for **Cheeptan Yenlad** — IT Infrastructure & Operations Specialist.
+Personal portfolio / resume site for **Cheeptana Yenlad** — IT Infrastructure & Operations Specialist.
 
 **Live site:** https://cheeptan-portfolio.<your-subdomain>.workers.dev (set after the first deploy)
 

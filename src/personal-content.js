@@ -9,7 +9,7 @@
  */
 export const personalContent = {
     th: {
-        site_title: 'Cheeptan Yenlad · IT Infrastructure & Support',
+        site_title: 'Cheeptana Yenlad · IT Infrastructure & Support',
         meta_description: 'ชีพธนา ชอบแก้ปัญหาเทคนิคมาตั้งแต่ ปวช. ตอนนี้ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์',
 
         ui: {
@@ -54,7 +54,7 @@ export const personalContent = {
         },
 
         hero: {
-            name: 'Cheeptan Yenlad',
+            name: 'Cheeptana Yenlad',
             name_th: 'ชีพธนา เย็นลับ',
             typed: 'IT · Support',
             hello: ['สวัสดีครับ ผม ', 'ชีพธนา'],
@@ -62,7 +62,7 @@ export const personalContent = {
             intro: ['ชอบ', 'แก้ปัญหา', 'เทคนิคมาตั้งแต่ ปวช.'],
             now: 'ตอนนี้ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์',
             location: 'ตลิ่งชัน กรุงเทพฯ',
-            photo_alt: 'รูปของ Cheeptan Yenlad',
+            photo_alt: 'รูปของ Cheeptana Yenlad',
         },
 
         me: {
@@ -99,9 +99,14 @@ export const personalContent = {
 
         work: {
             intro: 'ดูแลได้ทั้งแบบ remote และงานหน้าเครื่อง ตั้งแต่ปัญหาของผู้ใช้รายคนไปจนถึงระบบที่ใช้ร่วมกัน',
+            // แต่ละย่อหน้าขึ้นต้นด้วยคีย์เวิร์ด (lead) ให้กวาดสายตาเจอเร็ว
             paragraphs: [
-                'ซ่อมได้ทั้งเครื่องคอมและเครื่องพิมพ์ ทั้งแบบ remote และหน้าเครื่อง ตั้งแต่เครื่องค้างไปจนถึงงานพิมพ์ที่ไม่ออก ฝั่งระบบ ผมสร้างและดูแลเครื่องเสมือนกับ host ตรวจให้ server ทำงานต่อเนื่อง และแบ่ง VLAN พร้อมเขียน policy ของ firewall',
-                'ตั้งค่าเครื่องคอมจากส่วนกลางผ่านระบบ directory และทดสอบการ restore จาก backup จริง เพื่อให้มั่นใจว่าข้อมูลกู้กลับมาได้ ส่วนงานเอกสารก็ออกแบบ template และไฟล์ Excel ให้ใช้งานง่าย',
+                { lead: 'ซ่อมเครื่องและเครื่องพิมพ์', text: 'แก้ปัญหาเครื่องค้างและงานพิมพ์ที่ไม่ออก ทั้งแบบ remote และหน้าเครื่อง' },
+                { lead: 'Server และ virtualization', text: 'สร้างและดูแลเครื่องเสมือนกับ host และตรวจให้ server ทำงานต่อเนื่อง' },
+                { lead: 'เครือข่ายและ firewall', text: 'แบ่ง VLAN และเขียน policy ของ firewall' },
+                { lead: 'ตั้งค่าเครื่องจากส่วนกลาง', text: 'ออกแบบนโยบายตั้งค่าเครื่องคอมผ่านระบบ directory' },
+                { lead: 'Backup และการกู้คืน', text: 'ทดสอบการ restore จาก backup จริง เพื่อให้มั่นใจว่าข้อมูลกู้กลับมาได้' },
+                { lead: 'เอกสารและ Excel', text: 'ออกแบบ template เอกสารและไฟล์ Excel ให้ใช้งานง่าย' },
             ],
         },
 
@@ -157,7 +162,7 @@ export const personalContent = {
     },
 
     en: {
-        site_title: 'Cheeptan Yenlad · IT Infrastructure & Support',
+        site_title: 'Cheeptana Yenlad · IT Infrastructure & Support',
         meta_description: 'I have enjoyed fixing technical problems since vocational school. These days I work in IT, looking after servers, computers and printers.',
 
         ui: {
@@ -202,14 +207,14 @@ export const personalContent = {
         },
 
         hero: {
-            name: 'Cheeptan Yenlad',
+            name: 'Cheeptana Yenlad',
             name_th: null,
             typed: 'IT · Support',
-            hello: ["Hi, I'm ", 'Cheeptan'],
+            hello: ["Hi, I'm ", 'Cheeptana'],
             intro: ['I have enjoyed ', 'fixing', ' technical problems since vocational school.'],
             now: 'These days I work in IT, looking after servers, computers and printers.',
             location: 'Taling Chan, Bangkok, Thailand',
-            photo_alt: 'Photo of Cheeptan Yenlad',
+            photo_alt: 'Photo of Cheeptana Yenlad',
         },
 
         me: {
@@ -246,8 +251,12 @@ export const personalContent = {
         work: {
             intro: 'I can handle both remote and at-the-desk support, from one person\'s problem to systems that everyone shares.',
             paragraphs: [
-                'I can fix both computers and printers, remotely or at the desk, from a frozen machine to a print job that will not come out. On the systems side I build and run virtual machines and their hosts, keep servers running steadily, split networks into VLANs and write firewall policies.',
-                'I set up computer settings from one central directory, and I test restores from real backups so I know the data can come back. I also design document templates and Excel files that are easy to use.',
+                { lead: 'Repairs and printers', text: 'I fix frozen machines and print jobs that will not come out, remotely or at the desk.' },
+                { lead: 'Servers and virtualization', text: 'I build and run virtual machines and their hosts, and keep servers running steadily.' },
+                { lead: 'Networks and firewalls', text: 'I split networks into VLANs and write firewall policies.' },
+                { lead: 'Central PC settings', text: 'I design computer settings policies that are applied from one central directory.' },
+                { lead: 'Backup and restore', text: 'I test restores from real backups, so I know the data can come back.' },
+                { lead: 'Documents and Excel', text: 'I design document templates and Excel files that are easy to use.' },
             ],
         },
 

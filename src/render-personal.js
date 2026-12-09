@@ -25,7 +25,7 @@ function renderSocialMeta(c, lang, origin) {
     const other = lang === 'th' ? 'en' : 'th';
     const tags = [
         `<meta property="og:type" content="website">`,
-        `<meta property="og:site_name" content="Cheeptan Yenlad">`,
+        `<meta property="og:site_name" content="Cheeptana Yenlad">`,
         `<meta property="og:title" content="${esc(c.site_title)}">`,
         `<meta property="og:description" content="${esc(c.meta_description)}">`,
         `<meta property="og:locale" content="${OG_LOCALE[lang]}">`,
@@ -73,7 +73,7 @@ function renderHeader(c, lang) {
     return `
 <header class="p-header">
     <nav class="p-nav" aria-label="${esc(ui.nav_label)}">
-        <a class="p-brand" href="#top">Cheeptan Yenlad</a>
+        <a class="p-brand" href="#top">Cheeptana Yenlad</a>
         <ul class="p-links">
             <li><a href="#me">${esc(ui.nav_me)}</a></li>
             <li><a href="#how">${esc(ui.nav_how)}</a></li>
@@ -203,8 +203,8 @@ function renderWork(c) {
         <p class="p-eyebrow">${esc(ui.work_eyebrow)}</p>
         <h2>${esc(ui.work_title)}</h2>
         <p class="p-intro">${esc(w.intro)}</p>
-        <div class="p-story">
-            ${w.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n            ')}
+        <div class="p-story p-method">
+            ${w.paragraphs.map((p) => `<p><span class="p-lead">${esc(p.lead)}</span> ${esc(p.text)}</p>`).join('\n            ')}
         </div>
         <h3 class="p-sub">${esc(ui.made_title)}</h3>
         <div class="p-bento">
@@ -307,7 +307,7 @@ ${renderFab(ui, channels)}
             </ul>
             <p class="p-muted">${esc(c.side.terms)}</p>
         </div>
-        <p class="p-copy">&copy; ${year} Cheeptan Yenlad · ${esc(ui.footer_role)} · ${esc(ui.rights)}</p>
+        <p class="p-copy">&copy; ${year} Cheeptana Yenlad · ${esc(ui.footer_role)} · ${esc(ui.rights)}</p>
     </div>
 </footer>
 </body>

@@ -11,7 +11,7 @@ test('the home page works and has no blog links', async () => {
     const res = await get('/');
     const html = await res.text();
     assert.equal(res.status, 200);
-    assert.match(html, /Cheeptan Yenlad/);
+    assert.match(html, /Cheeptana Yenlad/);
     assert.doesNotMatch(html, /href="\/blog/);
 });
 

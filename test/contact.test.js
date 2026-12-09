@@ -87,7 +87,7 @@ test('valid submission is sent through Brevo with the right fields', async () =>
     assert.equal(calls[0].init.headers['api-key'], 'test-key');
 
     const payload = JSON.parse(calls[0].init.body);
-    assert.deepEqual(payload.sender, { email: 'sender@example.test', name: 'Cheeptan Yenlad' });
+    assert.deepEqual(payload.sender, { email: 'sender@example.test', name: 'Cheeptana Yenlad' });
     assert.deepEqual(payload.to, [{ email: 'Cheeptana.boy@gmail.com' }]);
     assert.deepEqual(payload.replyTo, { email: 'someone@example.com', name: 'สมชาย' });
     assert.match(payload.textContent, /Email: someone@example.com/);

@@ -35,7 +35,7 @@ test('the theme toggle starts with aria-pressed and the script keeps it in sync'
 
 test('Open Graph tags use absolute URLs from the request origin', async () => {
     const en = await page('/?lang=en');
-    assert.match(en, /<meta property="og:title" content="Cheeptan Yenlad · IT Infrastructure &amp; Support">/);
+    assert.match(en, /<meta property="og:title" content="Cheeptana Yenlad · IT Infrastructure &amp; Support">/);
     assert.match(en, /<meta property="og:description" content="[^"]+">/);
     assert.match(en, /<meta property="og:url" content="https:\/\/example\.test\/\?lang=en">/);
     assert.match(en, /<meta property="og:image" content="https:\/\/example\.test\/img\/profile-600\.jpg">/);

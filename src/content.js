@@ -6,11 +6,11 @@
 export const content = {
     th: {
         lang: 'th',
-        site_name: 'Cheeptan Yenlad',
-        site_title: 'Cheeptan Yenlad — IT Infrastructure & Operations Specialist',
+        site_name: 'Cheeptana Yenlad',
+        site_title: 'Cheeptana Yenlad — IT Infrastructure & Operations Specialist',
 
         hero: {
-            name: 'Cheeptan Yenlad',
+            name: 'Cheeptana Yenlad',
             name_th: 'นายชีพธนา เย็นลับ',
             role: 'IT Infrastructure & System Specialist',
             tagline: 'ดูแลระบบ Infrastructure หลัก, Virtualization และ Network Security ให้ผู้ใช้งานกว่า 200 คน ด้วยความเสถียรสูงและไม่มี Downtime ที่ไม่ได้วางแผนไว้',
@@ -170,11 +170,11 @@ export const content = {
 
     en: {
         lang: 'en',
-        site_name: 'Cheeptan Yenlad',
-        site_title: 'Cheeptan Yenlad — IT Infrastructure & Operations Specialist',
+        site_name: 'Cheeptana Yenlad',
+        site_title: 'Cheeptana Yenlad — IT Infrastructure & Operations Specialist',
 
         hero: {
-            name: 'Cheeptan Yenlad',
+            name: 'Cheeptana Yenlad',
             name_th: null,
             role: 'IT Infrastructure & System Specialist',
             tagline: 'Managing Core Infrastructure, Virtualization, and Network Security for 200+ Enterprise Users with High Availability and Zero Unplanned Downtime.',
