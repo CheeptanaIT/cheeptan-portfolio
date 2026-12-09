@@ -97,11 +97,14 @@ test('motion script is deferred and the timeline carries year pills', async () =
     assert.equal((how.match(/<li/g) || []).length, 0, 'no numbered cards');
 });
 
-test('side work is mentioned only in the contact section', async () => {
-    const html = await (await get('/')).text();
-    const contactAt = html.indexOf('id="contact"');
-    assert.ok(html.indexOf('แก้ปัญหาเครื่องและระบบแบบรีโมท') > contactAt);
-    assert.ok(html.indexOf('งานแก้ปัญหาด่วนนอกเวลางาน') > contactAt);
+test('side work shows only as a status badge in the hero, not as a list', async () => {
+    for (const [path, badge] of [['/', 'เปิดรับงานเสริม'], ['/?lang=en', 'Open for side jobs']]) {
+        const html = await (await get(path)).text();
+        const hero = between(html, 'class="p-hero"', 'id="me"');
+        assert.match(hero, new RegExp(`<a class="p-badge" href="#contact">.*${badge}</a>`), path);
+        assert.doesNotMatch(html, /class="p-side"/, path);
+        assert.doesNotMatch(html, /แก้ปัญหาเครื่องและระบบแบบรีโมท|งานแก้ปัญหาด่วนนอกเวลางาน|Urgent fixes/, path);
+    }
 });
 
 test('the page never mentions company plans for the meeting room or ERP', async () => {

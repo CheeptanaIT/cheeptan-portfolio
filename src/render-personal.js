@@ -130,6 +130,7 @@ function renderHero(c, channels) {
 <section class="p-hero" id="top">
     <div class="p-wrap p-hero-grid">
         <div class="p-hero-text">
+            <a class="p-badge" href="#contact"><span class="p-badge-dot" aria-hidden="true"></span>${esc(ui.open_badge)}</a>
             <p class="p-hello">${esc(h.hello[0])}<b>${esc(h.hello[1])}</b></p>
             <p class="p-headline">${esc(lead)}<mark>${esc(mark)}</mark>${esc(rest)}</p>
             <p class="p-now">${esc(h.now)}</p>
@@ -299,13 +300,6 @@ ${renderFab(ui, channels)}
                 </div>
             </div>
             ${renderForm(ui, lang)}
-        </div>
-        <div class="p-side">
-            <h3>${esc(ui.side_title)}</h3>
-            <ul>
-                ${c.side.items.map((s) => `<li>${esc(s)}</li>`).join('\n                ')}
-            </ul>
-            <p class="p-muted">${esc(c.side.terms)}</p>
         </div>
         <p class="p-copy">&copy; ${year} Cheeptana Yenlad · ${esc(ui.footer_role)} · ${esc(ui.rights)}</p>
     </div>

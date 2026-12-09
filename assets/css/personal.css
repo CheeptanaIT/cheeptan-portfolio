@@ -289,6 +289,35 @@ button:focus-visible {
     align-items: center;
 }
 
+/* ป้ายสถานะ: บอกคนที่เข้ามาว่ารับงานเสริม กดแล้วไปส่วนติดต่อ */
+.p-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    margin: 0 0 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--fg);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 180ms ease;
+}
+
+.p-badge:hover {
+    border-color: var(--accent);
+}
+
+.p-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3fb950;
+    box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.2);
+}
+
 .p-hello {
     color: var(--muted);
     margin: 0 0 6px;
