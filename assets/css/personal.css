@@ -343,8 +343,9 @@ button:focus-visible {
 }
 
 .p-now {
-    color: var(--muted);
+    color: var(--fg);
     font-size: 1.1rem;
+    font-weight: 600;
     max-width: 38em;
     margin: 0 0 12px;
 }

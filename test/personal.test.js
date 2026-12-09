@@ -49,7 +49,7 @@ test('hero opens with who he is, then what he does now', async () => {
     const html = await (await get('/')).text();
     const hero = text(heroOf(html));
     const who = hero.indexOf('ชอบแก้ปัญหาเทคนิคมาตั้งแต่ ปวช.');
-    const job = hero.indexOf('ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์');
+    const job = hero.indexOf('IT Support ที่ไล่หาต้นตอปัญหาหน้างาน');
     assert.ok(who > -1, 'hero should say what he has liked since vocational school');
     assert.ok(job > who, 'the job comes after who he is');
     assert.match(heroOf(html), /<mark>แก้ปัญหา<\/mark>/);

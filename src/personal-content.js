@@ -60,8 +60,8 @@ export const personalContent = {
             hello: ['สวัสดีครับ ผม ', 'ชีพธนา'],
             // [ก่อนคำไฮไลต์, คำไฮไลต์, หลังคำไฮไลต์] ประโยคแรกเล่าว่าเป็นใคร (ไม่ใช่ตำแหน่งงาน)
             intro: ['ชอบ', 'แก้ปัญหา', 'เทคนิคมาตั้งแต่ ปวช.'],
-            now: 'ตอนนี้ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์ ทั้งแบบ remote และหน้าเครื่อง',
-            why: 'ชอบงาน support มากกว่าเขียนโปรแกรม เพราะเป็นปัญหาที่คุมไม่ได้ ซึ่งท้าทายกว่า',
+            now: 'IT Support ที่ไล่หาต้นตอปัญหาหน้างาน และเขียนระบบแก้จุดบอดเองได้',
+            why: 'ดูแล server คอมพิวเตอร์ เครื่องพิมพ์ และเครือข่าย ทั้ง remote และหน้าเครื่อง ถนัดวิเคราะห์ปัญหาซับซ้อนที่หาสาเหตุยาก พร้อมสร้างระบบแจ้งซ่อมและระบบจัดการทรัพย์สิน IT ด้วย PHP เพื่อลดงานเอกสารที่ทำด้วยมือ',
             // ข้อเท็จจริงสั้นๆ ที่ไม่เชื่อมกับองค์กร (แสดงเป็นแถวเดียวใต้ hero)
             facts: ['2 โปรเจกต์ที่เขียนเอง', 'ทักษะ 6 ด้าน', 'ป.ตรี IT 2564–2568'],
             location: 'ตลิ่งชัน กรุงเทพฯ',
@@ -215,8 +215,8 @@ export const personalContent = {
             typed: 'IT · Support',
             hello: ["Hi, I'm ", 'Cheeptana'],
             intro: ['I have enjoyed ', 'fixing', ' technical problems since vocational school.'],
-            now: 'These days I work in IT, looking after servers, computers and printers, both remotely and at the desk.',
-            why: 'I like support work more than programming, because dealing with problems you cannot control is more challenging.',
+            now: 'IT Support who traces problems to their root on site, and builds his own fixes for the gaps in the tools.',
+            why: 'I look after servers, computers, printers and networks, both remotely and at the desk. I am good at untangling complex problems with hidden causes, and I build repair request and IT asset management systems in PHP to cut down manual paperwork.',
             facts: ['2 projects I built myself', '6 skill areas', "Bachelor's in IT, 2021–2025"],
             location: 'Taling Chan, Bangkok, Thailand',
             photo_alt: 'Photo of Cheeptana Yenlad',
