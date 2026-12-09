@@ -312,18 +312,19 @@ button:focus-visible {
     border-radius: 999px;
 }
 
-.p-why {
+.p-now {
     color: var(--muted);
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     max-width: 38em;
-    margin: 0 0 24px;
+    margin: 0 0 28px;
 }
 
+/* ตัวเลขของงาน (อยู่ใน section งานตอนนี้) */
 .p-stats {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 36px;
-    margin: 0 0 24px;
+    margin: 0 0 28px;
 }
 
 .p-stats div {
@@ -461,7 +462,57 @@ button:focus-visible {
 }
 
 .p-section-alt {
+    --section-bg: var(--card);
     background: var(--card);
+}
+
+/* เกี่ยวกับผม: เรื่องเล่าซ้าย ป้ายตัวตนขวา */
+.p-me {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 40px;
+    align-items: start;
+}
+
+.p-story {
+    max-width: 40em;
+}
+
+.p-story p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin: 0 0 16px;
+}
+
+.p-story p:last-child {
+    margin-bottom: 0;
+}
+
+.p-likes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.p-likes li {
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--fg);
+    font-size: 0.9rem;
+}
+
+/* หัวข้อย่อยใน section (ระบบที่เขียนเอง) */
+.p-sub {
+    font-size: 1.2rem;
+    margin: 40px 0 16px;
+}
+
+.p-section-alt .p-tile {
+    background: var(--bg);
 }
 
 .p-eyebrow {
@@ -553,7 +604,8 @@ button:focus-visible {
     height: 12px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 4px var(--card);
+    /* วงรอบจุดใช้สีพื้นของ section ที่อยู่ */
+    box-shadow: 0 0 0 4px var(--section-bg, var(--bg));
 }
 
 .p-year {
@@ -596,7 +648,8 @@ button:focus-visible {
 }
 
 /* หัวข้อการ์ด */
-.p-tile h3 {
+.p-tile h3,
+.p-tile h4 {
     font-size: 1.05rem;
     margin: 0;
 }
@@ -607,11 +660,6 @@ button:focus-visible {
     font-size: 0.8rem;
     color: var(--accent);
     margin: 0;
-}
-
-/* ข้อความใต้การ์ด (ระบบที่ตั้งค่าเอง) */
-.p-after {
-    margin: 20px 0 0;
 }
 
 /* งานเสริม: เบากว่าช่องทางติดต่อ */
@@ -712,6 +760,11 @@ button:focus-visible {
 
     .p-headline {
         font-size: 1.9rem;
+    }
+
+    .p-me {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
     }
 }
 

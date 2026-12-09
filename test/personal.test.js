@@ -13,10 +13,10 @@ test('home is the personal page with its sections in order', async () => {
         const order = [
             'class="p-header"',
             'class="p-hero"',
+            'id="me"',
             'id="how"',
             'id="notes"',
-            'id="care"',
-            'id="made"',
+            'id="work"',
             'id="about"',
             'id="contact"',
         ].map((marker) => html.indexOf(marker));
@@ -41,24 +41,45 @@ test('hero shows the profile photo', async () => {
     assert.match(html, /<img src="\/img\/profile-600\.jpg"[^>]*alt="[^"]+" width="600" height="750"/);
 });
 
-const heroOf = (html) => html.slice(html.indexOf('class="p-hero"'), html.indexOf('id="how"'));
+const between = (html, from, to) => html.slice(html.indexOf(from), html.indexOf(to));
+const heroOf = (html) => between(html, 'class="p-hero"', 'id="me"');
+const text = (html) => html.replace(/<[^>]+>/g, '');
 
-test('hero tells who he is, without freelance badge, role or chips', async () => {
+test('hero opens with who he is, then what he does now', async () => {
     const html = await (await get('/')).text();
-    const hero = heroOf(html);
-    assert.match(hero.replace(/<[^>]+>/g, ''), /ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์/);
-    assert.match(hero, /<mark>server<\/mark>/);
-    assert.match(hero, /class="p-btn" href="#contact"/);
+    const hero = text(heroOf(html));
+    const who = hero.indexOf('ชอบแก้ปัญหาเทคนิคมาตั้งแต่ ปวช.');
+    const job = hero.indexOf('ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์');
+    assert.ok(who > -1, 'hero should say what he has liked since vocational school');
+    assert.ok(job > who, 'the job comes after who he is');
+    assert.match(heroOf(html), /<mark>แก้ปัญหา<\/mark>/);
+    assert.match(heroOf(html), /class="p-btn" href="#contact"/);
     assert.doesNotMatch(html, /p-status|p-role|p-chips|เปิดรับงานฟรีแลนซ์/);
 });
 
-test('hero has the stats row and labelled icon links', async () => {
+test('hero has labelled icon links but no work stats', async () => {
     const hero = heroOf(await (await get('/')).text());
-    const stats = hero.slice(hero.indexOf('class="p-stats"'));
-    assert.equal((stats.slice(0, stats.indexOf('</dl>')).match(/<dt>/g) || []).length, 3);
+    assert.doesNotMatch(hero, /p-stats/);
     for (const label of ['GitHub', 'LinkedIn', 'Email']) {
         assert.match(hero, new RegExp(`class="p-icon" href="[^"]+"[^>]*aria-label="${label}"`));
     }
+});
+
+test('the about-me section tells his story and what he is like outside work', async () => {
+    for (const [path, words] of [
+        ['/', ['ปวช.', 'ตอนที่หาสาเหตุเจอ', 'ขี้เกียจ', 'ติดบ้าน']],
+        ['/?lang=en', ['vocational school', 'find the cause', 'laziness', 'homebody']],
+    ]) {
+        const me = between(await (await get(path)).text(), 'id="me"', 'id="how"');
+        for (const w of words) assert.match(me, new RegExp(w, 'i'), `${path}: ${w}`);
+        const likes = me.slice(me.indexOf('class="p-likes"'));
+        assert.equal((likes.slice(0, likes.indexOf('</ul>')).match(/<li>/g) || []).length, 4, path);
+    }
+});
+
+test('the menu links to about, how I work, work and contact', async () => {
+    const nav = between(await (await get('/')).text(), 'class="p-links"', '</ul>');
+    assert.deepEqual([...nav.matchAll(/href="(#[a-z]+)"/g)].map((m) => m[1]), ['#me', '#how', '#work', '#contact']);
 });
 
 test('the typed role keeps its full text for screen readers', async () => {
@@ -79,7 +100,7 @@ test('side work is mentioned only in the contact section', async () => {
     const html = await (await get('/')).text();
     const contactAt = html.indexOf('id="contact"');
     assert.ok(html.indexOf('Excel') > contactAt);
-    assert.ok(html.indexOf('นอกเวลางาน') > contactAt);
+    assert.ok(html.indexOf('งานแก้ปัญหาด่วนนอกเวลางาน') > contactAt);
 });
 
 test('the page never mentions company plans for the meeting room or ERP', async () => {
@@ -100,11 +121,23 @@ test('the Windows 11 story is on the page in both languages', async () => {
     }
 });
 
-test('a working day is told in four parts, and the team size is honest', async () => {
-    const html = await (await get('/')).text();
-    const care = html.slice(html.indexOf('id="care"'), html.indexOf('id="made"'));
-    assert.equal((care.match(/<h3>/g) || []).length, 4);
-    assert.match(care, /ทีม IT 4 คน/);
+test('work is one section: team size, stats, the day, and the systems he writes', async () => {
+    const work = between(await (await get('/')).text(), 'id="work"', 'id="about"');
+    assert.match(work, /ทีม IT 4 คน/);
+    const stats = work.slice(work.indexOf('class="p-stats"'));
+    assert.equal((stats.slice(0, stats.indexOf('</dl>')).match(/<dt>/g) || []).length, 3);
+    for (const w of ['MDVR', 'VMware', 'CMMS', 'ITAM']) assert.match(work, new RegExp(w));
+});
+
+test('the journey runs oldest first, from college to the current job', async () => {
+    for (const [path, steps] of [
+        ['/', ['วิทยาลัยเทคโนโลยีราชดำเนิน', 'เทคโนโลยีสารสนเทศ', 'เจ้าหน้าที่ IT']],
+        ['/?lang=en', ['Ratchadamnoen', 'Information Technology', 'IT Officer']],
+    ]) {
+        const about = between(await (await get(path)).text(), 'id="about"', 'id="contact"');
+        const at = steps.map((s) => about.indexOf(s));
+        assert.ok(at.every((p, i) => p > -1 && (i === 0 || p > at[i - 1])), `${path}: ${at}`);
+    }
 });
 
 test('notes section and its menu link stay hidden while there are no notes', () => {

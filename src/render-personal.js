@@ -1,7 +1,7 @@
 /**
  * หน้า personal page แบบหน้าเดียว (หน้าแรก "/") จัดวางเป็น bento grid
- * ลำดับ: header → hero (ตัวคน) → วิธีคิด → บันทึก (แสดงเมื่อมี) → งานประจำวัน
- *       → ระบบที่เขียนเอง → เกี่ยวกับ → footer (ติดต่อ + งานเสริม) + ปุ่มติดต่อลอยบนมือถือ
+ * ลำดับ (เล่าว่าเป็นใครก่อนเล่าว่าทำงานอะไร): header → hero → เกี่ยวกับผม → วิธีคิด
+ *       → บันทึก (แสดงเมื่อมี) → งานตอนนี้ → เส้นทาง → footer (ติดต่อ + งานเสริม) + ปุ่มติดต่อลอยบนมือถือ
  */
 import { esc } from './render.js';
 import { personalContent } from './personal-content.js';
@@ -74,9 +74,9 @@ function renderHeader(c, lang) {
     <nav class="p-nav" aria-label="${esc(ui.nav_label)}">
         <a class="p-brand" href="#top">Cheeptan Yenlad</a>
         <ul class="p-links">
+            <li><a href="#me">${esc(ui.nav_me)}</a></li>
             <li><a href="#how">${esc(ui.nav_how)}</a></li>
-            ${c.notes.length ? `<li><a href="#notes">${esc(ui.nav_notes)}</a></li>` : ''}
-            <li><a href="#care">${esc(ui.nav_care)}</a></li>
+            <li><a href="#work">${esc(ui.nav_work)}</a></li>
             <li><a href="#contact">${esc(ui.nav_contact)}</a></li>
         </ul>
         <div class="p-tools">
@@ -137,10 +137,7 @@ function renderHero(c, channels) {
         <div class="p-hero-text">
             <p class="p-hello">${esc(h.hello[0])}<b>${esc(h.hello[1])}</b></p>
             <p class="p-headline">${esc(lead)}<mark>${esc(mark)}</mark>${esc(rest)}</p>
-            <p class="p-why">${esc(h.why)}</p>
-            <dl class="p-stats">
-                ${h.stats.map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}
-            </dl>
+            <p class="p-now">${esc(h.now)}</p>
             <div class="p-actions">
                 ${renderIconLinks(channels)}
                 <a class="p-btn" href="#contact">${esc(ui.contact_link)}</a>
@@ -162,18 +159,33 @@ function renderHero(c, channels) {
 </section>`;
 }
 
-/** การ์ดหัวข้อ + ข้อความสั้น (ใช้ทั้งวิธีคิดและงานประจำวัน) */
-function textTile(item, cls) {
-    return `<article class="p-tile ${cls}">
-                <h3>${esc(item.title)}</h3>
-                <p class="p-muted">${esc(item.text)}</p>
-            </article>`;
+/** เกี่ยวกับผม: เรื่องเล่าสั้นๆ ซ้าย ป้ายตัวตนขวา */
+function renderMe(c) {
+    const ui = c.ui;
+    return `
+<section class="p-section" id="me">
+    <div class="p-wrap">
+        <p class="p-eyebrow">${esc(ui.me_eyebrow)}</p>
+        <h2>${esc(ui.me_title)}</h2>
+        <div class="p-me">
+            <div class="p-story">
+                ${c.me.story.map((p) => `<p>${esc(p)}</p>`).join('\n                ')}
+            </div>
+            <div class="p-tile p-likes-tile">
+                <h3>${esc(ui.likes_label)}</h3>
+                <ul class="p-likes">
+                    ${c.me.likes.map((l) => `<li>${esc(l)}</li>`).join('')}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>`;
 }
 
 function renderHow(c) {
     const ui = c.ui;
     return `
-<section class="p-section" id="how">
+<section class="p-section p-section-alt" id="how">
     <div class="p-wrap">
         <p class="p-eyebrow">${esc(ui.how_eyebrow)}</p>
         <h2>${esc(ui.how_title)}</h2>
@@ -189,32 +201,33 @@ function renderHow(c) {
 </section>`;
 }
 
-function renderCare(c) {
+/** งานตอนนี้: ตัวเลข → แต่ละวัน + ระบบที่ตั้งค่าเอง → ระบบที่เขียนเอง (หัวข้อการ์ดเป็น h4 อยู่ใต้ h3) */
+function renderWork(c) {
     const ui = c.ui;
+    const w = c.work;
     return `
-<section class="p-section p-section-alt" id="care">
+<section class="p-section p-section-alt" id="work">
     <div class="p-wrap">
-        <p class="p-eyebrow">${esc(ui.care_eyebrow)}</p>
-        <h2>${esc(ui.care_title)}</h2>
-        <p class="p-intro">${esc(ui.care_intro)}</p>
+        <p class="p-eyebrow">${esc(ui.work_eyebrow)}</p>
+        <h2>${esc(ui.work_title)}</h2>
+        <p class="p-intro">${esc(w.intro)}</p>
+        <dl class="p-stats">
+            ${w.stats.map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}
+        </dl>
         <div class="p-bento">
-            ${c.care.map((d) => textTile(d, 'span-2')).join('\n            ')}
+            <article class="p-tile span-2">
+                <h3>${esc(ui.day_title)}</h3>
+                <p class="p-muted">${esc(w.day)}</p>
+            </article>
+            <article class="p-tile span-2">
+                <h3>${esc(ui.systems_title)}</h3>
+                <p class="p-muted">${esc(w.systems)}</p>
+            </article>
         </div>
-        <p class="p-intro p-after">${esc(ui.care_systems)}</p>
-    </div>
-</section>`;
-}
-
-function renderMade(c) {
-    const ui = c.ui;
-    return `
-<section class="p-section" id="made">
-    <div class="p-wrap">
-        <p class="p-eyebrow">${esc(ui.made_eyebrow)}</p>
-        <h2>${esc(ui.made_title)}</h2>
+        <h3 class="p-sub">${esc(ui.made_title)}</h3>
         <div class="p-bento">
             ${c.made.map((m) => `<article class="p-tile span-2">
-                <h3>${esc(m.title)}</h3>
+                <h4>${esc(m.title)}</h4>
                 <p class="p-label">${esc(m.label)}</p>
                 <p class="p-muted">${esc(m.text)}</p>
             </article>`).join('\n            ')}
@@ -223,29 +236,21 @@ function renderMade(c) {
 </section>`;
 }
 
+/** เส้นทาง: เรียงจากเก่าไปใหม่ ขั้นที่ไม่มีปีจะไม่มีป้ายปี */
 function renderAbout(c) {
     const ui = c.ui;
-    const a = c.about;
     return `
-<section class="p-section p-section-alt" id="about">
+<section class="p-section" id="about">
     <div class="p-wrap">
         <p class="p-eyebrow">${esc(ui.about_eyebrow)}</p>
-        <div class="p-bento">
-            <div class="p-tile span-2">
-                <h2>${esc(ui.personal_title)}</h2>
-                ${a.personal.map((p) => `<p class="p-muted">${esc(p)}</p>`).join('\n                ')}
-            </div>
-            <div class="p-tile span-2">
-                <h2>${esc(ui.experience_title)}</h2>
-                <ul class="p-timeline">
-                    ${a.experience.map((e) => `<li>
-                        <span class="p-year">${esc(e.period)}</span>
-                        <strong>${esc(e.title)}</strong>
-                        <span class="p-muted">${esc(e.org)}</span>
-                    </li>`).join('\n                    ')}
-                </ul>
-            </div>
-        </div>
+        <h2>${esc(ui.about_title)}</h2>
+        <ul class="p-timeline">
+            ${c.journey.map((e) => `<li>
+                ${e.period ? `<span class="p-year">${esc(e.period)}</span>` : ''}
+                <strong>${esc(e.title)}</strong>
+                <span class="p-muted">${esc(e.org)}</span>
+            </li>`).join('\n            ')}
+        </ul>
     </div>
 </section>`;
 }
@@ -322,10 +327,10 @@ export function renderPersonal(lang, origin = '') {
         renderHeader(c, safeLang) +
         '\n<main>' +
         renderHero(c, channels) +
+        renderMe(c) +
         renderHow(c) +
         renderNotes(c) +
-        renderCare(c) +
-        renderMade(c) +
+        renderWork(c) +
         renderAbout(c) +
         renderFooter(c, channels, chat)
     );
