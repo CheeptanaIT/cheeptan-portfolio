@@ -9,11 +9,11 @@ import { personalContent } from './personal-content.js';
 const SUPPORTED = ['th', 'en'];
 
 /** ขนาดที่รูปแสดงจริงในแต่ละความกว้างจอ (ใช้ให้เบราว์เซอร์เลือกไฟล์ที่เล็กพอ) */
-const PHOTO_SIZES = '(max-width: 640px) 200px, (max-width: 980px) 280px, 260px';
+const PHOTO_SIZES = '(max-width: 640px) calc(100vw - 40px), 340px';
 
 /** favicon แบบ inline เพื่อไม่ให้เบราว์เซอร์ขอ /favicon.ico แล้วได้ 404 */
 const FAVICON =
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6f5e'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ECY%3C/text%3E%3C/svg%3E";
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a85a31'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ECY%3C/text%3E%3C/svg%3E";
 
 const OG_LOCALE = { th: 'th_TH', en: 'en_US' };
 
@@ -60,6 +60,7 @@ ${renderSocialMeta(c, lang, origin)}
     <link rel="stylesheet" href="/css/personal.css">
     <script src="/js/theme.js"></script>
     <script src="/js/fab.js" defer></script>
+    <script src="/js/motion.js" defer></script>
 </head>
 <body>`;
 }
@@ -104,27 +105,58 @@ function chatLabel(ui, chat) {
     return chat.key === 'line' ? ui.chat_line : ui.chat_email;
 }
 
-function renderHero(c) {
+/** ไอคอนของช่องทางที่แสดงใน hero (SVG inline ใช้สีตามตัวอักษร) */
+const ICONS = {
+    github:
+        '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>',
+    linkedin:
+        '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.5 5.5h3V15h-3zM3 1a1.75 1.75 0 110 3.5A1.75 1.75 0 013 1zm3.5 4.5h2.9v1.3h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63V15h-3v-4.6c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43V15h-3z"/></svg>',
+    email:
+        '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M1.5 3.5h13v9h-13zM1.8 3.8L8 9l6.2-5.2"/></svg>',
+    line:
+        '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5C4.13 1.5 1 4.02 1 7.13c0 2.79 2.47 5.12 5.81 5.56.23.05.53.15.61.34.07.17.05.44.02.62l-.1.6c-.03.17-.14.69.6.37.74-.31 3.99-2.35 5.44-4.02C14.4 9.5 15 8.37 15 7.13 15 4.02 11.87 1.5 8 1.5z"/></svg>',
+};
+
+function renderIconLinks(channels) {
+    return channels
+        .filter((ch) => ICONS[ch.key])
+        .map((ch) => {
+            const external = ch.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+            return `<a class="p-icon" href="${esc(ch.url)}"${external} aria-label="${esc(ch.label)}">${ICONS[ch.key]}</a>`;
+        })
+        .join('');
+}
+
+function renderHero(c, channels) {
     const h = c.hero;
     const ui = c.ui;
+    const [lead, mark, rest] = h.intro;
     return `
 <section class="p-hero" id="top">
-    <div class="p-wrap p-bento">
-        <div class="p-tile p-identity">
-            <h1>${esc(h.name)}</h1>
-            ${h.name_th ? `<p class="p-name-th">${esc(h.name_th)}</p>` : ''}
-            <p class="p-bio">${esc(h.intro)}</p>
-            <p class="p-muted">${esc(h.why)}</p>
-            <p class="p-meta">${esc(h.location)}</p>
+    <div class="p-wrap p-hero-grid">
+        <div class="p-hero-text">
+            <p class="p-hello">${esc(h.hello[0])}<b>${esc(h.hello[1])}</b></p>
+            <p class="p-headline">${esc(lead)}<mark>${esc(mark)}</mark>${esc(rest)}</p>
+            <p class="p-why">${esc(h.why)}</p>
+            <dl class="p-stats">
+                ${h.stats.map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}
+            </dl>
             <div class="p-actions">
+                ${renderIconLinks(channels)}
                 <a class="p-btn" href="#contact">${esc(ui.contact_link)}</a>
             </div>
         </div>
-        <figure class="p-tile p-photo">
+        <figure class="p-tile p-profile">
             <picture>
                 <source type="image/webp" srcset="/img/profile-400.webp 400w, /img/profile-600.webp 600w" sizes="${PHOTO_SIZES}">
                 <img src="/img/profile-600.jpg" srcset="/img/profile-400.jpg 400w, /img/profile-600.jpg 600w" sizes="${PHOTO_SIZES}" alt="${esc(h.photo_alt)}" width="600" height="750" fetchpriority="high">
             </picture>
+            <figcaption>
+                <h1>${esc(h.name)}</h1>
+                ${h.name_th ? `<p class="p-name-th">${esc(h.name_th)}</p>` : ''}
+                <p class="p-typed"><span class="sr-only">${esc(h.typed)}</span><span aria-hidden="true" data-typed="${esc(h.typed)}">${esc(h.typed)}</span></p>
+                <p class="p-meta">${esc(h.location)}</p>
+            </figcaption>
         </figure>
     </div>
 </section>`;
@@ -147,7 +179,8 @@ function renderHow(c) {
         <h2>${esc(ui.how_title)}</h2>
         <p class="p-intro">${esc(ui.how_intro)}</p>
         <ol class="p-trio">
-            ${c.how.map((s) => `<li class="p-tile">
+            ${c.how.map((s, i) => `<li class="p-tile">
+                <span class="p-num" aria-hidden="true">${i + 1}</span>
                 <h3>${esc(s.title)}</h3>
                 <p class="p-muted">${esc(s.text)}</p>
             </li>`).join('\n            ')}
@@ -206,8 +239,9 @@ function renderAbout(c) {
                 <h2>${esc(ui.experience_title)}</h2>
                 <ul class="p-timeline">
                     ${a.experience.map((e) => `<li>
+                        <span class="p-year">${esc(e.period)}</span>
                         <strong>${esc(e.title)}</strong>
-                        <span class="p-muted">${esc(e.org)} · ${esc(e.period)}</span>
+                        <span class="p-muted">${esc(e.org)}</span>
                     </li>`).join('\n                    ')}
                 </ul>
             </div>
@@ -287,7 +321,7 @@ export function renderPersonal(lang, origin = '') {
         renderHead(c, safeLang, origin) +
         renderHeader(c, safeLang) +
         '\n<main>' +
-        renderHero(c) +
+        renderHero(c, channels) +
         renderHow(c) +
         renderNotes(c) +
         renderCare(c) +

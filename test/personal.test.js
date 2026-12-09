@@ -41,12 +41,38 @@ test('hero shows the profile photo', async () => {
     assert.match(html, /<img src="\/img\/profile-600\.jpg"[^>]*alt="[^"]+" width="600" height="750"/);
 });
 
+const heroOf = (html) => html.slice(html.indexOf('class="p-hero"'), html.indexOf('id="how"'));
+
 test('hero tells who he is, without freelance badge, role or chips', async () => {
     const html = await (await get('/')).text();
-    const hero = html.slice(html.indexOf('class="p-hero"'), html.indexOf('id="how"'));
-    assert.match(hero, /ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์/);
+    const hero = heroOf(html);
+    assert.match(hero.replace(/<[^>]+>/g, ''), /ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์/);
+    assert.match(hero, /<mark>server<\/mark>/);
     assert.match(hero, /class="p-btn" href="#contact"/);
     assert.doesNotMatch(html, /p-status|p-role|p-chips|เปิดรับงานฟรีแลนซ์/);
+});
+
+test('hero has the stats row and labelled icon links', async () => {
+    const hero = heroOf(await (await get('/')).text());
+    const stats = hero.slice(hero.indexOf('class="p-stats"'));
+    assert.equal((stats.slice(0, stats.indexOf('</dl>')).match(/<dt>/g) || []).length, 3);
+    for (const label of ['GitHub', 'LinkedIn', 'Email']) {
+        assert.match(hero, new RegExp(`class="p-icon" href="[^"]+"[^>]*aria-label="${label}"`));
+    }
+});
+
+test('the typed role keeps its full text for screen readers', async () => {
+    const hero = heroOf(await (await get('/')).text());
+    assert.match(hero, /<span class="sr-only">IT · Support<\/span>/);
+    assert.match(hero, /aria-hidden="true" data-typed="IT · Support">IT · Support</);
+});
+
+test('motion script is deferred and the timeline carries year pills', async () => {
+    const html = await (await get('/')).text();
+    assert.match(html, /<script src="\/js\/motion\.js" defer><\/script>/);
+    assert.equal((html.match(/class="p-year"/g) || []).length, 2);
+    const how = html.slice(html.indexOf('id="how"'), html.indexOf('id="notes"'));
+    assert.equal((how.match(/class="p-num"/g) || []).length, 3);
 });
 
 test('side work is mentioned only in the contact section', async () => {

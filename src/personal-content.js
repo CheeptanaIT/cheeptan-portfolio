@@ -48,7 +48,15 @@ export const personalContent = {
         hero: {
             name: 'Cheeptan Yenlad',
             name_th: 'ชีพธนา เย็นลับ',
-            intro: 'ทำงานเป็น IT ดูแล server เครื่องคอม และเครื่องพิมพ์',
+            typed: 'IT · Support',
+            hello: ['สวัสดีครับ ผม ', 'ชีพธนา'],
+            // [ก่อนคำไฮไลต์, คำไฮไลต์, หลังคำไฮไลต์] ต่อกันแล้วต้องเป็นประโยคเปิดของเจ้าของตรงตัว
+            intro: ['ทำงานเป็น IT ดูแล ', 'server', ' เครื่องคอม และเครื่องพิมพ์'],
+            stats: [
+                { value: '~200', label: 'ผู้ใช้ที่ดูแล' },
+                { value: '4', label: 'คนในทีม IT' },
+                { value: '2568', label: 'เริ่มงานที่นี่' },
+            ],
             why: 'ผมชอบงาน support มากกว่าเขียนโปรแกรม เขียนโปรแกรมคือการกันข้อผิดพลาดที่คุมได้ ส่วนงาน support ต้องรับมือกับข้อผิดพลาดที่คุมไม่ได้ ซึ่งท้าทายกว่า',
             location: 'ตลิ่งชัน กรุงเทพฯ',
             photo_alt: 'รูปของ Cheeptan Yenlad',
@@ -168,7 +176,14 @@ export const personalContent = {
         hero: {
             name: 'Cheeptan Yenlad',
             name_th: null,
-            intro: 'I work in IT, looking after servers, computers and printers.',
+            typed: 'IT · Support',
+            hello: ["Hi, I'm ", 'Cheeptan'],
+            intro: ['I work in IT, looking after ', 'servers', ', computers and printers.'],
+            stats: [
+                { value: '~200', label: 'users I look after' },
+                { value: '4', label: 'people in the IT team' },
+                { value: '2025', label: 'joined the company' },
+            ],
             why: 'I like support more than programming. Programming is about preventing the errors you can control. Support means dealing with the ones you cannot, and that is the challenge I enjoy.',
             location: 'Taling Chan, Bangkok, Thailand',
             photo_alt: 'Photo of Cheeptan Yenlad',
